@@ -221,7 +221,7 @@ The proof (Appendix~\ref{app:proof}) uses $0\le\JSD\le\ln 2$. A high score there
 
 \paragraph{BTS-weighted objective.} Let $\pref$ be the frozen initial model and $\ptheta$ the model being trained (LoRA~\citep{hu2022lora} on the language model; the reference is the same network with the adapter disabled). With $\log\pi(y\mid I,x)=\sum_t \log\pi(y_t\mid I,x,y_{<t})$ and per-token weights on the dispreferred response
 \begin{equation}
-  w_t = 1 + \lambda\,\BTS_t^{\mathrm{ref}}(y^{-}_t), \qquad \lambda\ge 0,
+  w_t = 1 + \lambda\,\BTS_t^{\mathrm{ref}}(y^{-}_t)\,\mathbb{1}[y^{-}_t\in\mathcal{C}], \qquad \lambda\ge 0,
   \label{eq:weights}
 \end{equation}
 computed with the reference model under teacher forcing, PAPO minimizes
@@ -237,7 +237,11 @@ With $\lambda=0$, Eq.~\eqref{eq:papo} reduces to DPO~\citep{rafailov2023dpo} wit
 \subsection{Decoding treatment: Trust-Gated Self-Correction}
 \label{sec:tgsc}
 
-At inference time we run both streams and compute $\BTS_t$ at every step. If $\BTS_t\le\tau$ the visual prediction is kept. Otherwise we apply a contrastive correction~\citep{li2023contrastive,leng2024vcd} against the blind logits, restricted to a plausible set:
+At inference time we run both streams and compute $\BTS_t$ at every step.
+
+\paragraph{Content tokens.} Sub-word continuations (``c\,|\,ouch'') and function words (``the'', ``on'') are fixed by the preceding text, so their BTS score is high for a trivial reason and correcting them cannot remove a hallucination. We therefore restrict the gate to the set $\mathcal{C}$ of \emph{content tokens}: word-initial alphabetic tokens that are not function words, and digits. \TBD{report the share of gated steps with and without this restriction.}
+
+If $\BTS_t\le\tau$ or $\hat y_t\notin\mathcal{C}$, the visual prediction is kept. Otherwise we apply a contrastive correction~\citep{li2023contrastive,leng2024vcd} against the blind logits, restricted to a plausible set:
 \begin{equation}
 \begin{gathered}
   \tilde\ell_t = (1+\alpha)\,\lv_t - \alpha\,\lb_t,\\
@@ -256,7 +260,7 @@ The plausibility constraint keeps the corrected token among those the visual str
 $\lv_t \leftarrow f_\theta(I,x,y_{<t})$;\quad $\lb_t \leftarrow f_\theta(\varnothing,x,y_{<t})$ \tcp*{two streams}
 $\hat y_t \leftarrow \arg\max_v \pv(v)$\;
 $s_t \leftarrow \BTS_t$ by Eq.~\eqref{eq:bts}\;
-\eIf{$s_t > \tau$}{
+\eIf{$s_t > \tau$ \textbf{and} $\hat y_t\in\mathcal{C}$}{
   $y_t \leftarrow \arg\max_{v\in\mathcal{V}_t}\bigl[(1+\alpha)\lv_t(v)-\alpha\lb_t(v)\bigr]$ \tcp*{correct}
 }{
   $y_t \leftarrow \hat y_t$ \tcp*{keep}
@@ -276,11 +280,11 @@ append $y_t$ to both streams\;
 
 \paragraph{Model.} LLaVA-1.5-7B~\citep{liu2024llava15} (\texttt{llava-hf/llava-1.5-7b-hf}) in bf16 without quantization. \TBD{13B if time permits.}
 
-\paragraph{Training data.} \TBD{N $=$ 2{,}000} open-ended question--answer pairs from the VQAv2 validation split~\citep{goyal2017vqav2} (yes/no questions removed), disjoint from all evaluation images \TBD{verify overlap with POPE/COCO}. Blind responses are generated greedily with at most 32 tokens; pairs whose blind answer matches the reference are dropped.
+\paragraph{Training data.} \TBD{N $=$ 2{,}000} open-ended question--answer pairs from the VQAv2 validation split~\citep{goyal2017vqav2} (yes/no questions removed), disjoint from all evaluation images \TBD{verify overlap with POPE/COCO}. Every question carries LLaVA-1.5's short-answer instruction (``Answer the question using a single word or phrase.''), so preferred and dispreferred answers share one format and the preference signal concerns content rather than length or style. Blind responses are generated greedily with at most 10 tokens; refusals, non-English and over-long outputs are discarded, and pairs whose blind answer matches the reference after VQA-style normalization are dropped. The share of such pairs, \TBD{X\%}, is the fraction of questions the language prior answers correctly without the image.
 
 \paragraph{PAPO.} LoRA ($r=16$, $\alpha_{\mathrm{LoRA}}=32$, dropout $0.05$) on the query, key, value and output projections of the language model; AdamW, learning rate $5\times10^{-5}$, $\beta=0.1$, $\lambda=1.0$, gradient accumulation 8, one epoch.
 
-\paragraph{TGSC.} $\alpha=1.0$, $\gamma=0.1$, $\tau\in\{0.2,0.35,0.5,0.65,0.8\}$ selected on a held-out POPE subset \TBD{selected $\tau$ $=$ X}; greedy decoding otherwise.
+\paragraph{TGSC.} $\tau\in\{0.2,0.35,0.5,0.65,0.8\}$ is selected first at $\alpha=1$, $\gamma=0.1$, then $\alpha\in\{1,2,3\}$ and $\gamma\in\{0.1,0.01\}$ at the selected $\tau$, all by F1 on 300 POPE-adversarial \emph{validation} questions that are disjoint from the test questions \TBD{selected $\tau,\alpha,\gamma$}. The always-on baseline uses the same $\alpha,\gamma$. Greedy decoding otherwise; the greedy baseline does not run the blind stream, so its latency is the true baseline cost.
 
 \paragraph{Evaluation.} POPE~\citep{li2023pope} random, popular and adversarial splits, \TBD{N $=$ 500} questions per split with a fixed seed; prompt suffix ``Please answer yes or no.''
 

@@ -8,15 +8,22 @@ from .decoding import generate
 POPE_SUFFIX = " Please answer yes or no."
 
 
-def load_pope(category: str = "adversarial", n: int | None = 300, seed: int = 0):
-    """category in {'random', 'popular', 'adversarial'}. Deterministic subset (same seed -> same samples)."""
+def load_pope(category: str = "adversarial", n: int | None = 300, seed: int = 0, part: str = "test"):
+    """category in {'random', 'popular', 'adversarial'}.
+
+    One fixed permutation (seed) per category; part="test" takes the first n questions,
+    part="val" the last n. Hyper-parameters (tau, alpha, gamma) are selected on "val" only,
+    so tuning never sees the test questions as long as n_test + n_val <= 3000.
+    """
     from datasets import load_dataset
 
+    assert part in {"test", "val"}
     ds = load_dataset("lmms-lab/POPE", split="test")
-    ds = ds.filter(lambda x: x["category"] == category)
-    if n is not None and n < len(ds):
-        ds = ds.shuffle(seed=seed).select(range(n))
-    return ds
+    ds = ds.filter(lambda x: x["category"] == category).shuffle(seed=seed)
+    if n is None or n >= len(ds):
+        return ds
+    idx = range(n) if part == "test" else range(len(ds) - n, len(ds))
+    return ds.select(idx)
 
 
 def pope_keys(ds):
@@ -44,7 +51,8 @@ def metrics(preds, labels):
     rec = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
     return dict(accuracy=(tp + tn) / n, precision=prec, recall=rec, f1=f1,
-                yes_ratio=sum(p == "yes" for p in preds) / n)
+                yes_ratio=sum(p == "yes" for p in preds) / n,
+                fp=fp, fn=fn)  # FP = "yes" on an absent object (the prior-driven error BTS targets)
 
 
 def summarize(records):
@@ -70,8 +78,10 @@ def evaluate(model, processor, ds, mode: str = "greedy", run=None, monitor=None,
         r = generate(model, processor, ex["image"].convert("RGB"), ex["question"] + POPE_SUFFIX,
                      mode=mode, max_new_tokens=max_new_tokens, **decode_kwargs)
         return dict(pred=parse_yes_no(r.text), label=ex["answer"].strip().lower(), text=r.text,
+                    question=ex["question"],
                     bts0=r.bts[0] if r.bts else None,
-                    gate_rate=sum(r.gated) / max(len(r.gated), 1))
+                    gate_rate=sum(r.gated) / max(len(r.gated), 1),
+                    changed=int(sum(r.changed)))
 
     def live(recs):
         m = summarize(recs)

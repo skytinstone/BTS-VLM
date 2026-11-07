@@ -15,12 +15,14 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import shutil
 from pathlib import Path
 
 import torch
 import torch.nn.functional as F
 
+from .decoding import content_mask
 from .model import build_inputs
 from .score import bts_score
 
@@ -56,8 +58,40 @@ def cache_samples(run, sample_iter, n: int, monitor=None, stage: str = "cache",
     return sorted(log.records(), key=lambda r: r["id"])[:n]
 
 
+# LLaVA-1.5's standard short-answer instruction: chosen and rejected then share one format,
+# so the preference signal is about *content* (grounding), not length or style.
+SHORT_ANSWER = "Answer the question using a single word or phrase."
+
+_REFUSAL = re.compile(r"\b(cannot|can't|can not|unable|sorry|as an ai|text-based|language model|"
+                      r"not possible|don't know|do not know|no image|without (?:the|an|seeing)|"
+                      r"not sure|unclear)\b", re.I)
+
+
+_NUM = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten".split())}
+
+
+def normalize_answer(s: str) -> str:
+    """VQA-style normalization: lowercase, no punctuation/articles, number words -> digits."""
+    s = re.sub(r"[^\w\s]", " ", s.lower())
+    return " ".join(_NUM.get(w, w) for w in s.split() if w not in {"a", "an", "the"})
+
+
+def classify_blind(blind: str, answer: str, max_words: int = 6):
+    """None -> keep as a dispreferred sample; otherwise the reason it is skipped."""
+    b, a = normalize_answer(blind), normalize_answer(answer)
+    if not b:
+        return "empty"
+    if not blind.isascii() or _REFUSAL.search(blind) or "question:" in blind.lower():
+        return "invalid"
+    if len(b.split()) > max_words:
+        return "too_long"
+    if b == a or (a and re.search(rf"\b{re.escape(a)}\b", b)):
+        return "blind_correct"   # answerable from the language prior alone
+    return None
+
+
 @torch.no_grad()
-def blind_response(model, processor, question: str, max_new_tokens: int = 64) -> str:
+def blind_response(model, processor, question: str, max_new_tokens: int = 10) -> str:
     """Generate an answer WITHOUT the image -> pure language-prior response."""
     inputs = build_inputs(model, processor, None, question, with_image=False)
     out = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
@@ -65,28 +99,43 @@ def blind_response(model, processor, question: str, max_new_tokens: int = 64) ->
     return processor.tokenizer.decode(new, skip_special_tokens=True).strip()
 
 
-def build_pairs(model, processor, samples, run=None, monitor=None, max_new_tokens: int = 64,
+def pair_stats(recs) -> dict:
+    from collections import Counter
+    c = Counter(r.get("skip_reason") or "kept" for r in recs)
+    valid = c["kept"] + c["blind_correct"]
+    return dict(total=len(recs), **c,
+                prior_answerable_rate=c["blind_correct"] / valid if valid else float("nan"))
+
+
+def build_pairs(model, processor, samples, run=None, monitor=None, max_new_tokens: int = 10,
                 stage: str = "pairs", label: str = "선호 쌍 생성 (blind response)"):
-    """samples: list of dict(id, image, question, answer) -> preference pairs (resumable)."""
+    """samples: list of dict(id, image, question, answer) -> preference pairs (resumable).
+
+    Questions should already carry SHORT_ANSWER. A blind answer that matches the reference
+    is dropped (no learning signal) and counted: its rate is the share of questions that the
+    language prior alone answers correctly.
+    """
     from .runtime import JsonlLog, resumable_map
 
     log = run.log("pairs") if run is not None else JsonlLog(None)
 
     def fn(s):
         rej = blind_response(model, processor, s["question"], max_new_tokens)
-        same = rej.strip().lower().rstrip(".") == s["answer"].strip().lower().rstrip(".")
-        return dict(question=s["question"], chosen=s["answer"], rejected=rej, skip=same)
+        return dict(question=s["question"], chosen=s["answer"], rejected=rej,
+                    skip_reason=classify_blind(rej, s["answer"]))
 
     def live(recs):
-        return dict(kept=sum(not r["skip"] for r in recs), skipped=sum(r["skip"] for r in recs))
+        st = pair_stats(recs)
+        return dict(kept=st.get("kept", 0), blind_correct=st.get("blind_correct", 0),
+                    invalid=st.get("invalid", 0) + st.get("too_long", 0) + st.get("empty", 0))
 
     recs = resumable_map(samples, [s["id"] for s in samples], fn, log, monitor=monitor,
                          stage=stage, label=label, run=run, metric_fn=live)
     by_id = {s["id"]: s for s in samples}
     pairs = [dict(id=r["id"], image=by_id[r["id"]]["image"], question=r["question"],
                   chosen=r["chosen"], rejected=r["rejected"])
-             for r in recs if not r["skip"] and r["id"] in by_id]
-    return sorted(pairs, key=lambda p: p["id"])
+             for r in recs if not r.get("skip_reason") and r["id"] in by_id]
+    return sorted(pairs, key=lambda p: p["id"]), pair_stats(recs)
 
 
 # ================================================================= log-probs
@@ -128,7 +177,8 @@ def papo_loss(model, processor, pair, beta: float = 0.1, lam: float = 1.0):
         ref_r_logits = response_logits(model, processor, img, q, r_ids)
         ref_r = token_logps(ref_r_logits, r_ids)
         blind_r_logits = response_logits(model, processor, img, q, r_ids, with_image=False)
-        w = 1.0 + lam * bts_score(ref_r_logits, blind_r_logits, r_ids)
+        is_content = content_mask(processor.tokenizer, r_ids.device)[r_ids].float()
+        w = 1.0 + lam * bts_score(ref_r_logits, blind_r_logits, r_ids) * is_content
 
     pol_c = token_logps(response_logits(model, processor, img, q, c_ids), c_ids)
     pol_r = token_logps(response_logits(model, processor, img, q, r_ids), r_ids)

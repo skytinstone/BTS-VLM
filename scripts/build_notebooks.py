@@ -39,11 +39,17 @@ SETUP = code(f'''
 import os
 !nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 REPO = "{REPO}"
+_tok = None
 try:
     from google.colab import userdata
-    _tok = userdata.get("GITHUB_TOKEN")
+    for _name in ("GITHUB_TOKEN", "GH_TOKEN"):   # 둘 중 등록한 이름을 사용
+        try:
+            _tok = userdata.get(_name)
+            break
+        except Exception:
+            pass
 except Exception:
-    _tok = None
+    pass
 _url = f"https://{{_tok}}@github.com/{{REPO}}.git" if _tok else f"https://github.com/{{REPO}}.git"
 if not os.path.exists("/content/BTS-VLM"):
     !git clone -q {{_url}} /content/BTS-VLM
@@ -65,11 +71,13 @@ QUICK_TEST = True   # ★ 처음엔 True: 아주 작은 규모로 전체 흐름 
 
 from bts.pipeline import Config, Pipeline
 cfg = Config(
-    run_name="llava15-7b_v1",              # 같은 이름으로 다시 실행하면 이어서 진행
+    run_name="llava15-7b_v2",              # 같은 이름으로 다시 실행하면 이어서 진행
     model_id="llava-hf/llava-1.5-7b-hf",   # A100이면 "llava-hf/llava-1.5-13b-hf"도 가능
     n_diag_pope=300, n_caption=50,         # 1. 진단
-    n_sweep=300, taus=(0.2, 0.35, 0.5, 0.65, 0.8),   # 2. 디코딩 τ sweep
-    n_eval=500,                            # 3/5. POPE 평가 (split당)
+    n_sweep=300,                           # 2. 디코딩 튜닝용 POPE val 문항 (test와 겹치지 않음)
+    taus=(0.2, 0.35, 0.5, 0.65, 0.8), alphas=(1.0, 2.0, 3.0), gammas=(0.1, 0.01),
+    gate_on="content",                     #    "all" → 게이트를 모든 토큰에 (ablation)
+    n_eval=500,                            # 3/5. POPE test 평가 (split당, n_eval + n_sweep ≤ 3000)
     train_dataset="lmms-lab/VQAv2",        # 4. 학습 데이터 (컬럼 이름 확인 필요)
     n_train=2000, lam=1.0,                 #    lam=0.0 → 일반 DPO (ablation)
 )

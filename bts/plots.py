@@ -19,12 +19,20 @@ def paper_style():
     })
 
 
-def token_bts(tokens, scores, title="Per-token BTS score"):
+def token_bts(tokens, scores, content=None, title="Per-token BTS score"):
+    """Content tokens in red (gated by TGSC), sub-word continuations / function words in grey."""
     import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
     n = len(tokens)
     fig, ax = plt.subplots(figsize=(max(8, n * 0.22), 2.8))
     s = np.asarray(scores[:n])
-    ax.bar(range(n), s, color=plt.cm.Reds(0.25 + 0.75 * s))
+    c = np.ones(n, bool) if content is None else np.asarray(content[:n], bool)
+    colors = [plt.cm.Reds(0.25 + 0.75 * v) if ci else (0.75, 0.75, 0.75, 1.0) for v, ci in zip(s, c)]
+    ax.bar(range(n), s, color=colors)
+    if content is not None:
+        ax.legend(handles=[Patch(color=plt.cm.Reds(0.8), label="content token"),
+                           Patch(color=(0.75, 0.75, 0.75), label="sub-word / function word")],
+                  loc="upper right", fontsize=7, ncol=2)
     ax.set_xticks(range(n))
     ax.set_xticklabels([t.replace("▁", "") for t in tokens], rotation=90, fontsize=7)
     ax.set_ylabel("BTS score"), ax.set_ylim(0, 1), ax.set_title(title)
