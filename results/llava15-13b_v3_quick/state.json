@@ -94,5 +94,9 @@
  "eval_base_popular_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 02:00:59"
+ },
+ "eval_base_adversarial_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 02:01:06"
  }
 }
