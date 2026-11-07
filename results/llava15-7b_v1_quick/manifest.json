@@ -49,6 +49,16 @@
    "stage": "dec_qualitative",
    "paper": "Figure 5",
    "saved_at": "2026-11-08 01:03:36"
+  },
+  "dec_tau_sensitivity": {
+   "files": [
+    "figures/dec_tau_sensitivity.png",
+    "figures/dec_tau_sensitivity.pdf"
+   ],
+   "caption": "Sensitivity of TGSC to the gate threshold tau.",
+   "stage": "dec_figures",
+   "paper": "Figure 4",
+   "saved_at": "2026-11-08 01:04:09"
   }
  },
  "tables": {
@@ -62,6 +72,17 @@
    "stage": "diag_figures",
    "paper": "Table 2",
    "saved_at": "2026-11-08 01:03:13"
+  },
+  "dec_tau_sweep": {
+   "files": [
+    "tables/dec_tau_sweep.csv",
+    "tables/dec_tau_sweep.tex",
+    "tables/dec_tau_sweep.md"
+   ],
+   "caption": "Effect of the gate threshold tau on POPE (adversarial).",
+   "stage": "dec_figures",
+   "paper": "Table 5",
+   "saved_at": "2026-11-08 01:04:08"
   }
  }
 }

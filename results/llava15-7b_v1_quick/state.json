@@ -31,5 +31,26 @@
  "dec_qualitative": {
   "status": "done",
   "finished_at": "2026-11-08 01:03:36"
+ },
+ "dec_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:03:47"
+ },
+ "dec_always": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:03:54"
+ },
+ "dec_tgsc_tau0.35": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:04:01"
+ },
+ "dec_tgsc_tau0.65": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:04:08"
+ },
+ "dec_figures": {
+  "best_tau": 0.35,
+  "status": "done",
+  "finished_at": "2026-11-08 01:04:09"
  }
 }

@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v1_quick",
- "updated_at": "2026-11-08 01:03:36",
+ "updated_at": "2026-11-08 01:04:08",
  "stages": [
   {
    "key": "diag_example",
@@ -40,22 +40,22 @@
   {
    "key": "dec_greedy",
    "label": "2 τ sweep greedy",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_always",
    "label": "2 τ sweep always",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.35",
    "label": "2 τ sweep tgsc 0.35",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.65",
    "label": "2 τ sweep tgsc 0.65",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_figures",
@@ -148,26 +148,30 @@
    "state": "pending"
   }
  ],
- "current": "dec_qualitative",
- "current_label": "2 디코딩·정성",
- "stage_index": 7,
+ "current": "dec_tgsc_tau0.65",
+ "current_label": "2 τ sweep tgsc 0.65",
+ "stage_index": 11,
  "n_stages": 29,
- "done": 3,
- "total": 3,
+ "done": 20,
+ "total": 20,
  "percent": 100.0,
- "started_at": "2026-11-08 01:03:18",
- "elapsed": "0:00:18",
+ "started_at": "2026-11-08 01:04:01",
+ "elapsed": "0:00:06",
  "remaining": "0:00:00",
- "eta": "2026-11-08 01:03:36",
- "rate": "6.2 s/it",
- "metrics": {},
+ "eta": "2026-11-08 01:04:08",
+ "rate": "2.95 it/s",
+ "metrics": {
+  "acc": "0.8500",
+  "f1": "0.8889",
+  "gate": "0.2500"
+ },
  "gpu": "14.1 GB (peak 14.6) / 85 GB",
  "events": [
-  "01:00:34  [1 진단·예시] 완료",
-  "01:01:48  [1 진단·캡션] 완료",
-  "01:01:54  [1 진단·POPE random] 완료",
-  "01:02:33  [1 진단·POPE popular] 완료",
   "01:03:11  [1 진단·POPE adversarial] 완료",
-  "01:03:36  [2 디코딩·정성] 완료"
+  "01:03:36  [2 디코딩·정성] 완료",
+  "01:03:47  [2 τ sweep greedy] 완료",
+  "01:03:54  [2 τ sweep always] 완료",
+  "01:04:01  [2 τ sweep tgsc 0.35] 완료",
+  "01:04:08  [2 τ sweep tgsc 0.65] 완료"
  ]
 }
