@@ -114,5 +114,9 @@
  "chair_base_vcd": {
   "status": "done",
   "finished_at": "2026-11-08 02:01:33"
+ },
+ "chair_base_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 02:01:40"
  }
 }
