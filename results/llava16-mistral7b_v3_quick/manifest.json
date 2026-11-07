@@ -49,6 +49,16 @@
    "stage": "dec_figures",
    "paper": "Figure 4",
    "saved_at": "2026-11-08 02:07:33"
+  },
+  "dec_qualitative_0": {
+   "files": [
+    "figures/dec_qualitative_0.png",
+    "figures/dec_qualitative_0.pdf"
+   ],
+   "caption": "Greedy vs. VCD vs. TGSC decoding on the same image.",
+   "stage": "dec_qualitative",
+   "paper": "Figure 5",
+   "saved_at": "2026-11-08 02:07:55"
   }
  },
  "tables": {

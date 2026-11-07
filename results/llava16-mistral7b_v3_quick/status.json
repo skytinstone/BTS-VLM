@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava16-mistral7b_v3_quick",
- "updated_at": "2026-11-08 02:07:32",
+ "updated_at": "2026-11-08 02:07:55",
  "stages": [
   {
    "key": "diag_example",
@@ -75,12 +75,12 @@
   {
    "key": "dec_figures",
    "label": "디코딩·선택",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_qualitative",
    "label": "디코딩·정성",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_base_random_greedy",
@@ -208,30 +208,26 @@
    "state": "pending"
   }
  ],
- "current": "dec_grid_a3.0_g0.01",
- "current_label": "α3.0·γ0.01",
- "stage_index": 14,
+ "current": "dec_qualitative",
+ "current_label": "디코딩·정성",
+ "stage_index": 16,
  "n_stages": 41,
- "done": 24,
- "total": 24,
+ "done": 3,
+ "total": 3,
  "percent": 100.0,
- "started_at": "2026-11-08 02:07:22",
- "elapsed": "0:00:10",
+ "started_at": "2026-11-08 02:07:37",
+ "elapsed": "0:00:17",
  "remaining": "0:00:00",
- "eta": "2026-11-08 02:07:32",
- "rate": "2.37 it/s",
- "metrics": {
-  "acc": "0.7917",
-  "f1": "0.7059",
-  "gate": "0.2500"
- },
+ "eta": "2026-11-08 02:07:55",
+ "rate": "5.8 s/it",
+ "metrics": {},
  "gpu": "15.2 GB (peak 44.5) / 85 GB",
  "events": [
-  "02:06:41  [τ tgsc 0.35] 완료",
   "02:06:51  [τ tgsc 0.65] 완료",
   "02:07:01  [α1.0·γ0.1] 완료",
   "02:07:11  [α1.0·γ0.01] 완료",
   "02:07:22  [α3.0·γ0.1] 완료",
-  "02:07:32  [α3.0·γ0.01] 완료"
+  "02:07:32  [α3.0·γ0.01] 완료",
+  "02:07:55  [디코딩·정성] 완료"
  ]
 }
