@@ -52,5 +52,9 @@
   "best_tau": 0.35,
   "status": "done",
   "finished_at": "2026-11-08 01:04:09"
+ },
+ "eval_base_random_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:04:19"
  }
 }
