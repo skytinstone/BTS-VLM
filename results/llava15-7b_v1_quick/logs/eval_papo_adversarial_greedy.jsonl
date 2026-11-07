@@ -1,0 +1,20 @@
+{"pred": "no", "label": "yes", "text": "No", "bts0": 0.5285882949829102, "gate_rate": 0.0, "id": "1433", "latency_s": 0.2985}
+{"pred": "no", "label": "yes", "text": "No", "bts0": 0.35885149240493774, "gate_rate": 0.0, "id": "2619", "latency_s": 0.2893}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.3251780569553375, "gate_rate": 0.0, "id": "563", "latency_s": 0.2881}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.4972633421421051, "gate_rate": 0.0, "id": "47", "latency_s": 0.2854}
+{"pred": "yes", "label": "no", "text": "Yes", "bts0": 0.552824854850769, "gate_rate": 0.0, "id": "2848", "latency_s": 0.2872}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.6475380659103394, "gate_rate": 0.0, "id": "2987", "latency_s": 0.2882}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.7286953330039978, "gate_rate": 0.0, "id": "786", "latency_s": 0.2908}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.32519951462745667, "gate_rate": 0.0, "id": "69", "latency_s": 0.2943}
+{"pred": "yes", "label": "yes", "text": "Yes, there is a surfboard", "bts0": 0.48778948187828064, "gate_rate": 0.0, "id": "203", "latency_s": 1.1635}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.23717226088047028, "gate_rate": 0.0, "id": "68", "latency_s": 0.2859}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.2833351790904999, "gate_rate": 0.0, "id": "105", "latency_s": 0.2874}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.4527805745601654, "gate_rate": 0.0, "id": "1621", "latency_s": 0.2923}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.3459160625934601, "gate_rate": 0.0, "id": "2348", "latency_s": 0.2884}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.45006537437438965, "gate_rate": 0.0, "id": "639", "latency_s": 0.289}
+{"pred": "yes", "label": "yes", "text": "Yes, there is a wine glass in", "bts0": 0.4816965162754059, "gate_rate": 0.0, "id": "2391", "latency_s": 1.1665}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.3402003049850464, "gate_rate": 0.0, "id": "1258", "latency_s": 0.2939}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.44952964782714844, "gate_rate": 0.0, "id": "2307", "latency_s": 0.288}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.4264850318431854, "gate_rate": 0.0, "id": "1953", "latency_s": 0.292}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.3150343894958496, "gate_rate": 0.0, "id": "2732", "latency_s": 0.2973}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.2559209167957306, "gate_rate": 0.0, "id": "1851", "latency_s": 0.2976}
