@@ -39,6 +39,16 @@
    "stage": "diag_figures",
    "paper": "Figure 3(c)",
    "saved_at": "2026-11-08 01:03:14"
+  },
+  "dec_qualitative_0": {
+   "files": [
+    "figures/dec_qualitative_0.png",
+    "figures/dec_qualitative_0.pdf"
+   ],
+   "caption": "Greedy vs. always-on contrastive vs. TGSC decoding.",
+   "stage": "dec_qualitative",
+   "paper": "Figure 5",
+   "saved_at": "2026-11-08 01:03:36"
   }
  },
  "tables": {

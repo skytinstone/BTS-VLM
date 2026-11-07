@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v1_quick",
- "updated_at": "2026-11-08 01:03:11",
+ "updated_at": "2026-11-08 01:03:36",
  "stages": [
   {
    "key": "diag_example",
@@ -30,12 +30,12 @@
   {
    "key": "diag_figures",
    "label": "1 진단·그림",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_qualitative",
    "label": "2 디코딩·정성",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_greedy",
@@ -148,29 +148,26 @@
    "state": "pending"
   }
  ],
- "current": "diag_pope_adversarial",
- "current_label": "1 진단·POPE adversarial",
- "stage_index": 5,
+ "current": "dec_qualitative",
+ "current_label": "2 디코딩·정성",
+ "stage_index": 7,
  "n_stages": 29,
- "done": 20,
- "total": 20,
+ "done": 3,
+ "total": 3,
  "percent": 100.0,
- "started_at": "2026-11-08 01:03:06",
- "elapsed": "0:00:04",
+ "started_at": "2026-11-08 01:03:18",
+ "elapsed": "0:00:18",
  "remaining": "0:00:00",
- "eta": "2026-11-08 01:03:11",
- "rate": "4.23 it/s",
- "metrics": {
-  "acc": "0.8500",
-  "f1": "0.8889",
-  "gate": "0.0000"
- },
+ "eta": "2026-11-08 01:03:36",
+ "rate": "6.2 s/it",
+ "metrics": {},
  "gpu": "14.1 GB (peak 14.6) / 85 GB",
  "events": [
   "01:00:34  [1 진단·예시] 완료",
   "01:01:48  [1 진단·캡션] 완료",
   "01:01:54  [1 진단·POPE random] 완료",
   "01:02:33  [1 진단·POPE popular] 완료",
-  "01:03:11  [1 진단·POPE adversarial] 완료"
+  "01:03:11  [1 진단·POPE adversarial] 완료",
+  "01:03:36  [2 디코딩·정성] 완료"
  ]
 }
