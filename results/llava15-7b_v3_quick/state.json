@@ -146,5 +146,9 @@
  "chair_base_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 01:52:48"
+ },
+ "chair_base_vcd": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:52:54"
  }
 }
