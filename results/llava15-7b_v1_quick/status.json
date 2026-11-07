@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v1_quick",
- "updated_at": "2026-11-08 01:14:56",
+ "updated_at": "2026-11-08 01:15:05",
  "stages": [
   {
    "key": "diag_example",
@@ -140,7 +140,7 @@
   {
    "key": "eval_papo_adversarial_tgsc",
    "label": "5 평가 papo·adversarial·tgsc",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_tables",
@@ -148,30 +148,30 @@
    "state": "pending"
   }
  ],
- "current": "eval_papo_adversarial_greedy",
- "current_label": "5 평가 papo·adversarial·greedy",
- "stage_index": 27,
+ "current": "eval_papo_adversarial_tgsc",
+ "current_label": "5 평가 papo·adversarial·tgsc",
+ "stage_index": 28,
  "n_stages": 29,
  "done": 20,
  "total": 20,
  "percent": 100.0,
- "started_at": "2026-11-08 01:14:48",
+ "started_at": "2026-11-08 01:14:57",
  "elapsed": "0:00:07",
  "remaining": "0:00:00",
- "eta": "2026-11-08 01:14:56",
- "rate": "2.59 it/s",
+ "eta": "2026-11-08 01:15:05",
+ "rate": "2.62 it/s",
  "metrics": {
   "acc": "0.8500",
   "f1": "0.8889",
-  "gate": "0.0000"
+  "gate": "0.3375"
  },
  "gpu": "14.2 GB (peak 14.9) / 85 GB",
  "events": [
-  "01:14:01  [4 PAPO 학습] 완료",
   "01:14:15  [5 평가 papo·random·greedy] 완료",
   "01:14:24  [5 평가 papo·random·tgsc] 완료",
   "01:14:35  [5 평가 papo·popular·greedy] 완료",
   "01:14:45  [5 평가 papo·popular·tgsc] 완료",
-  "01:14:56  [5 평가 papo·adversarial·greedy] 완료"
+  "01:14:56  [5 평가 papo·adversarial·greedy] 완료",
+  "01:15:05  [5 평가 papo·adversarial·tgsc] 완료"
  ]
 }
