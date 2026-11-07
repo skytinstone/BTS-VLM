@@ -1,0 +1,24 @@
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a person in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "776", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a person in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "890", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a car in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "116", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a book in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "1312", "latency_s": 0.067}
+{"pred": "yes", "label": "no", "text": "Yes", "question": "Is there a person in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2240", "latency_s": 0.067}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a bottle in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "1521", "latency_s": 0.067}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there an orange in the imange?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2153", "latency_s": 0.067}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a toothbrush in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "177", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there an umbrella in the imange?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "1870", "latency_s": 0.067}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a surfboard in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "1869", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a cup in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2056", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a car in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "488", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a dog in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2400", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a chair in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2630", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a car in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2930", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a person in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "640", "latency_s": 0.067}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a person in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2426", "latency_s": 0.1077}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a cell phone in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2681", "latency_s": 0.1077}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a truck in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "316", "latency_s": 0.1077}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a person in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "1975", "latency_s": 0.1077}
+{"pred": "yes", "label": "no", "text": "Yes, there is a truck in", "question": "Is there a truck in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "30", "latency_s": 0.1077}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a person in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "2233", "latency_s": 0.1077}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a dining table in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "1826", "latency_s": 0.1077}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a person in the image?", "bts0": null, "gate_rate": 0.0, "changed": 0, "id": "608", "latency_s": 0.1077}

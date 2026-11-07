@@ -27,5 +27,44 @@
   },
   "status": "done",
   "finished_at": "2026-11-08 01:49:42"
+ },
+ "dec_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:49:49"
+ },
+ "dec_always": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:49:51"
+ },
+ "dec_tgsc_tau0.35": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:49:54"
+ },
+ "dec_tgsc_tau0.65": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:49:56"
+ },
+ "dec_grid_a1.0_g0.1": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:49:59"
+ },
+ "dec_grid_a1.0_g0.01": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:50:01"
+ },
+ "dec_grid_a3.0_g0.1": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:50:04"
+ },
+ "dec_grid_a3.0_g0.01": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:50:06"
+ },
+ "dec_figures": {
+  "best_tau": 0.65,
+  "best_alpha": 1.0,
+  "best_gamma": 0.1,
+  "status": "done",
+  "finished_at": "2026-11-08 01:50:07"
  }
 }
