@@ -94,6 +94,17 @@
    "stage": "dec_figures",
    "paper": "Table A2",
    "saved_at": "2026-11-08 01:50:06"
+  },
+  "pairs_examples": {
+   "files": [
+    "tables/pairs_examples.csv",
+    "tables/pairs_examples.tex",
+    "tables/pairs_examples.md"
+   ],
+   "caption": "Examples of PAPO preference pairs (rejected = blind response).",
+   "stage": "pairs",
+   "paper": "Table A1",
+   "saved_at": "2026-11-08 01:53:11"
   }
  }
 }
