@@ -102,5 +102,9 @@
  "eval_base_adversarial_vcd": {
   "status": "done",
   "finished_at": "2026-11-08 02:01:16"
+ },
+ "eval_base_adversarial_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 02:01:20"
  }
 }
