@@ -6,6 +6,7 @@
    so the policy is pushed hardest away from prior-driven tokens.
 
 Reference model = the same base model with the LoRA adapter disabled (memory-efficient).
+Works with bf16 LoRA (A100, default) or QLoRA (4-bit, smaller GPUs).
 """
 from __future__ import annotations
 
@@ -93,7 +94,11 @@ def papo_loss(model, processor, pair, beta: float = 0.1, lam: float = 1.0):
 def add_lora(model, r: int = 16, alpha: int = 32, dropout: float = 0.05):
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 
-    model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    if getattr(model, "is_loaded_in_4bit", False) or getattr(model, "is_loaded_in_8bit", False):
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    else:  # bf16 LoRA (A100): keep weights in bf16, just enable checkpointing
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        model.enable_input_require_grads()
     cfg = LoraConfig(
         r=r, lora_alpha=alpha, lora_dropout=dropout, bias="none",
         # adapt only the language model, not the vision tower / projector

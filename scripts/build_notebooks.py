@@ -21,9 +21,10 @@ def badge(name):
 
 
 SETUP = code(f'''
-# ▶ 런타임 > 런타임 유형 변경 > GPU (T4 이상, 학습은 L4/A100 권장)
+# ▶ 런타임 > 런타임 유형 변경 > A100 GPU + 높은 RAM
 # 비공개 레포라면: 왼쪽 🔑(Secrets)에 GITHUB_TOKEN 추가 + 노트북 액세스 허용
 import os
+!nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 REPO = "{REPO}"
 try:
     from google.colab import userdata
@@ -42,8 +43,10 @@ else:
 LOAD = code('''
 import torch, bts
 from bts import load_model
-model, processor = load_model("llava-hf/llava-1.5-7b-hf", load_in_4bit=True)
-print(torch.cuda.get_device_name(0), "| params on", model.device)
+MODEL_ID = "llava-hf/llava-1.5-7b-hf"   # A100이면 "llava-hf/llava-1.5-13b-hf"도 가능
+model, processor = load_model(MODEL_ID, dtype=torch.bfloat16)   # A100: bf16, 양자화 없음
+print(torch.cuda.get_device_name(0), "| dtype", model.dtype,
+      f"| GPU mem {torch.cuda.memory_allocated()/1e9:.1f} GB")
 ''')
 
 DRIVE = code('''
@@ -136,10 +139,10 @@ notebooks[name] = [
 {badge(name)}
 
 **목표 (기여 C2):** 모델이 *이미지를 보지 않고* 했을 답(blind response)을 dispreferred 샘플로 사용하고,
-rejected 토큰마다 $w_t = 1 + \\lambda\\cdot\\mathrm{{BTS}}_t$ 로 가중한 DPO로 QLoRA 학습합니다.
+rejected 토큰마다 $w_t = 1 + \\lambda\\cdot\\mathrm{{BTS}}_t$ 로 가중한 DPO로 **bf16 LoRA** 학습합니다.
 
 - Reference 모델 = 같은 모델에서 LoRA를 끈 상태 (메모리 절약)
-- 권장 GPU: **L4 / A100** (T4는 느리지만 소량 데이터로 동작 확인 가능)
+- 환경: **A100 + 높은 RAM** (bf16, 양자화 없음). 처음엔 `N_TRAIN=200`으로 동작 확인 후 늘리세요.
 - ⚠️ POPE 등 **평가용 데이터로 학습하지 마세요.**
 """),
     SETUP, DRIVE, LOAD,
@@ -152,7 +155,7 @@ rejected 토큰마다 $w_t = 1 + \\lambda\\cdot\\mathrm{{BTS}}_t$ 로 가중한 
 from datasets import load_dataset
 
 DATASET = "lmms-lab/VQAv2"   # ← 확인/변경 필요
-N_TRAIN = 500
+N_TRAIN = 2000       # A100 기준; 동작 확인용은 200
 
 def load_train_samples(n=N_TRAIN):
     ds = load_dataset(DATASET, split="validation", streaming=True)
@@ -179,7 +182,7 @@ print(len(pairs), "pairs")
 for p in pairs[:3]:
     print("Q:", p["question"], "| chosen:", p["chosen"], "| rejected(blind):", p["rejected"])
 '''),
-    md("## 3. QLoRA + PAPO 학습"),
+    md("## 3. LoRA (bf16) + PAPO 학습"),
     code('''
 from bts.papo import add_lora, train_papo
 model = add_lora(model, r=16, alpha=32)
@@ -278,7 +281,7 @@ notebooks[name] = [
 from bts.pope import load_pope, evaluate
 import pandas as pd
 
-N = 300              # split당 샘플 수 (전체: None)
+N = 500              # split당 샘플 수 (전체 3000: None, 시간이 오래 걸림)
 TAU = 0.5            # 03 노트북에서 고른 값
 ADAPTER_DIR = f"{SAVE_DIR}/papo_lora_lam1.0"   # 02 노트북 결과 (없으면 base만 평가)
 
@@ -321,7 +324,7 @@ for fname, cells in notebooks.items():
         c["source"] = [l + "\n" for l in c["source"].split("\n")]
         c["source"][-1] = c["source"][-1].rstrip("\n")
     nb = {"cells": cells, "nbformat": 4, "nbformat_minor": 0,
-          "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"},
+          "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "A100", "machine_shape": "hm"},
                        "kernelspec": {"name": "python3", "display_name": "Python 3"},
                        "language_info": {"name": "python"}}}
     (OUT / fname).write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")

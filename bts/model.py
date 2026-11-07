@@ -6,18 +6,22 @@ import torch
 DEFAULT_MODEL_ID = "llava-hf/llava-1.5-7b-hf"
 
 
-def load_model(model_id: str = DEFAULT_MODEL_ID, load_in_4bit: bool = True,
-               attn_implementation: str = "sdpa"):
-    """Load a LLaVA model + processor. 4-bit keeps 7B inside a Colab T4/L4."""
+def load_model(model_id: str = DEFAULT_MODEL_ID, load_in_4bit: bool = False,
+               dtype: torch.dtype = torch.bfloat16, attn_implementation: str = "sdpa"):
+    """Load a LLaVA model + processor.
+
+    Default: full bf16 (Colab A100). 7B ~ 15GB, 13B ~ 27GB of GPU memory.
+    Set load_in_4bit=True (and dtype=torch.float16) for T4/L4.
+    """
     from transformers import AutoProcessor, LlavaForConditionalGeneration
 
-    kwargs = dict(torch_dtype=torch.float16, device_map="auto",
+    kwargs = dict(torch_dtype=dtype, device_map="auto",
                   attn_implementation=attn_implementation)
     if load_in_4bit:
         from transformers import BitsAndBytesConfig
         kwargs["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=True,
-            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_compute_dtype=dtype,
             bnb_4bit_quant_type="nf4",
             bnb_4bit_use_double_quant=True,
         )
