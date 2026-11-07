@@ -86,5 +86,9 @@
  "eval_base_popular_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 02:00:45"
+ },
+ "eval_base_popular_vcd": {
+  "status": "done",
+  "finished_at": "2026-11-08 02:00:54"
  }
 }
