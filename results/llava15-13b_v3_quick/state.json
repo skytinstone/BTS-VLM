@@ -70,5 +70,9 @@
  "dec_qualitative": {
   "status": "done",
   "finished_at": "2026-11-08 02:00:15"
+ },
+ "eval_base_random_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 02:00:25"
  }
 }
