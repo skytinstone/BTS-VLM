@@ -105,5 +105,9 @@
  "eval_papo_random_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 01:14:15"
+ },
+ "eval_papo_random_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:14:24"
  }
 }
