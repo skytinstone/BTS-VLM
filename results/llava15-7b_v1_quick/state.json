@@ -86,5 +86,16 @@
   "n_pairs": 40,
   "status": "done",
   "finished_at": "2026-11-08 01:05:50"
+ },
+ "train_papo_lam1p0": {
+  "lam": 1.0,
+  "epochs": 1,
+  "lr": 5e-05,
+  "beta": 0.1,
+  "grad_accum": 8,
+  "save_every": 2,
+  "sync_every_min": 5,
+  "status": "done",
+  "finished_at": "2026-11-08 01:14:01"
  }
 }

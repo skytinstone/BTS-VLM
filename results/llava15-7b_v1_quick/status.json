@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v1_quick",
- "updated_at": "2026-11-08 01:13:12",
+ "updated_at": "2026-11-08 01:14:01",
  "stages": [
   {
    "key": "diag_example",
@@ -105,7 +105,7 @@
   {
    "key": "train_papo_lam1p0",
    "label": "4 PAPO 학습",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "figures_papo_lam1p0",
@@ -148,26 +148,32 @@
    "state": "pending"
   }
  ],
- "current": "pairs",
- "current_label": "4 선호 쌍",
- "stage_index": 20,
+ "current": "train_papo_lam1p0",
+ "current_label": "4 PAPO 학습",
+ "stage_index": 21,
  "n_stages": 29,
  "done": 40,
  "total": 40,
  "percent": 100.0,
- "started_at": "2026-11-08 01:13:12",
- "elapsed": "0:00:00",
- "remaining": "-",
- "eta": "-",
- "rate": "-",
- "metrics": {},
- "gpu": "14.1 GB (peak 14.6) / 85 GB",
+ "started_at": "2026-11-08 01:13:16",
+ "elapsed": "0:00:44",
+ "remaining": "0:00:00",
+ "eta": "2026-11-08 01:14:01",
+ "rate": "1.1 s/it",
+ "metrics": {
+  "epoch": "1/1",
+  "opt_step": "5",
+  "loss": "0.6546",
+  "margin": "0.8193",
+  "bts_w": "1.5815"
+ },
+ "gpu": "14.4 GB (peak 14.9) / 85 GB",
  "events": [
-  "01:05:09  [4 데이터 캐시] 완료",
-  "01:05:50  [4 선호 쌍] 완료",
   "01:13:12  이전 세션에서 40/40 완료 → 이어서 진행",
-  "01:13:12  [4 데이터 캐시] 완료",
-  "01:13:12  이전 세션에서 40/40 완료 → 이어서 진행",
-  "01:13:12  [4 선호 쌍] 완료"
+  "01:13:12  [4 선호 쌍] 완료",
+  "01:13:34  💾 체크포인트 저장 (step 16, opt_step 2)",
+  "01:13:51  💾 체크포인트 저장 (step 32, opt_step 4)",
+  "01:14:01  💾 체크포인트 저장 (step 40, opt_step 5)",
+  "01:14:01  [4 PAPO 학습] 완료"
  ]
 }
