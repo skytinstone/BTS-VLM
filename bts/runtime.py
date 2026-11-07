@@ -138,9 +138,8 @@ class Run:
         f = self.dir / "tables" / f"{name}.csv"
         df.to_csv(f, index=index)
         out.append(f"tables/{f.name}")
-        try:
-            tex = df.to_latex(index=index, float_format=float_format.__mod__,
-                              caption=caption or None, label=f"tab:{name}")
+        try:  # tabular only (no float/caption): \input by paper/latex/main.tex via \restab{name}
+            tex = df.to_latex(index=index, float_format=float_format.__mod__, escape=True)
             (self.dir / "tables" / f"{name}.tex").write_text(tex, encoding="utf-8")
             out.append(f"tables/{name}.tex")
         except Exception as ex:

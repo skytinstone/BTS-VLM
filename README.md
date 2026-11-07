@@ -62,7 +62,17 @@ results/        # 노트북이 자동 업로드하는 결과
 
 노트북을 고칠 때는 `scripts/build_notebooks.py`를 수정한 뒤 `python scripts/build_notebooks.py`를 실행하세요.
 
-## Paper drafts
+## Paper (LaTeX)
+
+[paper/latex/main.tex](paper/latex/main.tex)는 NeurIPS 스타일("Attention Is All You Need"와 같은 Times 글꼴, 제목 위아래 굵은/얇은 선, 들여쓴 초록)의 논문 초안입니다.
+
+- 기본은 2단 레이아웃이고, `main.tex`의 `\onecolfalse`를 `\onecoltrue`로 바꾸면 1단 NeurIPS 레이아웃이 됩니다.
+- 그림과 표는 `results/<RUN_NAME>/`에서 자동으로 불러옵니다(`esfig`, `estab`). 아직 결과가 없으면 빨간 [TBD] 상자가 표시됩니다.
+- 빨간 `[TBD: ...]`는 실험 후 채울 부분입니다. `tsdraftfalse`로 한 번에 숨길 수 있습니다.
+- 빌드: `cd paper/latex && latexmk -pdf main.tex`, 또는 Overleaf에 업로드합니다.
+- `references.bib`는 기억에 의존해 작성했으므로, 투고 전에 저자·학회·연도를 검증해야 합니다.
+
+## Paper drafts (Markdown)
 - [Abstract](paper/01_abstract.md)
 - [Contributions](paper/02_contributions.md)
 - [Related work comparison](paper/03_related_work_table.md)

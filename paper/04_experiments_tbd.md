@@ -16,7 +16,7 @@
 | Figure 4 | `figures/dec_tau_sensitivity.{png,pdf}` | 03 | [TBD] |
 | Figure 5 | `figures/dec_qualitative_{0,1,2}.{png,pdf}` | 03 | [TBD] |
 | Figure 6 | `figures/ablation_bars.{png,pdf}` | 04 | [TBD] |
-| Figure A1 | `figures/train_curves_papo_lam1.0.{png,pdf}` | 02 | [TBD] |
+| Figure A1 | `figures/train_curves_papo_lam1p0.{png,pdf}` | 02 | [TBD] |
 | Table 1 | `paper/03_related_work_table.md` | – | 초안 완료 |
 | Table 2 | `tables/diag_auroc.{csv,tex,md}` | 01 | [TBD] |
 | Table 3 | `tables/main_pope.{csv,tex,md}` | 04 | [TBD] |
@@ -105,6 +105,6 @@
 
 ## Appendix
 
-**Figure A1.** PAPO training curves → `results/llava15-7b_v1/figures/train_curves_papo_lam1.0.png` **[TBD]**
+**Figure A1.** PAPO training curves → `results/llava15-7b_v1/figures/train_curves_papo_lam1p0.png` **[TBD]**
 
 **Table A1.** Preference pair examples → `results/llava15-7b_v1/tables/pairs_examples.md` **[TBD]**

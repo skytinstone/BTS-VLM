@@ -1,0 +1,480 @@
+% =====================================================================
+%  BTS: Treating Blind Trust Syndrome in Language Priors
+%       Towards Hallucination-Free Vision-Language Models
+%  Draft v0.1  --  red [TBD: ...] markers are filled after the Colab runs.
+%  Build:  latexmk -pdf main.tex   (or upload the repo to Overleaf)
+% =====================================================================
+\newif\ifonecol
+\onecolfalse          % \onecoltrue -> single-column NeurIPS layout ("Attention Is All You Need")
+\ifonecol
+  \documentclass[10pt]{article}
+  \usepackage[onecolumn]{btsstyle}
+\else
+  \documentclass[10pt,twocolumn]{article}
+  \usepackage{btsstyle}
+\fi
+% \btsdraftfalse      % uncomment to hide all TBD markers
+
+% ---------------------------------------------------------------- notation
+\newcommand{\pv}{p_{\mathrm{vis}}}
+\newcommand{\pb}{p_{\mathrm{blind}}}
+\newcommand{\lv}{\ell^{\mathrm{vis}}}
+\newcommand{\lb}{\ell^{\mathrm{blind}}}
+\newcommand{\BTS}{\mathrm{BTS}}
+\newcommand{\JSD}{\mathrm{JSD}}
+\newcommand{\pref}{\pi_{\mathrm{ref}}}
+\newcommand{\ptheta}{\pi_{\theta}}
+
+\btstitle{BTS: Treating Blind Trust Syndrome in Language Priors\\
+          Towards Hallucination-Free Vision-Language Models}
+\btsauthor{%
+  {\large\bfseries Minseok Shin}\\[4pt]
+  Horcrux Technologies, Seoul, Republic of Korea\\
+  \texttt{https://www.horcruxtechnologies.com}\\
+  \texttt{horcruxtech.ai@gmail.com}\quad\texttt{stevenshin16@korea.ac.kr}}
+
+\btsabstract{%
+Vision-language models (VLMs) frequently describe objects, attributes and relations that are absent from the input image. We argue that a central cause of this behaviour is what we term \emph{Blind Trust Syndrome} (BTS): during generation the model progressively over-trusts its language priors and under-uses the visual evidence, so that its predictions become nearly indistinguishable from those it would make \emph{without seeing the image at all}. We first show that BTS is measurable. We introduce the \emph{BTS score}, a training-free, token-level diagnostic that contrasts the image-conditioned next-token distribution with an image-ablated (``blind'') one, and find that hallucinated answers carry significantly higher BTS scores than grounded ones \TBD{AUROC $=$ X on POPE}. Building on this diagnosis we propose a two-stage treatment driven by the same signal. \emph{Prior-Aware Preference Optimization} (PAPO) uses the model's own blind responses as dispreferred samples and re-weights the preference objective token by token with the BTS score, teaching the model to move away from what it would say without looking. \emph{Trust-Gated Self-Correction} (TGSC) applies a contrastive correction against the blind distribution only when the BTS score signals blind trust, leaving grounded tokens untouched. On LLaVA-1.5-7B, BTS \TBD{reduces hallucination on POPE by X F1 on the adversarial split}, outperforms training-only and decoding-only baselines, and \TBD{preserves general capability} with \TBD{X\%} additional latency. Ablations show that the two stages are complementary: training lowers the base rate of blind trust, while gated decoding corrects the residual cases.}
+
+\btskeywords{vision-language models; object hallucination; language priors; preference optimization; contrastive decoding; self-correction.}
+
+\begin{document}
+\btsmaketitle
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Large vision-language models (VLMs) such as LLaVA~\citep{liu2023llava,liu2024llava15} pair a vision encoder with a large language model and answer free-form questions about images. Their fluency hides a persistent failure: they \emph{hallucinate}, confidently mentioning objects, attributes or relations that the image does not contain~\citep{rohrbach2018chair,li2023pope,bai2024survey}. Hallucination is not a cosmetic defect; it is the main obstacle to deploying VLMs where the answer must be grounded in what is actually visible.
+
+A recurring explanation is that the language model inside a VLM brings strong \emph{priors} that can override the visual input~\citep{agrawal2018dont,leng2024vcd}. If ``fork'' usually follows ``a plate with a knife and'', the model may write ``fork'' whether or not a fork is in the picture. We make this intuition operational. We call the failure mode \textbf{Blind Trust Syndrome (BTS)}: the model's next-token distribution with the image becomes almost the same as the distribution it would produce with the image removed, and the chosen token is one that the blind model already predicts with high confidence. In that regime the model is, in effect, generating with its eyes closed.
+
+\begin{table}[t]
+\caption{Headline results on LLaVA-1.5-7B. POPE: adversarial split. Gate rate: fraction of decoding steps corrected by TGSC. \TBD{fill from \texttt{main\_pope} and \texttt{dec\_tau\_sweep}}.}
+\label{tab:headline}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & POPE Acc. & POPE F1 & Gate rate \\
+\midrule
+Baseline (greedy)        & \tbdval & \tbdval & -- \\
++ TGSC (decoding only)   & \tbdval & \tbdval & \tbdval \\
++ PAPO (training only)   & \tbdval & \tbdval & -- \\
+\textbf{BTS (full)}      & \tbdval & \tbdval & \tbdval \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Treating BTS raises three questions that existing methods answer only in part. \emph{Can blind trust be detected?} Decoding-time methods contrast the model with a perturbed copy of itself~\citep{leng2024vcd,wang2024icd,favero2024m3id}, but use the contrast as a correction, not as a diagnostic that can be validated against ground truth. \emph{Where should the treatment act?} Training-based methods~\citep{liu2024lrv,sun2023llavarlhf,yu2024rlhfv,zhou2024povid} change the model's tendencies but leave residual errors at inference time; decoding-based methods~\citep{leng2024vcd,huang2024opera,chen2024halc} correct inference-time errors but cannot change the underlying tendency, and usually intervene at \emph{every} token. \emph{Can one signal drive both?} We show that it can.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=1.0cm, inner sep=4pt, line width=0.6pt},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.6pt}]
+  % inputs
+  \node[box, fill=gray!10, minimum width=2.4cm] (img) at (0, 1.2) {Image $I$};
+  \node[box, fill=gray!10, minimum width=2.4cm] (q)   at (0,-1.2) {Question $x$,\\ prefix $y_{<t}$};
+  % two streams
+  \node[box, fill=blue!12,   minimum width=3.8cm] (vis) at (4.4, 1.2) {VLM \textbf{visual} stream\\ $\pv(\cdot \mid I, x, y_{<t})$};
+  \node[box, fill=orange!18, minimum width=3.8cm] (bl)  at (4.4,-1.2) {VLM \textbf{blind} stream\\ $\pb(\cdot \mid x, y_{<t})$};
+  \node[font=\scriptsize, text=black!60] at (4.4, 0) {same weights, image removed};
+  \draw[arr] (img.east) -- (vis.west);
+  \draw[arr] (q.east) -- (bl.west);
+  \draw[arr] (q.north east) -- (vis.south west);
+  % diagnosis
+  \node[box, fill=red!10, minimum width=4.0cm] (bts) at (9.4, 0)
+       {\textbf{Diagnose}: BTS score (Eq.~\ref{eq:bts})\\ $\BTS_t = \pb(\hat y_t)\bigl(1-\JSD/\ln 2\bigr)$};
+  \draw[arr] (vis.east) -- (bts.north west);
+  \draw[arr] (bl.east) -- (bts.south west);
+  % gate
+  \node[diamond, draw, aspect=2.2, fill=yellow!20, inner sep=1.5pt, line width=0.6pt] (gate) at (13.3, 0) {$\BTS_t > \tau$\,?};
+  \draw[arr] (bts.east) -- (gate.west);
+  % branches
+  \node[box, fill=green!12, minimum width=4.2cm] (tgsc) at (17.2, 1.2)
+       {\textbf{Treat (decoding)}: TGSC\\ $(1+\alpha)\,\lv_t - \alpha\,\lb_t$};
+  \node[box, fill=gray!8, minimum width=4.2cm] (keep) at (17.2,-1.2)
+       {keep $\arg\max_v \pv(v)$\\ (no intervention)};
+  \draw[arr] (gate.north) |- node[pos=0.3, left, font=\scriptsize] {yes} (tgsc.west);
+  \draw[arr] (gate.south) |- node[pos=0.3, left, font=\scriptsize] {no} (keep.west);
+  \node[box, minimum width=1.0cm] (out) at (20.7, 0) {$y_t$};
+  \draw[arr] (tgsc.east) -- (out.north west);
+  \draw[arr] (keep.east) -- (out.south west);
+  % training
+  \node[box, fill=violet!10, minimum width=21.6cm] (papo) at (10.0,-3.5)
+       {\textbf{Treat (training)}: PAPO \quad preferred $y^{+}$ = reference answer \quad vs.\quad
+        dispreferred $y^{-}$ = the model's own \emph{blind} response\\
+        token weights $w_t = 1 + \lambda\,\BTS_t$ on $y^{-}$ \quad $\Rightarrow$ \quad LoRA update of the VLM (Eq.~\ref{eq:papo})};
+  \draw[arr, dashed] (bl.south) -- node[right, font=\scriptsize] {generates $y^{-}$} (bl.south |- papo.north);
+  \draw[arr, dashed] (bts.south) -- node[right, font=\scriptsize] {weights $w_t$} (bts.south |- papo.north);
+\end{tikzpicture}}
+\caption{Overview. The same VLM is run with and without the image. The BTS score measures how much the image actually changed the prediction (\emph{diagnosis}). It gates a contrastive correction at decoding time (TGSC) and weights a preference objective at training time (PAPO) (\emph{treatment}).}
+\label{fig:overview}
+\end{figure*}
+
+This paper introduces \textbf{BTS}, a diagnosis-and-treatment framework built on a single quantity, the BTS score (Figure~\ref{fig:overview}). Our contributions are:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Diagnosis.} We formalize Blind Trust Syndrome and propose the BTS score, a training-free, token-level measure that contrasts image-conditioned and image-ablated predictions (Section~\ref{sec:diagnosis}). We show that it predicts hallucinated answers \TBD{AUROC X / Y / Z on the three POPE splits} and that blind trust \TBD{accumulates with generation length} (Section~\ref{sec:res-diag}).
+  \item \textbf{Training treatment: PAPO.} A preference objective whose dispreferred samples are the model's own blind responses and whose rejected-token log-probabilities are re-weighted by the BTS score (Section~\ref{sec:papo}). It needs no human annotation and no external teacher model.
+  \item \textbf{Decoding treatment: TGSC.} A decoding rule that applies a contrastive correction \emph{only} when the BTS score exceeds a threshold $\tau$ (Section~\ref{sec:tgsc}); it corrects \TBD{X\%} of the tokens while matching or exceeding always-on correction.
+  \item \textbf{Evidence of complementarity.} A training $\times$ decoding ablation on POPE \TBD{and CHAIR, AMBER, HallusionBench} shows that the two stages add up (Section~\ref{sec:res-ablation}). Code and Colab notebooks are released.
+\end{itemize}
+
+\paragraph{Organization.} Section~\ref{sec:related} positions the work; Section~\ref{sec:background} fixes notation; Section~\ref{sec:method} defines the BTS score, PAPO and TGSC; Sections~\ref{sec:setup}--\ref{sec:analysis} give the setup, results and analysis; Section~\ref{sec:discussion} discusses limitations. Proofs and full tables are in the appendix.
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Hallucination in VLMs.} Object hallucination was first quantified for image captioning with CHAIR~\citep{rohrbach2018chair}; POPE~\citep{li2023pope} turned it into a balanced yes/no probe with random, popular and adversarial negatives, and AMBER~\citep{wang2023amber}, HallusionBench~\citep{guan2024hallusionbench} and MMHal-Bench~\citep{sun2023llavarlhf} extend the evaluation to attributes, relations and visual illusions. Surveys~\citep{bai2024survey} identify over-reliance on language priors as a leading cause, echoing earlier findings in visual question answering~\citep{agrawal2018dont,goyal2017vqav2}.
+
+\paragraph{Training-based mitigation.} LRV-Instruction~\citep{liu2024lrv} adds negative instructions; LLaVA-RLHF~\citep{sun2023llavarlhf} and RLHF-V~\citep{yu2024rlhfv} align with human or fact-augmented feedback; HA-DPO~\citep{zhao2023hadpo} and POVID~\citep{zhou2024povid} apply direct preference optimization (DPO)~\citep{rafailov2023dpo} with rewritten or AI-generated dispreferred answers, POVID also using distorted images. These methods change the model but treat every token of a dispreferred answer alike and offer no inference-time correction.
+
+\paragraph{Decoding-based mitigation.} Contrastive decoding~\citep{li2023contrastive} subtracts a weaker distribution from a stronger one. VCD~\citep{leng2024vcd} contrasts the model with itself on a noised image, ICD~\citep{wang2024icd} on a disturbed instruction, and M3ID~\citep{favero2024m3id} amplifies the mutual information between image and tokens. OPERA~\citep{huang2024opera} penalizes an attention pattern of ``over-trust'' in summary tokens during beam search, HALC~\citep{chen2024halc} contrasts fields of view with the help of a detector, and PAI~\citep{liu2024pai} amplifies attention on image tokens. Most of these intervene uniformly at every step.
+
+\paragraph{Post-hoc correction.} Woodpecker~\citep{yin2023woodpecker} verifies claims with expert models, LURE~\citep{zhou2024lure} trains a revisor, and Volcano~\citep{lee2024volcano} revises with self-feedback. They act after generation and typically require additional models or passes.
+
+\paragraph{Positioning.} Table~\ref{tab:related} summarizes the comparison. BTS differs in using \emph{one} diagnostic signal, the divergence between image-conditioned and image-\emph{removed} predictions, both to shape training and to \emph{gate} decoding. OPERA's ``over-trust'' concerns an attention pattern over summary tokens; BTS concerns the language prior itself and is measured on the output distribution.
+
+\begin{table*}[t]
+\caption{Comparison with existing hallucination-mitigation methods. \checkmark: yes; $\triangle$: partly (the image is distorted rather than removed, so the language prior is not isolated). \TBD{verify venues and add 2025--2026 work}.}
+\label{tab:related}
+\centering\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llcccp{4.6cm}ccc@{}}
+\toprule
+Method & Venue & Train & Decode & Post-hoc & Detection signal & Prior contrast & Gated & Extra model \\
+\midrule
+LRV-Instruction~\citep{liu2024lrv} & ICLR'24 & \checkmark & & & robust instruction data & & & \checkmark \\
+LLaVA-RLHF~\citep{sun2023llavarlhf} & Findings ACL'24 & \checkmark & & & reward model & & & \checkmark \\
+RLHF-V~\citep{yu2024rlhfv} & CVPR'24 & \checkmark & & & human segment-level correction & & & \\
+HA-DPO~\citep{zhao2023hadpo} & arXiv'23 & \checkmark & & & rewritten preference pairs & & & \checkmark \\
+POVID~\citep{zhou2024povid} & arXiv'24 & \checkmark & & & distorted image $\to$ dispreferred & $\triangle$ & & \checkmark \\
+VCD~\citep{leng2024vcd} & CVPR'24 & & \checkmark & & distorted-image contrast & $\triangle$ & & \\
+ICD~\citep{wang2024icd} & Findings ACL'24 & & \checkmark & & disturbed-instruction contrast & $\triangle$ & & \\
+M3ID~\citep{favero2024m3id} & CVPR'24 & & \checkmark & & visual mutual information & \checkmark & $\triangle$ & \\
+OPERA~\citep{huang2024opera} & CVPR'24 & & \checkmark & & attention over-trust pattern & & \checkmark & \\
+HALC~\citep{chen2024halc} & ICML'24 & & \checkmark & & field-of-view contrast & & & \checkmark \\
+PAI~\citep{liu2024pai} & ECCV'24 & & \checkmark & & image-attention amplification & \checkmark & & \\
+Woodpecker~\citep{yin2023woodpecker} & arXiv'23 & & & \checkmark & expert models + LLM & & & \checkmark \\
+LURE~\citep{zhou2024lure} & ICLR'24 & & & \checkmark & hallucination statistics & & & \checkmark \\
+Volcano~\citep{lee2024volcano} & NAACL'24 & \checkmark & & \checkmark & self-feedback & & & \\
+\midrule
+\textbf{BTS (ours)} & -- & \checkmark & \checkmark & & \textbf{BTS score (image vs.\ blind)} & \checkmark & \checkmark & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+% =====================================================================
+\section{Background}
+\label{sec:background}
+
+\subsection{Autoregressive VLMs}
+A VLM such as LLaVA-1.5~\citep{liu2024llava15} encodes an image $I$ into visual tokens, prepends them to the text prompt $x$, and generates an answer $y=(y_1,\dots,y_T)$ token by token from a vocabulary $\mathcal{V}$. At step $t$ the model produces logits $\lv_t\in\mathbb{R}^{|\mathcal{V}|}$ and the distribution
+\begin{equation}
+  \pv(\cdot) = \operatorname{softmax}(\lv_t), \qquad \lv_t = f_\theta(I, x, y_{<t}).
+  \label{eq:pv}
+\end{equation}
+Table~\ref{tab:notation} in Appendix~\ref{app:details} lists all symbols.
+
+\subsection{The blind distribution}
+Because the language model inside a VLM is a complete language model, the same network can be run \emph{without} the image by simply removing the image tokens from the prompt. This gives the \emph{blind} logits and distribution
+\begin{equation}
+  \pb(\cdot) = \operatorname{softmax}(\lb_t), \qquad \lb_t = f_\theta(\varnothing, x, y_{<t}),
+  \label{eq:pb}
+\end{equation}
+conditioned on exactly the same question and prefix. $\pb$ is the model's language prior for the next token: what it would say if it could not see. Unlike a noised or masked image~\citep{leng2024vcd}, removing the image isolates the prior instead of perturbing the visual evidence. Both streams share all weights and keep separate KV caches, so the blind stream costs one extra text-only forward pass per step.
+
+% =====================================================================
+\section{Diagnosing and Treating Blind Trust}
+\label{sec:method}
+
+\subsection{The BTS score}
+\label{sec:diagnosis}
+
+Let $\hat y_t = \arg\max_v \pv(v)$ be the token the visual stream would emit. Blind trust has two ingredients: the image changes the prediction little, and the blind model already favours the token. We combine them as follows.
+
+\begin{definition}[BTS score]
+\label{def:bts}
+\begin{equation}
+  \BTS_t = \pb(\hat y_t)\cdot\Bigl(1 - \frac{\JSD(\pv\,\|\,\pb)}{\ln 2}\Bigr),
+  \label{eq:bts}
+\end{equation}
+where $\JSD(p\|q)=\tfrac12\mathrm{KL}(p\|m)+\tfrac12\mathrm{KL}(q\|m)$, $m=\tfrac12(p+q)$, in nats~\citep{lin1991divergence}.
+\end{definition}
+
+\begin{proposition}[Range and limits]
+\label{prop:bts}
+$0 \le \BTS_t \le \pb(\hat y_t) \le 1$. $\BTS_t = \pb(\hat y_t)$ if and only if $\pv=\pb$, and $\BTS_t = 0$ whenever $\pv$ and $\pb$ have disjoint supports or the blind model assigns $\hat y_t$ zero probability.
+\end{proposition}
+
+The proof (Appendix~\ref{app:proof}) uses $0\le\JSD\le\ln 2$. A high score therefore requires \emph{both} that the image did not move the distribution and that the chosen token is already likely without it; a token that is common in language but strongly supported by the image (low agreement) and a token that the image changed (low $\pb(\hat y_t)$) both receive low scores. The score needs no training, no labels and no extra model.
+
+\subsection{Training treatment: Prior-Aware Preference Optimization}
+\label{sec:papo}
+
+\paragraph{Dispreferred samples from the blind model.} For a training example $(I,x,y^{+})$ with a reference answer $y^{+}$, we let the model answer \emph{without} the image, $y^{-}\sim\pb(\cdot\mid x)$ (greedy), and keep the pair when $y^{-}\neq y^{+}$. The blind response is by construction what blind trust would produce, so it is an ideal negative: it is fluent, plausible, and wrong for the reason we want to remove. No human annotation or external model is needed.
+
+\paragraph{BTS-weighted objective.} Let $\pref$ be the frozen initial model and $\ptheta$ the model being trained (LoRA~\citep{hu2022lora} on the language model; the reference is the same network with the adapter disabled). With $\log\pi(y\mid I,x)=\sum_t \log\pi(y_t\mid I,x,y_{<t})$ and per-token weights on the dispreferred response
+\begin{equation}
+  w_t = 1 + \lambda\,\BTS_t^{\mathrm{ref}}(y^{-}_t), \qquad \lambda\ge 0,
+  \label{eq:weights}
+\end{equation}
+computed with the reference model under teacher forcing, PAPO minimizes
+\begin{equation}
+\begin{split}
+  \mathcal{L}_{\mathrm{PAPO}} = -\log\sigma\Bigl(\beta\Bigl[&\log\tfrac{\ptheta(y^{+}\mid I,x)}{\pref(y^{+}\mid I,x)}\\
+   &- \textstyle\sum_t w_t \log\tfrac{\ptheta(y^{-}_t\mid I,x,y^{-}_{<t})}{\pref(y^{-}_t\mid I,x,y^{-}_{<t})}\Bigr]\Bigr).
+\end{split}
+\label{eq:papo}
+\end{equation}
+With $\lambda=0$, Eq.~\eqref{eq:papo} reduces to DPO~\citep{rafailov2023dpo} with blind negatives; $\lambda>0$ concentrates the push-away on the tokens of $y^{-}$ that are most prior-driven, rather than on function words that $y^{+}$ and $y^{-}$ share.
+
+\subsection{Decoding treatment: Trust-Gated Self-Correction}
+\label{sec:tgsc}
+
+At inference time we run both streams and compute $\BTS_t$ at every step. If $\BTS_t\le\tau$ the visual prediction is kept. Otherwise we apply a contrastive correction~\citep{li2023contrastive,leng2024vcd} against the blind logits, restricted to a plausible set:
+\begin{equation}
+\begin{gathered}
+  \tilde\ell_t = (1+\alpha)\,\lv_t - \alpha\,\lb_t,\\
+  \mathcal{V}_t = \{v : \pv(v) \ge \gamma \max_{u}\pv(u)\},\qquad
+  y_t = \arg\max_{v\in\mathcal{V}_t} \tilde\ell_t(v).
+\end{gathered}
+\label{eq:tgsc}
+\end{equation}
+The plausibility constraint keeps the corrected token among those the visual stream already considers reasonable, so the correction can re-rank but not invent. Algorithm~\ref{alg:tgsc} gives one decoding step. Compared with always-on contrastive decoding, the gate (i) leaves grounded tokens untouched, which protects fluency, and (ii) makes the fraction of corrected tokens, the \emph{gate rate}, an interpretable quantity that we report.
+
+\begin{algorithm}[t]
+\caption{One decoding step of TGSC}
+\label{alg:tgsc}
+\small
+\KwIn{caches of the visual and blind streams; threshold $\tau$; strength $\alpha$; plausibility $\gamma$}
+$\lv_t \leftarrow f_\theta(I,x,y_{<t})$;\quad $\lb_t \leftarrow f_\theta(\varnothing,x,y_{<t})$ \tcp*{two streams}
+$\hat y_t \leftarrow \arg\max_v \pv(v)$\;
+$s_t \leftarrow \BTS_t$ by Eq.~\eqref{eq:bts}\;
+\eIf{$s_t > \tau$}{
+  $y_t \leftarrow \arg\max_{v\in\mathcal{V}_t}\bigl[(1+\alpha)\lv_t(v)-\alpha\lb_t(v)\bigr]$ \tcp*{correct}
+}{
+  $y_t \leftarrow \hat y_t$ \tcp*{keep}
+}
+append $y_t$ to both streams\;
+\end{algorithm}
+
+\subsection{Metrics}
+\label{sec:metrics}
+\paragraph{Detection.} For POPE answers we label an answer as hallucinated when it disagrees with the ground truth and report the AUROC of the BTS score at the answer token.
+\paragraph{Hallucination.} POPE accuracy, precision, recall, F1 and yes-ratio~\citep{li2023pope}; \TBD{CHAIR$_S$/CHAIR$_I$~\citep{rohrbach2018chair}, AMBER~\citep{wang2023amber}, HallusionBench~\citep{guan2024hallusionbench}}.
+\paragraph{Cost and side effects.} Gate rate, latency per answer, and \TBD{MME~\citep{fu2023mme} / MMBench~\citep{liu2024mmbench}} for general capability.
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Model.} LLaVA-1.5-7B~\citep{liu2024llava15} (\texttt{llava-hf/llava-1.5-7b-hf}) in bf16 without quantization. \TBD{13B if time permits.}
+
+\paragraph{Training data.} \TBD{N $=$ 2{,}000} open-ended question--answer pairs from the VQAv2 validation split~\citep{goyal2017vqav2} (yes/no questions removed), disjoint from all evaluation images \TBD{verify overlap with POPE/COCO}. Blind responses are generated greedily with at most 32 tokens; pairs whose blind answer matches the reference are dropped.
+
+\paragraph{PAPO.} LoRA ($r=16$, $\alpha_{\mathrm{LoRA}}=32$, dropout $0.05$) on the query, key, value and output projections of the language model; AdamW, learning rate $5\times10^{-5}$, $\beta=0.1$, $\lambda=1.0$, gradient accumulation 8, one epoch.
+
+\paragraph{TGSC.} $\alpha=1.0$, $\gamma=0.1$, $\tau\in\{0.2,0.35,0.5,0.65,0.8\}$ selected on a held-out POPE subset \TBD{selected $\tau$ $=$ X}; greedy decoding otherwise.
+
+\paragraph{Evaluation.} POPE~\citep{li2023pope} random, popular and adversarial splits, \TBD{N $=$ 500} questions per split with a fixed seed; prompt suffix ``Please answer yes or no.''
+
+\paragraph{Hardware and software.} One NVIDIA A100 (Google Colab), PyTorch and Hugging Face \texttt{transformers}; all runs are resumable and every table and figure is regenerated from logged per-sample results.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{BTS diagnoses hallucination}
+\label{sec:res-diag}
+
+\begin{figure}[t]
+\centering
+\resfig{diag_token_bts}
+\caption{Per-token BTS score on a COCO caption generated by LLaVA-1.5-7B. \TBD{mark hallucinated tokens}.}
+\label{fig:token}
+\end{figure}
+
+Figure~\ref{fig:token} shows the BTS score along one caption. \TBD{Describe: hallucinated object tokens reach BTS $\approx$ X while grounded objects stay below Y.} Across the three POPE splits (Table~\ref{tab:auroc}, Figure~\ref{fig:diag}), \TBD{the BTS score at the answer token separates hallucinated from correct answers with AUROC X / Y / Z}. Figure~\ref{fig:diag}(b) shows that \TBD{the mean BTS rises with the generation step, i.e.\ blind trust accumulates}.
+
+\begin{table}[t]
+\caption{Hallucination detection on POPE with the BTS score (LLaVA-1.5-7B, greedy).}
+\label{tab:auroc}
+\centering\small
+\restab{diag_auroc}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{0.32\textwidth}\centering\resfig{diag_bts_hist}\caption{BTS distribution}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering\resfig{diag_bts_over_length}\caption{BTS vs.\ generation step}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering\resfig{diag_bts_roc}\caption{ROC}\end{subfigure}
+\caption{Diagnosis. (a) BTS score at the answer token for correct and hallucinated POPE answers (adversarial). (b) Mean BTS over generation steps for 50 captions ($\pm1$ SD). (c) ROC of BTS-based detection on the three POPE splits.}
+\label{fig:diag}
+\end{figure*}
+
+\subsection{Main results}
+\label{sec:res-main}
+Table~\ref{tab:main} reports POPE. \TBD{BTS (full) improves adversarial F1 from X to Y.} \TBD{Decide whether baseline numbers for VCD, OPERA, POVID and RLHF-V are reproduced or quoted.}
+
+\begin{table}[t]
+\caption{POPE results on LLaVA-1.5-7B (accuracy and F1 per split).}
+\label{tab:main}
+\centering\small
+\restab{main_pope}
+\end{table}
+
+\subsection{Training and decoding are complementary}
+\label{sec:res-ablation}
+
+\begin{figure}[t]
+\centering
+\resfig{ablation_bars}
+\caption{Training $\times$ decoding ablation on POPE F1: baseline, TGSC only, PAPO only, and both.}
+\label{fig:ablation}
+\end{figure}
+
+Figure~\ref{fig:ablation} and Table~\ref{tab:ablation} isolate the two stages. \TBD{PAPO alone gives +X, TGSC alone +Y, both +Z; the gate rate drops after PAPO, showing that training lowers the base rate of blind trust and decoding corrects the residual cases.} \TBD{$\lambda=0$ vs.\ $\lambda=1$.}
+
+\begin{table*}[t]
+\caption{Ablation of PAPO and TGSC on POPE: accuracy, F1, yes-ratio, gate rate and latency per answer.}
+\label{tab:ablation}
+\centering\small
+\restab{ablation_pope}
+\end{table*}
+
+\subsection{Gate threshold and efficiency}
+\label{sec:res-gate}
+
+\begin{figure}[t]
+\centering
+\resfig{dec_tau_sensitivity}
+\caption{Sensitivity of TGSC to the gate threshold $\tau$ on POPE adversarial. Line: F1; bars: gate rate; dashed: greedy and always-on correction.}
+\label{fig:tau}
+\end{figure}
+
+Figure~\ref{fig:tau} and Table~\ref{tab:tau} vary $\tau$. \TBD{At $\tau=X$, TGSC corrects only Y\% of the steps and matches or exceeds always-on correction; latency rises from A to B ms.}
+
+\begin{table}[t]
+\caption{Effect of the gate threshold $\tau$ on POPE adversarial.}
+\label{tab:tau}
+\centering\small
+\restab{dec_tau_sweep}
+\end{table}
+
+\subsection{Qualitative results}
+\begin{figure*}[t]
+\centering
+\resfig[width=0.9\textwidth]{dec_qualitative_0}
+\caption{Qualitative comparison of greedy, always-on contrastive and TGSC decoding on the same image. \TBD{select 1--2 examples; highlight hallucinated words}.}
+\label{fig:qual}
+\end{figure*}
+Figure~\ref{fig:qual} \TBD{describe}.
+
+% =====================================================================
+\section{Analysis}
+\label{sec:analysis}
+\paragraph{Where does blind trust occur?} \TBD{Token categories with the highest BTS (objects, counts, colours); position in the answer.}
+\paragraph{What does PAPO change?} \TBD{Distribution of BTS before and after training; gate rate of TGSC on the PAPO model.}
+\paragraph{Blind vs.\ noised contrast.} \TBD{Compare the text-only blind stream with a noised-image stream (VCD-style) for both detection AUROC and correction.}
+
+% =====================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+\paragraph{Cost.} TGSC runs a second, text-only stream, which is cheaper than a second image-conditioned pass but not free; the gate decides when its output is used, not whether it is computed. \TBD{Computing the blind stream lazily only when needed is future work.}
+\paragraph{Limitations.} (i) One model family and size \TBD{(add 13B / another VLM)}. (ii) POPE probes object existence; attribute and relation hallucination require \TBD{AMBER/HallusionBench}. (iii) The blind distribution captures the language prior given the text prompt; priors induced by the image itself (e.g.\ co-occurrence of visible objects) are not isolated by it. (iv) The training set is small and drawn from VQAv2.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+We named and measured Blind Trust Syndrome, the tendency of VLMs to generate from their language priors as if the image were absent, and treated it with one signal at two points: PAPO teaches the model away from its own blind answers, and TGSC corrects the residual cases only when the BTS score says the model has stopped looking. \TBD{One-sentence result summary.}
+
+\section*{Acknowledgments}
+This work was carried out by a single author without institutional funding; compute was self-funded on Google Colab. The author used Claude (Anthropic) as an assistant for code development and manuscript editing; all experiments, analyses and claims were designed, run and verified by the author. \TBD{confirm}
+
+\section*{Impact Statement}
+This work aims to make vision-language models more faithful to their visual input, which reduces the risk of confidently wrong descriptions in downstream use. It does not introduce new capabilities, and we foresee no specific negative impact beyond those of VLMs in general.
+
+\section*{Reproducibility and Data Availability}
+Code, notebooks, per-sample logs and the scripts that regenerate every table and figure are available at \url{https://github.com/skytinstone/BTS-VLM} \TBD{make public before submission}. All datasets used are public (VQAv2, POPE/COCO). The author declares no conflict of interest and no external funding.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =====================================================================
+\clearpage
+\ifonecol\else\onecolumn\fi
+\appendix
+
+\section{Proof of Proposition~\ref{prop:bts}}
+\label{app:proof}
+For any two distributions, $0\le\JSD(p\|q)\le\ln 2$, with equality on the left iff $p=q$ and on the right iff $p$ and $q$ have disjoint supports~\citep{lin1991divergence}. Hence $a_t := 1-\JSD(\pv\|\pb)/\ln 2\in[0,1]$, so $0\le\BTS_t=\pb(\hat y_t)\,a_t\le\pb(\hat y_t)\le 1$. If $\pv=\pb$ then $a_t=1$ and $\BTS_t=\pb(\hat y_t)$; conversely, if $\pb(\hat y_t)>0$ and $\BTS_t=\pb(\hat y_t)$ then $a_t=1$, i.e.\ $\pv=\pb$. If the supports are disjoint then $a_t=0$; if $\pb(\hat y_t)=0$ the product is zero. \hfill$\square$
+
+\section{Experimental details}
+\label{app:details}
+
+\begin{table}[h]
+\caption{Notation.}
+\label{tab:notation}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$I$, $x$, $y$ & image, text prompt, generated answer \\
+$\pv$, $\pb$ & next-token distribution with / without the image \\
+$\lv_t$, $\lb_t$ & corresponding logits at step $t$ \\
+$\hat y_t$ & visual top-1 token, $\arg\max_v\pv(v)$ \\
+$\BTS_t$ & Blind Trust Syndrome score, Eq.~\eqref{eq:bts} \\
+$y^{+}$, $y^{-}$ & reference answer, blind (dispreferred) answer \\
+$\ptheta$, $\pref$ & trained policy, frozen reference \\
+$\beta$, $\lambda$ & DPO temperature, BTS weight strength \\
+$\tau$, $\alpha$, $\gamma$ & gate threshold, contrast strength, plausibility cut-off \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Hyper-parameters.}
+\label{tab:hparams}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value \\
+\midrule
+Model & LLaVA-1.5-7B, bf16 \\
+LoRA & $r=16$, $\alpha=32$, dropout 0.05, q/k/v/o of the language model \\
+Optimizer & AdamW, lr $5\times10^{-5}$, grad.\ accumulation 8, 1 epoch, grad.\ clip 1.0 \\
+PAPO & $\beta=0.1$, $\lambda=1.0$, blind responses $\le 32$ tokens \\
+TGSC & $\alpha=1.0$, $\gamma=0.1$, $\tau$ swept over $\{0.2,0.35,0.5,0.65,0.8\}$ \\
+POPE & \TBD{500} questions per split, $\le 8$ new tokens, fixed seed \\
+Captions & COCO images from POPE, ``Describe this image in detail.'', $\le 96$ new tokens \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Compute.} \TBD{A100 GPU hours per stage, from the run logs.}
+
+\section{Additional results}
+\label{app:results}
+
+\begin{figure}[h]
+\centering
+\resfig[width=0.8\textwidth]{train_curves_papo_lam1p0}
+\caption{PAPO training curves ($\lambda=1.0$): loss, preference margin and mean BTS weight; 25-step moving average.}
+\label{fig:train}
+\end{figure}
+
+\begin{table}[h]
+\caption{Examples of PAPO preference pairs (dispreferred $=$ blind response).}
+\label{tab:pairs}
+\centering\small
+\restab{pairs_examples}
+\end{table}
+
+\end{document}

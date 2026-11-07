@@ -212,7 +212,7 @@ rejected 토큰마다 $w_t = 1 + \\lambda\\cdot\\mathrm{{BTS}}_t$ 로 가중한 
 DATASET = "lmms-lab/VQAv2"   # ← 실행 전 컬럼 이름 확인 필요
 N_TRAIN = 2000               # 동작 확인은 200
 LAM = 1.0                    # 0.0 → 일반 DPO (ablation)
-TAG = f"papo_lam{LAM}"
+TAG = f"papo_lam{LAM}".replace(".", "p")   # e.g. papo_lam1p0 (no dots: safe for LaTeX file names)
 HP = dict(epochs=1, lr=5e-5, beta=0.1, lam=LAM, grad_accum=8, save_every=25, sync_every_min=30)
 
 mon = Monitor(f"02 Training — {TAG}", run=run, stages={
@@ -392,7 +392,7 @@ notebooks[name] = [
     RESUME_NOTE, SETUP, RUN, LOAD,
     code('''
 N = 500              # split당 샘플 수 (전체 3000: None)
-TAG = "papo_lam1.0"  # 02에서 학습한 adapter
+TAG = "papo_lam1p0"  # 02에서 학습한 adapter
 TAU = run.state().get("dec_figures", {}).get("best_tau", 0.5)   # 03에서 고른 τ (없으면 0.5)
 SPLITS = ["random", "popular", "adversarial"]
 MODELS = ["base", "papo"]
