@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-13b_v3_quick",
- "updated_at": "2026-11-08 02:03:05",
+ "updated_at": "2026-11-08 02:03:11",
  "stages": [
   {
    "key": "diag_example",
@@ -170,7 +170,7 @@
   {
    "key": "eval_papo_random_tgsc",
    "label": "POPE papo·random·tgsc",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_papo_popular_greedy",
@@ -208,30 +208,30 @@
    "state": "pending"
   }
  ],
- "current": "eval_papo_random_greedy",
- "current_label": "POPE papo·random·greedy",
- "stage_index": 33,
+ "current": "eval_papo_random_tgsc",
+ "current_label": "POPE papo·random·tgsc",
+ "stage_index": 34,
  "n_stages": 41,
  "done": 24,
  "total": 24,
  "percent": 100.0,
- "started_at": "2026-11-08 02:03:01",
- "elapsed": "0:00:03",
+ "started_at": "2026-11-08 02:03:06",
+ "elapsed": "0:00:04",
  "remaining": "0:00:00",
- "eta": "2026-11-08 02:03:05",
- "rate": "6.46 it/s",
+ "eta": "2026-11-08 02:03:11",
+ "rate": "4.93 it/s",
  "metrics": {
   "acc": "0.9167",
   "f1": "0.9375",
-  "gate": "0.0000"
+  "gate": "0.3646"
  },
  "gpu": "26.8 GB (peak 44.5) / 85 GB",
  "events": [
-  "02:01:49  [선호 쌍] 완료",
   "02:02:18  💾 체크포인트 저장 (step 16, opt_step 2)",
   "02:02:43  💾 체크포인트 저장 (step 32, opt_step 4)",
   "02:02:50  💾 체크포인트 저장 (step 36, opt_step 5)",
   "02:02:50  [PAPO 학습] 완료",
-  "02:03:05  [POPE papo·random·greedy] 완료"
+  "02:03:05  [POPE papo·random·greedy] 완료",
+  "02:03:11  [POPE papo·random·tgsc] 완료"
  ]
 }
