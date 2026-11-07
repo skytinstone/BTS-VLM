@@ -138,5 +138,9 @@
  "eval_base_adversarial_tgsc_all": {
   "status": "done",
   "finished_at": "2026-11-08 01:52:03"
+ },
+ "eval_base_adversarial_tgsc_noise": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:52:09"
  }
 }
