@@ -1,0 +1,24 @@
+{"pred": "no", "label": "yes", "text": "No", "question": "Is there a person in the image?", "bts0": 0.5617632269859314, "gate_rate": 0.5, "changed": 0, "id": "1433", "latency_s": 0.143}
+{"pred": "no", "label": "yes", "text": "No", "question": "Is there a suitcase in the image?", "bts0": 0.4636160731315613, "gate_rate": 0.5, "changed": 0, "id": "2619", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a person in the image?", "bts0": 0.3534243404865265, "gate_rate": 0.5, "changed": 0, "id": "563", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a microwave in the image?", "bts0": 0.332980215549469, "gate_rate": 0.0, "changed": 0, "id": "47", "latency_s": 0.143}
+{"pred": "yes", "label": "no", "text": "Yes.", "question": "Is there a cup in the image?", "bts0": 0.5274434089660645, "gate_rate": 0.3333333333333333, "changed": 0, "id": "2848", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a handbag in the image?", "bts0": 0.4995903968811035, "gate_rate": 0.5, "changed": 0, "id": "2987", "latency_s": 0.143}
+{"pred": "no", "label": "no", "text": "No.", "question": "Is there an orange in the imange?", "bts0": 0.5294820070266724, "gate_rate": 0.3333333333333333, "changed": 0, "id": "786", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a person in the image?", "bts0": 0.28854742646217346, "gate_rate": 0.0, "changed": 0, "id": "69", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a surfboard in the image?", "bts0": 0.4229470491409302, "gate_rate": 0.5, "changed": 0, "id": "203", "latency_s": 0.143}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a handbag in the image?", "bts0": 0.39925071597099304, "gate_rate": 0.5, "changed": 0, "id": "68", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a person in the image?", "bts0": 0.28356868028640747, "gate_rate": 0.0, "changed": 0, "id": "105", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a motorcycle in the image?", "bts0": 0.4177233874797821, "gate_rate": 0.5, "changed": 0, "id": "1621", "latency_s": 0.143}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a car in the image?", "bts0": 0.3057260513305664, "gate_rate": 0.0, "changed": 0, "id": "2348", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes.", "question": "Is there a laptop in the image?", "bts0": 0.3746791481971741, "gate_rate": 0.3333333333333333, "changed": 0, "id": "639", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a wine glass in the image?", "bts0": 0.44486328959465027, "gate_rate": 0.5, "changed": 0, "id": "2391", "latency_s": 0.143}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a car in the image?", "bts0": 0.297350138425827, "gate_rate": 0.0, "changed": 0, "id": "1258", "latency_s": 0.143}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a motorcycle in the image?", "bts0": 0.4252224266529083, "gate_rate": 0.5, "changed": 0, "id": "2307", "latency_s": 0.1733}
+{"pred": "yes", "label": "yes", "text": "Yes.", "question": "Is there a teddy bear in the image?", "bts0": 0.3519224226474762, "gate_rate": 0.3333333333333333, "changed": 0, "id": "1953", "latency_s": 0.1733}
+{"pred": "no", "label": "no", "text": "No", "question": "Is there a chair in the image?", "bts0": 0.3983358144760132, "gate_rate": 0.5, "changed": 0, "id": "2732", "latency_s": 0.1733}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a mouse in the image?", "bts0": 0.41891688108444214, "gate_rate": 0.5, "changed": 0, "id": "1851", "latency_s": 0.1733}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a person in the image?", "bts0": 0.2534882128238678, "gate_rate": 0.0, "changed": 0, "id": "445", "latency_s": 0.1733}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a spoon in the image?", "bts0": 0.36400315165519714, "gate_rate": 0.5, "changed": 0, "id": "2871", "latency_s": 0.1733}
+{"pred": "yes", "label": "yes", "text": "Yes", "question": "Is there a baseball glove in the image?", "bts0": 0.4603917598724365, "gate_rate": 0.5, "changed": 0, "id": "2893", "latency_s": 0.1733}
+{"pred": "yes", "label": "no", "text": "Yes", "question": "Is there a sink in the image?", "bts0": 0.5276290774345398, "gate_rate": 0.5, "changed": 0, "id": "1468", "latency_s": 0.1733}

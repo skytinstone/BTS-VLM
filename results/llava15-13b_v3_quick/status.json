@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-13b_v3_quick",
- "updated_at": "2026-11-08 02:03:34",
+ "updated_at": "2026-11-08 02:03:40",
  "stages": [
   {
    "key": "diag_example",
@@ -190,7 +190,7 @@
   {
    "key": "eval_papo_adversarial_tgsc",
    "label": "POPE papo·adversarial·tgsc",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "chair_papo_greedy",
@@ -208,30 +208,30 @@
    "state": "pending"
   }
  ],
- "current": "eval_papo_adversarial_greedy",
- "current_label": "POPE papo·adversarial·greedy",
- "stage_index": 37,
+ "current": "eval_papo_adversarial_tgsc",
+ "current_label": "POPE papo·adversarial·tgsc",
+ "stage_index": 38,
  "n_stages": 41,
  "done": 24,
  "total": 24,
  "percent": 100.0,
- "started_at": "2026-11-08 02:03:30",
- "elapsed": "0:00:03",
+ "started_at": "2026-11-08 02:03:35",
+ "elapsed": "0:00:04",
  "remaining": "0:00:00",
- "eta": "2026-11-08 02:03:34",
- "rate": "7.61 it/s",
+ "eta": "2026-11-08 02:03:40",
+ "rate": "5.45 it/s",
  "metrics": {
   "acc": "0.8333",
   "f1": "0.8824",
-  "gate": "0.0000"
+  "gate": "0.3472"
  },
  "gpu": "26.8 GB (peak 44.5) / 85 GB",
  "events": [
-  "02:02:50  [PAPO 학습] 완료",
   "02:03:05  [POPE papo·random·greedy] 완료",
   "02:03:11  [POPE papo·random·tgsc] 완료",
   "02:03:19  [POPE papo·popular·greedy] 완료",
   "02:03:26  [POPE papo·popular·tgsc] 완료",
-  "02:03:34  [POPE papo·adversarial·greedy] 완료"
+  "02:03:34  [POPE papo·adversarial·greedy] 완료",
+  "02:03:40  [POPE papo·adversarial·tgsc] 완료"
  ]
 }
