@@ -142,5 +142,9 @@
  "eval_base_adversarial_tgsc_noise": {
   "status": "done",
   "finished_at": "2026-11-08 01:52:09"
+ },
+ "chair_base_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:52:48"
  }
 }
