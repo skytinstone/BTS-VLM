@@ -69,6 +69,16 @@
    "stage": "figures_papo_lam1p0",
    "paper": "Figure A1",
    "saved_at": "2026-11-08 02:02:56"
+  },
+  "ablation_bars": {
+   "files": [
+    "figures/ablation_bars.png",
+    "figures/ablation_bars.pdf"
+   ],
+   "caption": "Complementarity of PAPO and TGSC on POPE F1.",
+   "stage": "eval_tables",
+   "paper": "Figure 6",
+   "saved_at": "2026-11-08 02:04:00"
   }
  },
  "tables": {
@@ -115,6 +125,50 @@
    "stage": "pairs",
    "paper": "Table A1",
    "saved_at": "2026-11-08 02:01:49"
+  },
+  "main_pope": {
+   "files": [
+    "tables/main_pope.csv",
+    "tables/main_pope.tex",
+    "tables/main_pope.md"
+   ],
+   "caption": "POPE test results (N=24 per split; tau=0.35, alpha=1.0, gamma=0.1 selected on validation).",
+   "stage": "eval_tables",
+   "paper": "Table 3",
+   "saved_at": "2026-11-08 02:04:00"
+  },
+  "ablation_pope": {
+   "files": [
+    "tables/ablation_pope.csv",
+    "tables/ablation_pope.tex",
+    "tables/ablation_pope.md"
+   ],
+   "caption": "POPE test: all methods, with false positives/negatives, gate rate and latency.",
+   "stage": "eval_tables",
+   "paper": "Table 4",
+   "saved_at": "2026-11-08 02:04:00"
+  },
+  "stats_pope": {
+   "files": [
+    "tables/stats_pope.csv",
+    "tables/stats_pope.tex",
+    "tables/stats_pope.md"
+   ],
+   "caption": "POPE accuracy/F1 with 95% bootstrap CIs; accuracy difference to Greedy with a paired bootstrap CI and an exact McNemar test.",
+   "stage": "eval_tables",
+   "paper": "Table 6",
+   "saved_at": "2026-11-08 02:04:00"
+  },
+  "chair": {
+   "files": [
+    "tables/chair.csv",
+    "tables/chair.tex",
+    "tables/chair.md"
+   ],
+   "caption": "CHAIR on 8 COCO val2014 images (max 48 tokens), with 95% bootstrap CIs and McNemar tests on CHAIR_S against Greedy.",
+   "stage": "eval_tables",
+   "paper": "Table 7",
+   "saved_at": "2026-11-08 02:04:01"
   }
  }
 }
