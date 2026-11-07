@@ -1,6 +1,6 @@
 # Experiments & Figures — TBD Slots (Draft v0.1)
 
-> 노트북을 실행하면 그림·표가 `results/llava15-7b_v2/` 아래에 **자동으로 저장되고 GitHub에 업로드**됩니다.
+> 노트북을 실행하면 그림·표가 `results/llava15-7b_v3/` 아래에 **자동으로 저장되고 GitHub에 업로드**됩니다.
 > 아래 이미지 링크는 업로드 전에는 깨져 보이고, 업로드 후 GitHub에서 바로 보입니다.
 > `[TBD]` 표시는 결과를 보고 작성자가 채울 부분입니다. 각 그림의 PDF 버전(`.pdf`)은 LaTeX에 바로 넣을 수 있고, 표는 `.tex`/`.csv`/`.md`로 저장됩니다.
 
@@ -38,7 +38,7 @@
 
 ### 3.1 BTS score
 
-![Figure 2](../results/llava15-7b_v2/figures/diag_token_bts.png)
+![Figure 2](../results/llava15-7b_v3/figures/diag_token_bts.png)
 
 **Figure 2.** Per-token BTS score on a COCO caption. **[TBD]** 환각 토큰 위치에 표시를 추가할지 결정.
 
@@ -46,13 +46,13 @@
 
 ### 3.2 BTS predicts hallucination
 
-| ![](../results/llava15-7b_v2/figures/diag_bts_hist.png) | ![](../results/llava15-7b_v2/figures/diag_bts_over_length.png) | ![](../results/llava15-7b_v2/figures/diag_bts_roc.png) |
+| ![](../results/llava15-7b_v3/figures/diag_bts_hist.png) | ![](../results/llava15-7b_v3/figures/diag_bts_over_length.png) | ![](../results/llava15-7b_v3/figures/diag_bts_roc.png) |
 |:-:|:-:|:-:|
 | (a) BTS distribution | (b) BTS vs. length | (c) ROC |
 
 **Figure 3.** **[TBD]**
 
-**Table 2.** AUROC of BTS-based hallucination detection → `results/llava15-7b_v2/tables/diag_auroc.md`
+**Table 2.** AUROC of BTS-based hallucination detection → `results/llava15-7b_v3/tables/diag_auroc.md`
 
 > **[TBD] 서술:** BTS score는 POPE adversarial에서 AUROC ___로 환각 답변을 구분하며, 생성 길이가 길어질수록 평균 BTS가 ___ 증가한다 (blind trust의 누적).
 
@@ -69,35 +69,35 @@
 
 ### 5.2 Main results
 
-**Table 3.** POPE results → `results/llava15-7b_v2/tables/main_pope.md`
+**Table 3.** POPE results → `results/llava15-7b_v3/tables/main_pope.md`
 
 > **[TBD] 서술:** BTS (full)는 baseline 대비 adversarial F1을 ___p 향상시키며, 이는 VCD / OPERA 대비 ___.
 > **[TBD] 베이스라인 수치:** VCD, OPERA, POVID, RLHF-V는 원 논문 수치를 인용할지 재현할지 결정.
 
 ### 5.3 Ablation: training × decoding
 
-![Figure 6](../results/llava15-7b_v2/figures/ablation_bars.png)
+![Figure 6](../results/llava15-7b_v3/figures/ablation_bars.png)
 
 **Figure 6.** Complementarity of PAPO and TGSC. **[TBD]**
 
-**Table 4.** → `results/llava15-7b_v2/tables/ablation_pope.md`
+**Table 4.** → `results/llava15-7b_v3/tables/ablation_pope.md`
 
 > **[TBD] 서술:** PAPO만 / TGSC만 적용 시 각각 ___ / ___ 향상, 둘을 함께 쓰면 ___로 가장 높다. → 두 단계가 보완적.
 > **[TBD] 추가 ablation:** λ=0 (BTS 가중치 없음) vs λ=1.0
 
 ### 5.4 Gate threshold and efficiency
 
-![Figure 4](../results/llava15-7b_v2/figures/dec_tau_sensitivity.png)
+![Figure 4](../results/llava15-7b_v3/figures/dec_tau_sensitivity.png)
 
 **Figure 4.** Sensitivity to τ. **[TBD]**
 
-**Table 5.** → `results/llava15-7b_v2/tables/dec_tau_sweep.md`
+**Table 5.** → `results/llava15-7b_v3/tables/dec_tau_sweep.md`
 
 > **[TBD] 서술:** τ=___에서 전체 토큰의 ___%만 보정하면서도 always-on 보정과 같거나 더 높은 F1을 얻고, 지연 시간은 ___ms → ___ms.
 
 ### 5.5 Qualitative results
 
-![Figure 5](../results/llava15-7b_v2/figures/dec_qualitative_0.png)
+![Figure 5](../results/llava15-7b_v3/figures/dec_qualitative_0.png)
 
 **Figure 5.** **[TBD]** 3개 예시 중 1~2개 선택.
 
@@ -105,6 +105,6 @@
 
 ## Appendix
 
-**Figure A1.** PAPO training curves → `results/llava15-7b_v2/figures/train_curves_papo_lam1p0.png` **[TBD]**
+**Figure A1.** PAPO training curves → `results/llava15-7b_v3/figures/train_curves_papo_lam1p0.png` **[TBD]**
 
-**Table A1.** Preference pair examples → `results/llava15-7b_v2/tables/pairs_examples.md` **[TBD]**
+**Table A1.** Preference pair examples → `results/llava15-7b_v3/tables/pairs_examples.md` **[TBD]**

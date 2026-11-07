@@ -85,12 +85,12 @@ QUICK_TEST = True   # ★ 처음엔 True (모델당 수 분, 별도 폴더 *_qui
 from bts.pipeline import Config, run_suite
 SUITE = [
     # 주 모델: 모든 방법 + λ=0 ablation
-    Config(run_name="llava15-7b_v2", model_id="llava-hf/llava-1.5-7b-hf", ablation_lams=(0.0,)),
+    Config(run_name="llava15-7b_v3", model_id="llava-hf/llava-1.5-7b-hf", ablation_lams=(0.0,)),
     # 규모 확장 (13B)
-    Config(run_name="llava15-13b_v2", model_id="llava-hf/llava-1.5-13b-hf",
+    Config(run_name="llava15-13b_v3", model_id="llava-hf/llava-1.5-13b-hf",
            base_modes=("greedy", "vcd", "tgsc"), batch_size=16, chair_batch_size=8),
     # 다른 LLM·해상도 (LLaVA-NeXT, Mistral-7B, 고해상도 → 배치 축소)
-    Config(run_name="llava16-mistral7b_v2", model_id="llava-hf/llava-v1.6-mistral-7b-hf",
+    Config(run_name="llava16-mistral7b_v3", model_id="llava-hf/llava-v1.6-mistral-7b-hf",
            base_modes=("greedy", "vcd", "tgsc"), batch_size=8, chair_batch_size=4),
 ]
 for c in SUITE:

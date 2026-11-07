@@ -43,7 +43,7 @@ def lam_tag(lam: float) -> str:
 # ====================================================================== config
 @dataclass
 class Config:
-    run_name: str = "llava15-7b_v2"
+    run_name: str = "llava15-7b_v3"
     model_id: str = "llava-hf/llava-1.5-7b-hf"
     stages: tuple = ALL_STAGES
     splits: tuple = ("random", "popular", "adversarial")
