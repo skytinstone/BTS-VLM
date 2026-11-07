@@ -200,5 +200,9 @@
  "eval_papo_adversarial_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 01:54:41"
+ },
+ "eval_papo_adversarial_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:54:49"
  }
 }
