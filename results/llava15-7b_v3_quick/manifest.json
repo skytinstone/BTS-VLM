@@ -69,6 +69,16 @@
    "stage": "figures_papo_lam1p0",
    "paper": "Figure A1",
    "saved_at": "2026-11-08 01:54:04"
+  },
+  "train_curves_papo_lam0p0": {
+   "files": [
+    "figures/train_curves_papo_lam0p0.png",
+    "figures/train_curves_papo_lam0p0.pdf"
+   ],
+   "caption": "PAPO training curves (lambda=0.0): loss, margin, mean BTS weight.",
+   "stage": "figures_papo_lam0p0",
+   "paper": "Figure A1",
+   "saved_at": "2026-11-08 01:55:59"
   }
  },
  "tables": {
