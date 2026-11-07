@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v3_quick",
- "updated_at": "2026-11-08 01:51:20",
+ "updated_at": "2026-11-08 01:51:25",
  "stages": [
   {
    "key": "diag_example",
@@ -130,7 +130,7 @@
   {
    "key": "eval_base_popular_tgsc",
    "label": "POPE base·popular·tgsc",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_base_popular_tgsc_all",
@@ -288,30 +288,30 @@
    "state": "pending"
   }
  ],
- "current": "eval_base_popular_always",
- "current_label": "POPE base·popular·always",
- "stage_index": 25,
+ "current": "eval_base_popular_tgsc",
+ "current_label": "POPE base·popular·tgsc",
+ "stage_index": 26,
  "n_stages": 57,
  "done": 24,
  "total": 24,
  "percent": 100.0,
- "started_at": "2026-11-08 01:51:17",
+ "started_at": "2026-11-08 01:51:22",
  "elapsed": "0:00:03",
  "remaining": "0:00:00",
- "eta": "2026-11-08 01:51:20",
- "rate": "7.72 it/s",
+ "eta": "2026-11-08 01:51:25",
+ "rate": "7.59 it/s",
  "metrics": {
-  "acc": "0.9167",
-  "f1": "0.9375",
-  "gate": "1.0000"
+  "acc": "0.8750",
+  "f1": "0.9032",
+  "gate": "0.0521"
  },
  "gpu": "14.1 GB (peak 26.0) / 85 GB",
  "events": [
-  "01:50:52  [POPE base·random·tgsc] 완료",
   "01:50:57  [POPE base·random·tgsc_all] 완료",
   "01:51:03  [POPE base·random·tgsc_noise] 완료",
   "01:51:09  [POPE base·popular·greedy] 완료",
   "01:51:15  [POPE base·popular·vcd] 완료",
-  "01:51:20  [POPE base·popular·always] 완료"
+  "01:51:20  [POPE base·popular·always] 완료",
+  "01:51:25  [POPE base·popular·tgsc] 완료"
  ]
 }
