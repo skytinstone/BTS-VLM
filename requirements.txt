@@ -1,0 +1,10 @@
+# torch is preinstalled on Colab
+transformers>=4.45,<5
+accelerate>=0.33
+bitsandbytes>=0.43
+peft>=0.12
+datasets>=2.20
+scikit-learn
+matplotlib
+pandas
+tqdm
