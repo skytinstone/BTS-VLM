@@ -1,0 +1,228 @@
+{
+ "title": "BTS pipeline — llava16-mistral7b_v3_quick",
+ "updated_at": "2026-11-08 02:05:10",
+ "stages": [
+  {
+   "key": "diag_example",
+   "label": "진단·예시",
+   "state": "done"
+  },
+  {
+   "key": "diag_captions",
+   "label": "진단·캡션",
+   "state": "pending"
+  },
+  {
+   "key": "diag_pope_random",
+   "label": "진단·POPE random",
+   "state": "pending"
+  },
+  {
+   "key": "diag_pope_popular",
+   "label": "진단·POPE popular",
+   "state": "pending"
+  },
+  {
+   "key": "diag_pope_adversarial",
+   "label": "진단·POPE adversarial",
+   "state": "pending"
+  },
+  {
+   "key": "diag_figures",
+   "label": "진단·그림",
+   "state": "pending"
+  },
+  {
+   "key": "dec_greedy",
+   "label": "τ greedy",
+   "state": "pending"
+  },
+  {
+   "key": "dec_always",
+   "label": "τ always",
+   "state": "pending"
+  },
+  {
+   "key": "dec_tgsc_tau0.35",
+   "label": "τ tgsc 0.35",
+   "state": "pending"
+  },
+  {
+   "key": "dec_tgsc_tau0.65",
+   "label": "τ tgsc 0.65",
+   "state": "pending"
+  },
+  {
+   "key": "dec_grid_a1.0_g0.1",
+   "label": "α1.0·γ0.1",
+   "state": "pending"
+  },
+  {
+   "key": "dec_grid_a1.0_g0.01",
+   "label": "α1.0·γ0.01",
+   "state": "pending"
+  },
+  {
+   "key": "dec_grid_a3.0_g0.1",
+   "label": "α3.0·γ0.1",
+   "state": "pending"
+  },
+  {
+   "key": "dec_grid_a3.0_g0.01",
+   "label": "α3.0·γ0.01",
+   "state": "pending"
+  },
+  {
+   "key": "dec_figures",
+   "label": "디코딩·선택",
+   "state": "pending"
+  },
+  {
+   "key": "dec_qualitative",
+   "label": "디코딩·정성",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_random_greedy",
+   "label": "POPE base·random·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_random_vcd",
+   "label": "POPE base·random·vcd",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_random_tgsc",
+   "label": "POPE base·random·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_popular_greedy",
+   "label": "POPE base·popular·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_popular_vcd",
+   "label": "POPE base·popular·vcd",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_popular_tgsc",
+   "label": "POPE base·popular·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_adversarial_greedy",
+   "label": "POPE base·adversarial·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_adversarial_vcd",
+   "label": "POPE base·adversarial·vcd",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_adversarial_tgsc",
+   "label": "POPE base·adversarial·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "chair_base_greedy",
+   "label": "CHAIR base·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "chair_base_vcd",
+   "label": "CHAIR base·vcd",
+   "state": "pending"
+  },
+  {
+   "key": "chair_base_tgsc",
+   "label": "CHAIR base·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "cache",
+   "label": "학습 데이터",
+   "state": "pending"
+  },
+  {
+   "key": "pairs",
+   "label": "선호 쌍",
+   "state": "pending"
+  },
+  {
+   "key": "train_papo_lam1p0",
+   "label": "PAPO 학습",
+   "state": "pending"
+  },
+  {
+   "key": "figures_papo_lam1p0",
+   "label": "학습 그림",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_random_greedy",
+   "label": "POPE papo·random·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_random_tgsc",
+   "label": "POPE papo·random·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_popular_greedy",
+   "label": "POPE papo·popular·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_popular_tgsc",
+   "label": "POPE papo·popular·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_adversarial_greedy",
+   "label": "POPE papo·adversarial·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_adversarial_tgsc",
+   "label": "POPE papo·adversarial·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "chair_papo_greedy",
+   "label": "CHAIR papo·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "chair_papo_tgsc",
+   "label": "CHAIR papo·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_tables",
+   "label": "최종 표·그림",
+   "state": "pending"
+  }
+ ],
+ "current": "diag_example",
+ "current_label": "진단·예시",
+ "stage_index": 1,
+ "n_stages": 41,
+ "done": 1,
+ "total": 1,
+ "percent": 100.0,
+ "started_at": "2026-11-08 02:05:03",
+ "elapsed": "0:00:06",
+ "remaining": "0:00:00",
+ "eta": "2026-11-08 02:05:10",
+ "rate": "6.8 s/it",
+ "metrics": {},
+ "gpu": "15.2 GB (peak 44.5) / 85 GB",
+ "events": [
+  "02:05:10  [진단·예시] 완료"
+ ]
+}
