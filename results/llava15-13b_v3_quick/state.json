@@ -172,5 +172,9 @@
  "chair_papo_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 02:03:47"
+ },
+ "chair_papo_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 02:03:57"
  }
 }
