@@ -1,0 +1,168 @@
+{
+ "title": "BTS pipeline — llava15-7b_v1_quick",
+ "updated_at": "2026-11-08 01:00:34",
+ "stages": [
+  {
+   "key": "diag_example",
+   "label": "1 진단·예시",
+   "state": "done"
+  },
+  {
+   "key": "diag_captions",
+   "label": "1 진단·캡션",
+   "state": "pending"
+  },
+  {
+   "key": "diag_pope_random",
+   "label": "1 진단·POPE random",
+   "state": "pending"
+  },
+  {
+   "key": "diag_pope_popular",
+   "label": "1 진단·POPE popular",
+   "state": "pending"
+  },
+  {
+   "key": "diag_pope_adversarial",
+   "label": "1 진단·POPE adversarial",
+   "state": "pending"
+  },
+  {
+   "key": "diag_figures",
+   "label": "1 진단·그림",
+   "state": "pending"
+  },
+  {
+   "key": "dec_qualitative",
+   "label": "2 디코딩·정성",
+   "state": "pending"
+  },
+  {
+   "key": "dec_greedy",
+   "label": "2 τ sweep greedy",
+   "state": "pending"
+  },
+  {
+   "key": "dec_always",
+   "label": "2 τ sweep always",
+   "state": "pending"
+  },
+  {
+   "key": "dec_tgsc_tau0.35",
+   "label": "2 τ sweep tgsc 0.35",
+   "state": "pending"
+  },
+  {
+   "key": "dec_tgsc_tau0.65",
+   "label": "2 τ sweep tgsc 0.65",
+   "state": "pending"
+  },
+  {
+   "key": "dec_figures",
+   "label": "2 디코딩·그림",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_random_greedy",
+   "label": "3 평가 base·random·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_random_tgsc",
+   "label": "3 평가 base·random·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_popular_greedy",
+   "label": "3 평가 base·popular·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_popular_tgsc",
+   "label": "3 평가 base·popular·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_adversarial_greedy",
+   "label": "3 평가 base·adversarial·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_base_adversarial_tgsc",
+   "label": "3 평가 base·adversarial·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "cache",
+   "label": "4 데이터 캐시",
+   "state": "pending"
+  },
+  {
+   "key": "pairs",
+   "label": "4 선호 쌍",
+   "state": "pending"
+  },
+  {
+   "key": "train_papo_lam1p0",
+   "label": "4 PAPO 학습",
+   "state": "pending"
+  },
+  {
+   "key": "figures_papo_lam1p0",
+   "label": "4 학습 그림",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_random_greedy",
+   "label": "5 평가 papo·random·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_random_tgsc",
+   "label": "5 평가 papo·random·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_popular_greedy",
+   "label": "5 평가 papo·popular·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_popular_tgsc",
+   "label": "5 평가 papo·popular·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_adversarial_greedy",
+   "label": "5 평가 papo·adversarial·greedy",
+   "state": "pending"
+  },
+  {
+   "key": "eval_papo_adversarial_tgsc",
+   "label": "5 평가 papo·adversarial·tgsc",
+   "state": "pending"
+  },
+  {
+   "key": "eval_tables",
+   "label": "6 최종 표·그림",
+   "state": "pending"
+  }
+ ],
+ "current": "diag_example",
+ "current_label": "1 진단·예시",
+ "stage_index": 1,
+ "n_stages": 29,
+ "done": 1,
+ "total": 1,
+ "percent": 100.0,
+ "started_at": "2026-11-08 01:00:19",
+ "elapsed": "0:00:14",
+ "remaining": "0:00:00",
+ "eta": "2026-11-08 01:00:34",
+ "rate": "14.6 s/it",
+ "metrics": {},
+ "gpu": "14.1 GB (peak 14.6) / 85 GB",
+ "events": [
+  "01:00:34  [1 진단·예시] 완료"
+ ]
+}
