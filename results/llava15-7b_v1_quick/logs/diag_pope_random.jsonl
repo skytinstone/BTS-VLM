@@ -1,0 +1,20 @@
+{"pred": "no", "label": "yes", "text": "No", "bts0": 0.5648141503334045, "gate_rate": 0.0, "id": "1433", "latency_s": 0.3186}
+{"pred": "no", "label": "yes", "text": "No", "bts0": 0.3588370084762573, "gate_rate": 0.0, "id": "2619", "latency_s": 0.201}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.29307448863983154, "gate_rate": 0.0, "id": "563", "latency_s": 0.1955}
+{"pred": "yes", "label": "yes", "text": "Yes, there", "bts0": 0.4551938474178314, "gate_rate": 0.0, "id": "47", "latency_s": 0.3323}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.5290513634681702, "gate_rate": 0.0, "id": "2848", "latency_s": 0.1907}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.6160770654678345, "gate_rate": 0.0, "id": "2987", "latency_s": 0.1887}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.3402378261089325, "gate_rate": 0.0, "id": "786", "latency_s": 0.1839}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.29309719800949097, "gate_rate": 0.0, "id": "69", "latency_s": 0.1883}
+{"pred": "yes", "label": "yes", "text": "Yes, there", "bts0": 0.48776647448539734, "gate_rate": 0.0, "id": "203", "latency_s": 0.3332}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.43885430693626404, "gate_rate": 0.0, "id": "68", "latency_s": 0.1878}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.25017425417900085, "gate_rate": 0.0, "id": "105", "latency_s": 0.1957}
+{"pred": "yes", "label": "yes", "text": "Yes, there", "bts0": 0.41329512000083923, "gate_rate": 0.0, "id": "1621", "latency_s": 0.3402}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.4686851501464844, "gate_rate": 0.0, "id": "2348", "latency_s": 0.1917}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.4087633490562439, "gate_rate": 0.0, "id": "639", "latency_s": 0.191}
+{"pred": "yes", "label": "yes", "text": "Yes, there", "bts0": 0.5183888077735901, "gate_rate": 0.0, "id": "2391", "latency_s": 0.3289}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.4678402543067932, "gate_rate": 0.0, "id": "1258", "latency_s": 0.1889}
+{"pred": "yes", "label": "yes", "text": "Yes, there", "bts0": 0.4164164662361145, "gate_rate": 0.0, "id": "2307", "latency_s": 0.33}
+{"pred": "yes", "label": "yes", "text": "Yes, there", "bts0": 0.4264593720436096, "gate_rate": 0.0, "id": "1953", "latency_s": 0.3241}
+{"pred": "no", "label": "no", "text": "No", "bts0": 0.5856881737709045, "gate_rate": 0.0, "id": "2732", "latency_s": 0.1844}
+{"pred": "yes", "label": "yes", "text": "Yes", "bts0": 0.255907267332077, "gate_rate": 0.0, "id": "1851", "latency_s": 0.1872}
