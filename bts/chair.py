@@ -177,17 +177,29 @@ class CocoImages:
     def __len__(self):
         return len(self.ids)
 
-    def __getitem__(self, i):
+    def _fetch(self, iid):
         import requests
-        from PIL import Image
 
-        iid = self.ids[i]
         path = self.img_dir / f"{iid:012d}.jpg"
         if not path.exists():
             r = requests.get(IMG_URL.format(iid), timeout=60)
             r.raise_for_status()
-            path.write_bytes(r.content)
-        return dict(image_id=iid, image=Image.open(path).convert("RGB"), gt=set(self.gt[iid]))
+            tmp = path.with_suffix(".part")
+            tmp.write_bytes(r.content)
+            tmp.replace(path)
+        return path
+
+    def prefetch(self, workers: int = 16):
+        """Download every image before decoding, so download time never enters the latency numbers."""
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(workers) as ex:
+            list(ex.map(self._fetch, self.ids))
+
+    def __getitem__(self, i):
+        from PIL import Image
+
+        iid = self.ids[i]
+        return dict(image_id=iid, image=Image.open(self._fetch(iid)).convert("RGB"), gt=set(self.gt[iid]))
 
 
 def evaluate_chair(model, processor, images: CocoImages, mode: str = "greedy", run=None, monitor=None,

@@ -412,6 +412,7 @@ class Pipeline:
             return []
         gt = load_coco_val2014(c.data_root)
         images = CocoImages(gt, c.chair_n, c.data_root, seed=0)
+        images.prefetch()   # keep image download time out of the latency measurements
         modes = c.chair_base_modes if model_tag == "base" else c.chair_papo_modes
         ctx = self._base_ctx() if model_tag == "base" else contextlib.nullcontext()
         rows = []

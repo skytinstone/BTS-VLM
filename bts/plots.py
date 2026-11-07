@@ -47,7 +47,10 @@ def bts_over_length(score_lists, max_len=80):
     M = np.full((len(score_lists), L), np.nan)
     for i, s in enumerate(score_lists):
         M[i, :min(L, len(s))] = s[:L]
-    mean, sd = np.nanmean(M, 0), np.nanstd(M, 0)
+    import warnings
+    with warnings.catch_warnings():   # steps where no caption has a content token -> NaN (expected)
+        warnings.simplefilter("ignore", category=RuntimeWarning)
+        mean, sd = np.nanmean(M, 0), np.nanstd(M, 0)
     fig, ax = plt.subplots(figsize=(5, 3))
     ax.plot(mean, color=COLORS["halluc"])
     ax.fill_between(range(L), mean - sd, mean + sd, alpha=.15, color=COLORS["halluc"])
