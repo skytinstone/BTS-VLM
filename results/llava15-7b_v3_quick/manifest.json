@@ -9,7 +9,49 @@
    "stage": "diag_example",
    "paper": "Figure 2",
    "saved_at": "2026-11-08 01:47:19"
+  },
+  "diag_bts_hist": {
+   "files": [
+    "figures/diag_bts_hist.png",
+    "figures/diag_bts_hist.pdf"
+   ],
+   "caption": "BTS score for correct vs. hallucinated answers (POPE adversarial).",
+   "stage": "diag_figures",
+   "paper": "Figure 3(a)",
+   "saved_at": "2026-11-08 01:49:41"
+  },
+  "diag_bts_over_length": {
+   "files": [
+    "figures/diag_bts_over_length.png",
+    "figures/diag_bts_over_length.pdf"
+   ],
+   "caption": "Mean BTS score of content tokens over generation steps.",
+   "stage": "diag_figures",
+   "paper": "Figure 3(b)",
+   "saved_at": "2026-11-08 01:49:42"
+  },
+  "diag_bts_roc": {
+   "files": [
+    "figures/diag_bts_roc.png",
+    "figures/diag_bts_roc.pdf"
+   ],
+   "caption": "ROC of BTS-based hallucination detection on POPE.",
+   "stage": "diag_figures",
+   "paper": "Figure 3(c)",
+   "saved_at": "2026-11-08 01:49:42"
   }
  },
- "tables": {}
+ "tables": {
+  "diag_auroc": {
+   "files": [
+    "tables/diag_auroc.csv",
+    "tables/diag_auroc.tex",
+    "tables/diag_auroc.md"
+   ],
+   "caption": "AUROC of the BTS score for detecting hallucinated POPE answers (all errors and false positives only).",
+   "stage": "diag_figures",
+   "paper": "Table 2",
+   "saved_at": "2026-11-08 01:49:41"
+  }
+ }
 }
