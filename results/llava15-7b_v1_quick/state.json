@@ -56,5 +56,9 @@
  "eval_base_random_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 01:04:19"
+ },
+ "eval_base_random_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:04:27"
  }
 }
