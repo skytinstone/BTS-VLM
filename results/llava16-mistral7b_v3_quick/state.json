@@ -176,5 +176,9 @@
  "chair_papo_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 02:13:54"
+ },
+ "eval_tables": {
+  "status": "done",
+  "finished_at": "2026-11-08 02:13:57"
  }
 }
