@@ -25,7 +25,23 @@ VLM은 생성이 진행될수록 이미지를 덜 보고 **언어 사전지식(l
 | 03 | [Decoding (TGSC)](notebooks/03_decoding_tgsc.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/03_decoding_tgsc.ipynb) | greedy / always / tgsc 비교, τ 민감도 | A100 |
 | 04 | [Evaluation](notebooks/04_evaluation_pope.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/04_evaluation_pope.ipynb) | 학습 × 디코딩 ablation (POPE 3 split) | A100 |
 
-**비공개 레포에서 Colab 실행하기:** Colab 왼쪽의 🔑 Secrets에 `GITHUB_TOKEN`(repo 읽기 권한이 있는 fine-grained PAT)을 추가하세요. 첫 셀이 이 토큰으로 레포를 clone합니다. 학습 결과(LoRA adapter)는 Google Drive의 `MyDrive/BTS-VLM/`에 저장됩니다.
+**준비:** Colab 왼쪽 🔑 Secrets에 `GITHUB_TOKEN`을 추가하세요. 이 레포에 대해 **Contents: Read and write** 권한이 있는 fine-grained PAT여야 합니다. 비공개 레포 clone과 결과 자동 업로드에 모두 쓰입니다.
+
+## 실행 중 모니터링 · 이어서 진행 · 자동 업로드
+
+| 기능 | 동작 |
+|---|---|
+| 📊 **모니터링** | 실행 중인 셀 안에 전체 단계(✅/⏳/⬜), 현재 단계, 진행률 바, 시작 시각, 경과/남은 시간, **종료 예정 시각(KST)**, 처리 속도, loss 같은 최근 지표, GPU 메모리, 최근 이벤트가 실시간으로 표시됩니다. |
+| 🔁 **이어서 진행** | 모든 상태는 Drive `MyDrive/BTS-VLM/runs/<RUN_NAME>/`에 저장됩니다. 세션이 끊기면 같은 `RUN_NAME`으로 **모두 실행**하면 됩니다. 완료된 단계는 건너뛰고, 평가는 샘플 단위로, 학습은 마지막 체크포인트(기본 25 optimizer step마다)부터 이어서 진행합니다. |
+| ☁️ **자동 업로드** | 단계가 끝날 때마다, 그리고 긴 단계는 30분마다 그림·표·지표·로그를 GitHub `results/<RUN_NAME>/`에 커밋·푸시합니다. 체크포인트와 adapter처럼 큰 파일은 Drive에만 둡니다. |
+| 🖼 **논문용 산출물** | 그림은 PNG(300dpi)와 PDF, 표는 CSV/LaTeX/Markdown으로 저장됩니다. 논문 위치는 [paper/04_experiments_tbd.md](paper/04_experiments_tbd.md)와 `manifest.json`에 매핑되어 있습니다. |
+
+```
+Drive: MyDrive/BTS-VLM/runs/<RUN_NAME>/          GitHub: results/<RUN_NAME>/
+  state.json  status.json  manifest.json   ──▶    (같음)
+  figures/ tables/ metrics/ logs/          ──▶    (같음)
+  ckpt/ cache/ adapter_*/                         ✗ (Drive 전용)
+```
 
 ## Repository layout
 
@@ -34,15 +50,20 @@ bts/
   model.py      # LLaVA-1.5 로딩(bf16 / 4-bit 선택), 시각/blind 입력 생성
   score.py      # BTS score (JSD 기반)
   decoding.py   # 시각+blind 두 스트림 디코딩, TGSC
-  papo.py       # blind 선호 쌍 생성, BTS 가중 DPO 손실, LoRA 학습
-  pope.py       # POPE 로딩, 평가 지표
+  papo.py       # 데이터 캐시, blind 선호 쌍, BTS 가중 DPO, 체크포인트·이어서 학습
+  pope.py       # POPE 로딩, 이어서 진행되는 평가, 지표
+  runtime.py    # Run(Drive 상태), JsonlLog, resumable_map, 그림·표 저장, Git 자동 동기화
+  monitor.py    # 실시간 진행 패널, show_status
+  plots.py      # 논문용 그림
 notebooks/      # Colab 노트북 (scripts/build_notebooks.py로 생성)
-paper/          # 초록, 기여점, 관련 연구 비교표 초안
+paper/          # 초록, 기여점, 관련 연구 비교표, 실험·그림 TBD 슬롯
+results/        # 노트북이 자동 업로드하는 결과
 ```
 
-노트북을 고칠 때는 `scripts/build_notebooks.py`를 수정한 뒤 `python scripts/build_notebooks.py`를 실행하거나, Colab에서 직접 수정해 커밋하세요.
+노트북을 고칠 때는 `scripts/build_notebooks.py`를 수정한 뒤 `python scripts/build_notebooks.py`를 실행하세요.
 
 ## Paper drafts
 - [Abstract](paper/01_abstract.md)
 - [Contributions](paper/02_contributions.md)
 - [Related work comparison](paper/03_related_work_table.md)
+- [Experiments & figures (TBD slots)](paper/04_experiments_tbd.md)

@@ -1,7 +1,10 @@
 """Model loading and prompt construction (LLaVA-1.5 via Hugging Face transformers)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import torch
+from PIL import Image
 
 DEFAULT_MODEL_ID = "llava-hf/llava-1.5-7b-hf"
 
@@ -43,6 +46,8 @@ def make_prompt(question: str, with_image: bool = True, answer: str | None = Non
 def build_inputs(model, processor, image, question: str, with_image: bool = True):
     """Return model inputs for the visual (with image) or blind (text-only) condition."""
     prompt = make_prompt(question, with_image=with_image)
+    if with_image and isinstance(image, (str, Path)):  # lazily load cached images
+        image = Image.open(image).convert("RGB")
     if with_image:
         inputs = processor(images=image, text=prompt, return_tensors="pt")
     else:

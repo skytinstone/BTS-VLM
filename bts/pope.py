@@ -1,4 +1,4 @@
-"""POPE evaluation (lmms-lab/POPE on the Hugging Face Hub)."""
+"""POPE evaluation (lmms-lab/POPE on the Hugging Face Hub), resumable per sample."""
 from __future__ import annotations
 
 import re
@@ -9,7 +9,7 @@ POPE_SUFFIX = " Please answer yes or no."
 
 
 def load_pope(category: str = "adversarial", n: int | None = 300, seed: int = 0):
-    """category in {'random', 'popular', 'adversarial'}."""
+    """category in {'random', 'popular', 'adversarial'}. Deterministic subset (same seed -> same samples)."""
     from datasets import load_dataset
 
     ds = load_dataset("lmms-lab/POPE", split="test")
@@ -17,6 +17,12 @@ def load_pope(category: str = "adversarial", n: int | None = 300, seed: int = 0)
     if n is not None and n < len(ds):
         ds = ds.shuffle(seed=seed).select(range(n))
     return ds
+
+
+def pope_keys(ds):
+    if "question_id" in ds.column_names:
+        return [str(k) for k in ds["question_id"]]
+    return [str(i) for i in range(len(ds))]
 
 
 def parse_yes_no(text: str) -> str:
@@ -33,7 +39,7 @@ def metrics(preds, labels):
     tn = sum(p == "no" and l == "no" for p, l in zip(preds, labels))
     fp = sum(p == "yes" and l == "no" for p, l in zip(preds, labels))
     fn = sum(p == "no" and l == "yes" for p, l in zip(preds, labels))
-    n = len(labels)
+    n = max(len(labels), 1)
     prec = tp / (tp + fp) if tp + fp else 0.0
     rec = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
@@ -41,18 +47,39 @@ def metrics(preds, labels):
                 yes_ratio=sum(p == "yes" for p in preds) / n)
 
 
-def evaluate(model, processor, ds, mode: str = "greedy", **decode_kwargs):
-    from tqdm.auto import tqdm
+def summarize(records):
+    m = metrics([r["pred"] for r in records], [r["label"] for r in records])
+    m["gate_rate"] = sum(r["gate_rate"] for r in records) / max(len(records), 1)
+    m["latency_ms"] = 1000 * sum(r["latency_s"] for r in records) / max(len(records), 1)
+    m["n"] = len(records)
+    return m
 
-    max_new_tokens = decode_kwargs.pop("max_new_tokens", 8)
-    preds, labels, gate_rates = [], [], []
-    for ex in tqdm(ds, desc=f"POPE[{mode}]"):
-        r = generate(model, processor, ex["image"].convert("RGB"),
-                     ex["question"] + POPE_SUFFIX, mode=mode,
-                     max_new_tokens=max_new_tokens, **decode_kwargs)
-        preds.append(parse_yes_no(r.text))
-        labels.append(ex["answer"].strip().lower())
-        gate_rates.append(sum(r.gated) / max(len(r.gated), 1))
-    m = metrics(preds, labels)
-    m["gate_rate"] = sum(gate_rates) / len(gate_rates)
-    return m, preds
+
+def evaluate(model, processor, ds, mode: str = "greedy", run=None, monitor=None,
+             name: str | None = None, label: str | None = None, max_new_tokens: int = 8,
+             **decode_kwargs):
+    """Evaluate on POPE. With `run`, each answer is logged to Drive and re-running skips
+    finished samples (resume after disconnect). Returns (metrics, records)."""
+    from .runtime import JsonlLog, resumable_map
+
+    tau = decode_kwargs.get("tau", 0.5)
+    name = name or (f"pope_{mode}" + (f"_tau{tau}" if mode == "tgsc" else ""))
+    log = run.log(name) if run is not None else JsonlLog(None)
+
+    def fn(ex):
+        r = generate(model, processor, ex["image"].convert("RGB"), ex["question"] + POPE_SUFFIX,
+                     mode=mode, max_new_tokens=max_new_tokens, **decode_kwargs)
+        return dict(pred=parse_yes_no(r.text), label=ex["answer"].strip().lower(), text=r.text,
+                    bts0=r.bts[0] if r.bts else None,
+                    gate_rate=sum(r.gated) / max(len(r.gated), 1))
+
+    def live(recs):
+        m = summarize(recs)
+        return dict(acc=m["accuracy"], f1=m["f1"], gate=m["gate_rate"])
+
+    recs = resumable_map(ds, pope_keys(ds), fn, log, monitor=monitor, stage=name,
+                         label=label or name, run=run, metric_fn=live)
+    m = summarize(recs)
+    if run is not None:
+        run.save_json(m, name)
+    return m, recs
