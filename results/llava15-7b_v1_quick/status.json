@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v1_quick",
- "updated_at": "2026-11-08 01:05:50",
+ "updated_at": "2026-11-08 01:13:12",
  "stages": [
   {
    "key": "diag_example",
@@ -155,22 +155,19 @@
  "done": 40,
  "total": 40,
  "percent": 100.0,
- "started_at": "2026-11-08 01:05:09",
- "elapsed": "0:00:40",
- "remaining": "0:00:00",
- "eta": "2026-11-08 01:05:50",
- "rate": "1.0 s/it",
- "metrics": {
-  "kept": "40",
-  "skipped": "0"
- },
+ "started_at": "2026-11-08 01:13:12",
+ "elapsed": "0:00:00",
+ "remaining": "-",
+ "eta": "-",
+ "rate": "-",
+ "metrics": {},
  "gpu": "14.1 GB (peak 14.6) / 85 GB",
  "events": [
-  "01:04:37  [3 평가 base·popular·greedy] 완료",
-  "01:04:45  [3 평가 base·popular·tgsc] 완료",
-  "01:04:54  [3 평가 base·adversarial·greedy] 완료",
-  "01:05:03  [3 평가 base·adversarial·tgsc] 완료",
   "01:05:09  [4 데이터 캐시] 완료",
-  "01:05:50  [4 선호 쌍] 완료"
+  "01:05:50  [4 선호 쌍] 완료",
+  "01:13:12  이전 세션에서 40/40 완료 → 이어서 진행",
+  "01:13:12  [4 데이터 캐시] 완료",
+  "01:13:12  이전 세션에서 40/40 완료 → 이어서 진행",
+  "01:13:12  [4 선호 쌍] 완료"
  ]
 }
