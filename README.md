@@ -11,7 +11,7 @@ VLM은 생성이 진행될수록 이미지를 덜 보고 **언어 사전지식(l
 | 단계 | 구성 요소 | 핵심 |
 |---|---|---|
 | 진단 | **BTS score** | 이미지가 있을 때와 없을 때(blind)의 다음 토큰 분포 비교 |
-| 학습 | **PAPO** (Prior-Aware Preference Optimization) | blind response를 dispreferred로 쓰고, BTS로 토큰별 가중치를 준 DPO + QLoRA |
+| 학습 | **PAPO** (Prior-Aware Preference Optimization) | blind response를 dispreferred로 쓰고, BTS로 토큰별 가중치를 준 DPO + LoRA (bf16) |
 | 디코딩 | **TGSC** (Trust-Gated Self-Correction) | BTS > τ일 때만 contrastive 보정 |
 
 ## Notebooks (Google Colab)
