@@ -106,5 +106,9 @@
  "eval_base_adversarial_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 02:09:55"
+ },
+ "chair_base_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 02:10:03"
  }
 }
