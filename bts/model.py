@@ -16,10 +16,13 @@ def load_model(model_id: str = DEFAULT_MODEL_ID, load_in_4bit: bool = False,
     Default: full bf16 (Colab A100). 7B ~ 15GB, 13B ~ 27GB of GPU memory.
     Set load_in_4bit=True (and dtype=torch.float16) for T4/L4.
     """
+    import transformers
     from transformers import AutoProcessor, LlavaForConditionalGeneration
 
-    kwargs = dict(torch_dtype=dtype, device_map="auto",
-                  attn_implementation=attn_implementation)
+    # transformers >= 4.56 renamed `torch_dtype` to `dtype`
+    major, minor = (int(x) for x in transformers.__version__.split(".")[:2])
+    dtype_key = "dtype" if (major, minor) >= (4, 56) else "torch_dtype"
+    kwargs = {dtype_key: dtype, "device_map": "auto", "attn_implementation": attn_implementation}
     if load_in_4bit:
         from transformers import BitsAndBytesConfig
         kwargs["quantization_config"] = BitsAndBytesConfig(

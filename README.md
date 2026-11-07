@@ -20,6 +20,7 @@ VLM은 생성이 진행될수록 이미지를 덜 보고 **언어 사전지식(l
 
 | # | Notebook | 내용 | GPU |
 |---|---|---|---|
+| **00** | **[전체 실행 (추천)](notebooks/00_run_all.ipynb)** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb) | **진단 → 디코딩 → 평가 → 학습 → 평가 → 최종 표, 노트북 하나로** | A100 |
 | 01 | [Diagnosis](notebooks/01_diagnosis_bts_score.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/01_diagnosis_bts_score.ipynb) | 토큰별 BTS 시각화, POPE AUROC | A100 |
 | 02 | [Training (PAPO)](notebooks/02_training_papo.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/02_training_papo.ipynb) | blind 선호 쌍 생성, LoRA(bf16) 학습 | A100 |
 | 03 | [Decoding (TGSC)](notebooks/03_decoding_tgsc.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/03_decoding_tgsc.ipynb) | greedy / always / tgsc 비교, τ 민감도 | A100 |
@@ -51,6 +52,7 @@ bts/
   score.py      # BTS score (JSD 기반)
   decoding.py   # 시각+blind 두 스트림 디코딩, TGSC
   papo.py       # 데이터 캐시, blind 선호 쌍, BTS 가중 DPO, 체크포인트·이어서 학습
+  pipeline.py   # 전체 실험 단계(Config, Pipeline.run_all) — 모든 노트북이 공유
   pope.py       # POPE 로딩, 이어서 진행되는 평가, 지표
   runtime.py    # Run(Drive 상태), JsonlLog, resumable_map, 그림·표 저장, Git 자동 동기화
   monitor.py    # 실시간 진행 패널, show_status
@@ -67,7 +69,9 @@ results/        # 노트북이 자동 업로드하는 결과
 [paper/latex/main.tex](paper/latex/main.tex)는 NeurIPS 스타일("Attention Is All You Need"와 같은 Times 글꼴, 제목 위아래 굵은/얇은 선, 들여쓴 초록)의 논문 초안입니다.
 
 - 기본은 2단 레이아웃이고, `main.tex`의 `\onecolfalse`를 `\onecoltrue`로 바꾸면 1단 NeurIPS 레이아웃이 됩니다.
-- 그림과 표는 `results/<RUN_NAME>/`에서 자동으로 불러옵니다(`esfig`, `estab`). 아직 결과가 없으면 빨간 [TBD] 상자가 표시됩니다.
+- 그림과 표는 `results/<RUN_NAME>/`에서 자동으로 불러옵니다(`
+esfig`, `
+estab`). 아직 결과가 없으면 빨간 [TBD] 상자가 표시됩니다.
 - 빨간 `[TBD: ...]`는 실험 후 채울 부분입니다. `tsdraftfalse`로 한 번에 숨길 수 있습니다.
 - 빌드: `cd paper/latex && latexmk -pdf main.tex`, 또는 Overleaf에 업로드합니다.
 - `references.bib`는 기억에 의존해 작성했으므로, 투고 전에 저자·학회·연도를 검증해야 합니다.
