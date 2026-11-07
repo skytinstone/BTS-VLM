@@ -64,5 +64,9 @@
  "eval_base_popular_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 01:04:37"
+ },
+ "eval_base_popular_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:04:45"
  }
 }

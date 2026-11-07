@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v1_quick",
- "updated_at": "2026-11-08 01:04:37",
+ "updated_at": "2026-11-08 01:04:45",
  "stages": [
   {
    "key": "diag_example",
@@ -80,7 +80,7 @@
   {
    "key": "eval_base_popular_tgsc",
    "label": "3 평가 base·popular·tgsc",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_base_adversarial_greedy",
@@ -148,30 +148,30 @@
    "state": "pending"
   }
  ],
- "current": "eval_base_popular_greedy",
- "current_label": "3 평가 base·popular·greedy",
- "stage_index": 15,
+ "current": "eval_base_popular_tgsc",
+ "current_label": "3 평가 base·popular·tgsc",
+ "stage_index": 16,
  "n_stages": 29,
  "done": 20,
  "total": 20,
  "percent": 100.0,
- "started_at": "2026-11-08 01:04:30",
+ "started_at": "2026-11-08 01:04:38",
  "elapsed": "0:00:06",
  "remaining": "0:00:00",
- "eta": "2026-11-08 01:04:37",
- "rate": "2.95 it/s",
+ "eta": "2026-11-08 01:04:45",
+ "rate": "2.94 it/s",
  "metrics": {
   "acc": "0.9000",
   "f1": "0.9231",
-  "gate": "0.0000"
+  "gate": "0.4375"
  },
  "gpu": "14.1 GB (peak 14.6) / 85 GB",
  "events": [
-  "01:03:54  [2 τ sweep always] 완료",
   "01:04:01  [2 τ sweep tgsc 0.35] 완료",
   "01:04:08  [2 τ sweep tgsc 0.65] 완료",
   "01:04:19  [3 평가 base·random·greedy] 완료",
   "01:04:27  [3 평가 base·random·tgsc] 완료",
-  "01:04:37  [3 평가 base·popular·greedy] 완료"
+  "01:04:37  [3 평가 base·popular·greedy] 완료",
+  "01:04:45  [3 평가 base·popular·tgsc] 완료"
  ]
 }
