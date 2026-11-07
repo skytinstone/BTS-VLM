@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava16-mistral7b_v3_quick",
- "updated_at": "2026-11-08 02:06:03",
+ "updated_at": "2026-11-08 02:07:32",
  "stages": [
   {
    "key": "diag_example",
@@ -30,47 +30,47 @@
   {
    "key": "diag_figures",
    "label": "진단·그림",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_greedy",
    "label": "τ greedy",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_always",
    "label": "τ always",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.35",
    "label": "τ tgsc 0.35",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.65",
    "label": "τ tgsc 0.65",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a1.0_g0.1",
    "label": "α1.0·γ0.1",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a1.0_g0.01",
    "label": "α1.0·γ0.01",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a3.0_g0.1",
    "label": "α3.0·γ0.1",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a3.0_g0.01",
    "label": "α3.0·γ0.01",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_figures",
@@ -208,29 +208,30 @@
    "state": "pending"
   }
  ],
- "current": "diag_pope_adversarial",
- "current_label": "진단·POPE adversarial",
- "stage_index": 5,
+ "current": "dec_grid_a3.0_g0.01",
+ "current_label": "α3.0·γ0.01",
+ "stage_index": 14,
  "n_stages": 41,
  "done": 24,
  "total": 24,
  "percent": 100.0,
- "started_at": "2026-11-08 02:05:56",
- "elapsed": "0:00:07",
+ "started_at": "2026-11-08 02:07:22",
+ "elapsed": "0:00:10",
  "remaining": "0:00:00",
- "eta": "2026-11-08 02:06:03",
- "rate": "3.27 it/s",
+ "eta": "2026-11-08 02:07:32",
+ "rate": "2.37 it/s",
  "metrics": {
-  "acc": "0.8333",
-  "f1": "0.8667",
-  "gate": "0.0000"
+  "acc": "0.7917",
+  "f1": "0.7059",
+  "gate": "0.2500"
  },
  "gpu": "15.2 GB (peak 44.5) / 85 GB",
  "events": [
-  "02:05:10  [진단·예시] 완료",
-  "02:05:28  [진단·캡션] 완료",
-  "02:05:39  [진단·POPE random] 완료",
-  "02:05:52  [진단·POPE popular] 완료",
-  "02:06:03  [진단·POPE adversarial] 완료"
+  "02:06:41  [τ tgsc 0.35] 완료",
+  "02:06:51  [τ tgsc 0.65] 완료",
+  "02:07:01  [α1.0·γ0.1] 완료",
+  "02:07:11  [α1.0·γ0.01] 완료",
+  "02:07:22  [α3.0·γ0.1] 완료",
+  "02:07:32  [α3.0·γ0.01] 완료"
  ]
 }
