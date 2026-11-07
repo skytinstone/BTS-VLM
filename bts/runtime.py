@@ -197,33 +197,41 @@ class Run:
 
 def resumable_map(items, keys, fn, log: JsonlLog, monitor=None, stage: str = "loop",
                   label: str | None = None, run: Run | None = None, sync_every_min: float = 30,
-                  metric_fn=None):
+                  metric_fn=None, batch_fn=None, batch_size: int = 1):
     """Apply fn to items[i] for every key not yet in `log`, appending results as we go.
 
     items:     indexable (list or HF Dataset), loaded lazily by index
     keys:      list of unique ids aligned with items
     fn:        item -> dict (the record to log)
+    batch_fn:  (list[item], list[key]) -> list[dict]; used instead of fn, batch_size items at a time
     metric_fn: list[records] -> dict shown live in the monitor (e.g. running accuracy)
+    Records are logged per example, so a resume never repeats finished examples.
     """
     keys = [str(k) for k in keys]
     done = log.done_keys()
     n_done = sum(k in done for k in keys)
     key_set = set(keys)
     records = [r for r in log.records() if r.get(log.key) in key_set]
+    todo = [i for i, k in enumerate(keys) if k not in done]
+    bs = max(1, batch_size if batch_fn is not None else 1)
     if monitor is not None:
         monitor.start(stage, total=len(keys), done=n_done, label=label)
     try:
-        for i, k in enumerate(keys):
-            if k in done:
-                continue
+        for start in range(0, len(todo), bs):
+            idx = todo[start:start + bs]
             t0 = time.time()
-            rec = fn(items[i])
-            rec[log.key] = k
-            rec.setdefault("latency_s", round(time.time() - t0, 4))
-            log.append(rec)
-            records.append(rec)
+            if batch_fn is not None:
+                recs = batch_fn([items[i] for i in idx], [keys[i] for i in idx])
+            else:
+                recs = [fn(items[idx[0]])]
+            per_item = (time.time() - t0) / len(idx)
+            for i, rec in zip(idx, recs):
+                rec[log.key] = keys[i]
+                rec.setdefault("latency_s", round(per_item, 4))
+                log.append(rec)
+                records.append(rec)
             if monitor is not None:
-                monitor.update(1, **(metric_fn(records) if metric_fn else {}))
+                monitor.update(len(idx), **(metric_fn(records) if metric_fn else {}))
             if run is not None:
                 run.maybe_sync(sync_every_min, f"[{run.name}] {stage}: {len(records)}/{len(keys)}")
     finally:

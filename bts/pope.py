@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .decoding import generate
+from .decoding import generate_batch
 
 POPE_SUFFIX = " Please answer yes or no."
 
@@ -65,30 +65,33 @@ def summarize(records):
 
 def evaluate(model, processor, ds, mode: str = "greedy", run=None, monitor=None,
              name: str | None = None, label: str | None = None, max_new_tokens: int = 8,
-             **decode_kwargs):
-    """Evaluate on POPE. With `run`, each answer is logged to Drive and re-running skips
-    finished samples (resume after disconnect). Returns (metrics, records)."""
+             batch_size: int = 16, **decode_kwargs):
+    """Evaluate on POPE in batches. With `run`, each answer is logged to Drive and re-running
+    skips finished samples (resume after disconnect). Returns (metrics, records)."""
     from .runtime import JsonlLog, resumable_map
 
     tau = decode_kwargs.get("tau", 0.5)
     name = name or (f"pope_{mode}" + (f"_tau{tau}" if mode == "tgsc" else ""))
     log = run.log(name) if run is not None else JsonlLog(None)
 
-    def fn(ex):
-        r = generate(model, processor, ex["image"].convert("RGB"), ex["question"] + POPE_SUFFIX,
-                     mode=mode, max_new_tokens=max_new_tokens, **decode_kwargs)
-        return dict(pred=parse_yes_no(r.text), label=ex["answer"].strip().lower(), text=r.text,
-                    question=ex["question"],
-                    bts0=r.bts[0] if r.bts else None,
-                    gate_rate=sum(r.gated) / max(len(r.gated), 1),
-                    changed=int(sum(r.changed)))
+    def batch_fn(exs, keys):
+        rs = generate_batch(model, processor, [e["image"].convert("RGB") for e in exs],
+                            [e["question"] + POPE_SUFFIX for e in exs], mode=mode,
+                            max_new_tokens=max_new_tokens, keys=keys, **decode_kwargs)
+        return [dict(pred=parse_yes_no(r.text), label=e["answer"].strip().lower(), text=r.text,
+                     question=e["question"],
+                     bts0=r.bts[0] if r.bts else None,
+                     gate_rate=sum(r.gated) / max(len(r.gated), 1),
+                     changed=int(sum(r.changed)))
+                for e, r in zip(exs, rs)]
 
     def live(recs):
         m = summarize(recs)
         return dict(acc=m["accuracy"], f1=m["f1"], gate=m["gate_rate"])
 
-    recs = resumable_map(ds, pope_keys(ds), fn, log, monitor=monitor, stage=name,
-                         label=label or name, run=run, metric_fn=live)
+    recs = resumable_map(ds, pope_keys(ds), None, log, monitor=monitor, stage=name,
+                         label=label or name, run=run, metric_fn=live,
+                         batch_fn=batch_fn, batch_size=batch_size)
     m = summarize(recs)
     if run is not None:
         run.save_json(m, name)

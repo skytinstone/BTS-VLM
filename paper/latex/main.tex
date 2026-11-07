@@ -278,7 +278,9 @@ append $y_t$ to both streams\;
 \section{Experimental Setup}
 \label{sec:setup}
 
-\paragraph{Model.} LLaVA-1.5-7B~\citep{liu2024llava15} (\texttt{llava-hf/llava-1.5-7b-hf}) in bf16 without quantization. \TBD{13B if time permits.}
+\paragraph{Models.} Three VLMs in bf16 without quantization: LLaVA-1.5-7B and LLaVA-1.5-13B~\citep{liu2024llava15} (Vicuna language models, $336^2$ input), and LLaVA-NeXT-Mistral-7B (\texttt{llava-v1.6-mistral-7b}; Mistral language model, high-resolution any-resolution input), which vary the scale, the language model and the visual resolution. LLaVA-1.5-7B is the main model on which every ablation is run.
+
+\paragraph{Baselines.} Greedy decoding; VCD~\citep{leng2024vcd} re-implemented in the same decoding loop (contrast with a diffusion-noised image, noise step 500, $\alpha=1$, $\gamma=0.1$) \TBD{verify noise schedule against the official code}; always-on contrast against the blind stream (TGSC without the gate); and two TGSC variants for ablation (gate on all tokens; noised-image instead of blind contrast).
 
 \paragraph{Training data.} \TBD{N $=$ 2{,}000} open-ended question--answer pairs from the VQAv2 validation split~\citep{goyal2017vqav2} (yes/no questions removed), disjoint from all evaluation images \TBD{verify overlap with POPE/COCO}. Every question carries LLaVA-1.5's short-answer instruction (``Answer the question using a single word or phrase.''), so preferred and dispreferred answers share one format and the preference signal concerns content rather than length or style. Blind responses are generated greedily with at most 10 tokens; refusals, non-English and over-long outputs are discarded, and pairs whose blind answer matches the reference after VQA-style normalization are dropped. The share of such pairs, \TBD{X\%}, is the fraction of questions the language prior answers correctly without the image.
 
@@ -286,7 +288,9 @@ append $y_t$ to both streams\;
 
 \paragraph{TGSC.} $\tau\in\{0.2,0.35,0.5,0.65,0.8\}$ is selected first at $\alpha=1$, $\gamma=0.1$, then $\alpha\in\{1,2,3\}$ and $\gamma\in\{0.1,0.01\}$ at the selected $\tau$, all by F1 on 300 POPE-adversarial \emph{validation} questions that are disjoint from the test questions \TBD{selected $\tau,\alpha,\gamma$}. The always-on baseline uses the same $\alpha,\gamma$. Greedy decoding otherwise; the greedy baseline does not run the blind stream, so its latency is the true baseline cost.
 
-\paragraph{Evaluation.} POPE~\citep{li2023pope} random, popular and adversarial splits, \TBD{N $=$ 500} questions per split with a fixed seed; prompt suffix ``Please answer yes or no.''
+\paragraph{Evaluation.} POPE~\citep{li2023pope} random, popular and adversarial splits: of the 3{,}000 questions per split, a fixed random 2{,}700 form the test set and the remaining 300 (adversarial) are used only for selecting $\tau,\alpha,\gamma$; prompt suffix ``Please answer yes or no.'' CHAIR~\citep{rohrbach2018chair} on 500 random COCO val2014 images with the prompt ``Please describe this image in detail.'' and at most 512 new tokens; ground-truth objects are the union of instance annotations and objects mentioned in the reference captions.
+
+\paragraph{Statistics.} All comparisons are paired on the same questions or images. We report 95\% bootstrap confidence intervals (1{,}000 resamples), the paired bootstrap interval of the accuracy difference to greedy decoding, and an exact McNemar test on the questions (POPE) or on the hallucination-free captions (CHAIR\textsubscript{S}).
 
 \paragraph{Hardware and software.} One NVIDIA A100 (Google Colab), PyTorch and Hugging Face \texttt{transformers}; all runs are resumable and every table and figure is regenerated from logged per-sample results.
 
@@ -327,11 +331,39 @@ Figure~\ref{fig:token} shows the BTS score along one caption. \TBD{Describe: hal
 Table~\ref{tab:main} reports POPE. \TBD{BTS (full) improves adversarial F1 from X to Y.} \TBD{Decide whether baseline numbers for VCD, OPERA, POVID and RLHF-V are reproduced or quoted.}
 
 \begin{table}[t]
-\caption{POPE results on LLaVA-1.5-7B (accuracy and F1 per split).}
+\caption{POPE results on LLaVA-1.5-7B (accuracy and F1 per split; 2{,}700 test questions per split).}
 \label{tab:main}
 \centering\small
 \restab{main_pope}
 \end{table}
+
+\begin{table*}[t]
+\caption{POPE accuracy and F1 with 95\% bootstrap CIs, and the paired accuracy difference to greedy decoding with an exact McNemar test (LLaVA-1.5-7B).}
+\label{tab:stats}
+\centering\small
+\restab{stats_pope}
+\end{table*}
+
+\paragraph{Generalization across models.} Table~\ref{tab:models} repeats the main comparison on LLaVA-1.5-13B and LLaVA-NeXT-Mistral-7B. \TBD{Describe whether the gains hold across scale and language model.}
+
+\begin{table}[t]
+\caption{POPE results on the other two models.}
+\label{tab:models}
+\centering\small
+{\renewcommand{\btsrun}{llava15-13b_v2}\textbf{LLaVA-1.5-13B}\\[2pt]\restab{main_pope}}\\[6pt]
+{\renewcommand{\btsrun}{llava16-mistral7b_v2}\textbf{LLaVA-NeXT-Mistral-7B}\\[2pt]\restab{main_pope}}
+\end{table}
+
+\subsection{Free-form captioning (CHAIR)}
+\label{sec:res-chair}
+Table~\ref{tab:chair} reports CHAIR. \TBD{CHAIR\textsubscript{S}/CHAIR\textsubscript{I} reductions and recall trade-off.}
+
+\begin{table*}[t]
+\caption{CHAIR on 500 COCO val2014 images (LLaVA-1.5-7B; lower CHAIR is better, higher recall is better), with 95\% bootstrap CIs and an exact McNemar test on CHAIR\textsubscript{S} against greedy decoding.}
+\label{tab:chair}
+\centering\small
+\restab{chair}
+\end{table*}
 
 \subsection{Training and decoding are complementary}
 \label{sec:res-ablation}

@@ -23,7 +23,7 @@ import torch
 import torch.nn.functional as F
 
 from .decoding import content_mask
-from .model import build_inputs
+from .model import build_batch_inputs, build_inputs
 from .score import bts_score
 
 
@@ -91,12 +91,18 @@ def classify_blind(blind: str, answer: str, max_words: int = 6):
 
 
 @torch.no_grad()
+def blind_responses(model, processor, questions, max_new_tokens: int = 10) -> list[str]:
+    """Answers generated WITHOUT the image (batched, greedy) -> pure language-prior responses."""
+    tok = processor.tokenizer
+    inputs = build_batch_inputs(model, processor, [None] * len(questions), questions, with_image=False)
+    out = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
+                         pad_token_id=tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id)
+    new = out[:, inputs["input_ids"].shape[1]:]
+    return [tok.decode(n, skip_special_tokens=True).strip() for n in new]
+
+
 def blind_response(model, processor, question: str, max_new_tokens: int = 10) -> str:
-    """Generate an answer WITHOUT the image -> pure language-prior response."""
-    inputs = build_inputs(model, processor, None, question, with_image=False)
-    out = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
-    new = out[0, inputs["input_ids"].shape[1]:]
-    return processor.tokenizer.decode(new, skip_special_tokens=True).strip()
+    return blind_responses(model, processor, [question], max_new_tokens)[0]
 
 
 def pair_stats(recs) -> dict:
@@ -108,7 +114,7 @@ def pair_stats(recs) -> dict:
 
 
 def build_pairs(model, processor, samples, run=None, monitor=None, max_new_tokens: int = 10,
-                stage: str = "pairs", label: str = "선호 쌍 생성 (blind response)"):
+                batch_size: int = 32, stage: str = "pairs", label: str = "선호 쌍 생성 (blind response)"):
     """samples: list of dict(id, image, question, answer) -> preference pairs (resumable).
 
     Questions should already carry SHORT_ANSWER. A blind answer that matches the reference
@@ -119,18 +125,19 @@ def build_pairs(model, processor, samples, run=None, monitor=None, max_new_token
 
     log = run.log("pairs") if run is not None else JsonlLog(None)
 
-    def fn(s):
-        rej = blind_response(model, processor, s["question"], max_new_tokens)
-        return dict(question=s["question"], chosen=s["answer"], rejected=rej,
-                    skip_reason=classify_blind(rej, s["answer"]))
+    def batch_fn(items, keys):
+        rejs = blind_responses(model, processor, [s["question"] for s in items], max_new_tokens)
+        return [dict(question=s["question"], chosen=s["answer"], rejected=rej,
+                     skip_reason=classify_blind(rej, s["answer"])) for s, rej in zip(items, rejs)]
 
     def live(recs):
         st = pair_stats(recs)
         return dict(kept=st.get("kept", 0), blind_correct=st.get("blind_correct", 0),
                     invalid=st.get("invalid", 0) + st.get("too_long", 0) + st.get("empty", 0))
 
-    recs = resumable_map(samples, [s["id"] for s in samples], fn, log, monitor=monitor,
-                         stage=stage, label=label, run=run, metric_fn=live)
+    recs = resumable_map(samples, [s["id"] for s in samples], None, log, monitor=monitor,
+                         stage=stage, label=label, run=run, metric_fn=live,
+                         batch_fn=batch_fn, batch_size=batch_size)
     by_id = {s["id"]: s for s in samples}
     pairs = [dict(id=r["id"], image=by_id[r["id"]]["image"], question=r["question"],
                   chosen=r["chosen"], rejected=r["rejected"])

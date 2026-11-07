@@ -20,11 +20,7 @@ VLM은 생성이 진행될수록 이미지를 덜 보고 **언어 사전지식(l
 
 | # | Notebook | 내용 | GPU |
 |---|---|---|---|
-| **00** | **[전체 실행 (추천)](notebooks/00_run_all.ipynb)** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb) | **진단 → 디코딩 → 평가 → 학습 → 평가 → 최종 표, 노트북 하나로** | A100 |
-| 01 | [Diagnosis](notebooks/01_diagnosis_bts_score.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/01_diagnosis_bts_score.ipynb) | 토큰별 BTS 시각화, POPE AUROC | A100 |
-| 02 | [Training (PAPO)](notebooks/02_training_papo.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/02_training_papo.ipynb) | blind 선호 쌍 생성, LoRA(bf16) 학습 | A100 |
-| 03 | [Decoding (TGSC)](notebooks/03_decoding_tgsc.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/03_decoding_tgsc.ipynb) | greedy / always / tgsc 비교, τ 민감도 | A100 |
-| 04 | [Evaluation](notebooks/04_evaluation_pope.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/04_evaluation_pope.ipynb) | 학습 × 디코딩 ablation (POPE 3 split) | A100 |
+| **00** | **[전체 실행 (추천)](notebooks/00_run_all.ipynb)** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb) | **여러 모델(LLaVA-1.5 7B·13B, LLaVA-NeXT-Mistral-7B)을 연속 실행: 진단 → τ/α/γ 선택 → POPE·CHAIR → PAPO → 통계표** | A100 |
 
 **준비:** Colab 왼쪽 🔑 Secrets에 `GITHUB_TOKEN`을 추가하세요. 이 레포에 대해 **Contents: Read and write** 권한이 있는 fine-grained PAT여야 합니다. 비공개 레포 clone과 결과 자동 업로드에 모두 쓰입니다.
 
@@ -52,12 +48,14 @@ bts/
   score.py      # BTS score (JSD 기반)
   decoding.py   # 시각+blind 두 스트림 디코딩, TGSC
   papo.py       # 데이터 캐시, blind 선호 쌍, BTS 가중 DPO, 체크포인트·이어서 학습
-  pipeline.py   # 전체 실험 단계(Config, Pipeline.run_all) — 모든 노트북이 공유
+  pipeline.py   # Config, Pipeline(단계별 실행), run_suite(여러 모델 연속 실행)
+  chair.py      # CHAIR (COCO val2014) 평가
+  stats.py      # bootstrap CI, exact McNemar
   pope.py       # POPE 로딩, 이어서 진행되는 평가, 지표
   runtime.py    # Run(Drive 상태), JsonlLog, resumable_map, 그림·표 저장, Git 자동 동기화
   monitor.py    # 실시간 진행 패널, show_status
   plots.py      # 논문용 그림
-notebooks/      # Colab 노트북 (scripts/build_notebooks.py로 생성)
+notebooks/      # 00_run_all.ipynb 하나 (scripts/build_notebooks.py로 생성)
 paper/          # 초록, 기여점, 관련 연구 비교표, 실험·그림 TBD 슬롯
 results/        # 노트북이 자동 업로드하는 결과
 ```

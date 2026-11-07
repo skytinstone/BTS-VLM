@@ -1,22 +1,29 @@
-"""Dual-stream decoding: visual stream + blind stream, with Trust-Gated Self-Correction.
+"""Batched dual-stream decoding: visual stream + contrast stream, with Trust-Gated Self-Correction.
 
 modes:
     "greedy" : plain greedy decoding on the visual stream (baseline)
-    "always" : contrastive correction at every step (VCD-style, text-only blind stream)
+    "always" : contrastive correction at every step
     "tgsc"   : correction applied ONLY when BTS score > tau on a content token (ours)
+contrast:
+    "blind"  : the same prompt with the image removed (language prior; ours)
+    "noise"  : the image corrupted with diffusion noise (VCD; Leng et al., 2024)
 
 Content tokens: word-initial alphabetic tokens that are not function words, plus digits.
 Sub-word continuations ("c|ouch") and function words ("the", "on") are fixed by the text
 itself, so their BTS score is high for a trivial reason; gating them wastes compute and
 cannot fix a hallucination.
+
+All examples in a batch are left-padded; position ids are derived from the attention mask so
+batched and single-example decoding produce the same tokens.
 """
 from __future__ import annotations
 
+import zlib
 from dataclasses import dataclass, field
 
 import torch
 
-from .model import build_inputs
+from .model import build_batch_inputs
 from .score import bts_score
 
 STOPWORDS = set("""
@@ -47,10 +54,6 @@ def content_mask(tokenizer, device) -> torch.Tensor:
     return _MASK_CACHE[key]
 
 
-def _is_content(mask, token_id: int) -> bool:
-    return bool(mask[token_id].item()) if token_id < mask.numel() else False
-
-
 @dataclass
 class DecodeResult:
     text: str
@@ -62,63 +65,125 @@ class DecodeResult:
     changed: list[bool] = field(default_factory=list)   # whether correction changed the token
 
 
-def contrastive_logits(logits_vis, logits_blind, alpha: float = 1.0, beta: float = 0.1):
-    """(1+a)*vis - a*blind, restricted to the plausible set {p_vis >= beta * max p_vis}."""
-    logits_vis, logits_blind = logits_vis.float(), logits_blind.float()
+def contrastive_logits(logits_vis, logits_con, alpha: float = 1.0, beta: float = 0.1):
+    """(1+a)*vis - a*contrast, restricted to the plausible set {p_vis >= beta * max p_vis}."""
+    logits_vis, logits_con = logits_vis.float(), logits_con.float()
     probs = logits_vis.softmax(-1)
     plausible = probs >= beta * probs.max(-1, keepdim=True).values
-    out = (1 + alpha) * logits_vis - alpha * logits_blind
+    out = (1 + alpha) * logits_vis - alpha * logits_con
     return out.masked_fill(~plausible, float("-inf"))
 
 
+def add_diffusion_noise(pixel_values: torch.Tensor, noise_step: int = 500, seeds=None) -> torch.Tensor:
+    """Forward diffusion q(x_t | x_0) on the processed image, as in the VCD implementation
+    (sigmoid beta schedule over 1000 steps, t = noise_step). One generator per example (seeds)."""
+    betas = torch.sigmoid(torch.linspace(-6, 6, 1000)) * (0.5e-2 - 1e-5) + 1e-5
+    a_bar = torch.cumprod(1 - betas, 0)[noise_step]
+    x = pixel_values.float()
+    noise = torch.empty_like(x, device="cpu")
+    for i in range(x.shape[0]):
+        g = torch.Generator().manual_seed(int(seeds[i]) if seeds is not None else i)
+        noise[i] = torch.randn(x[i].shape, generator=g)
+    noisy = a_bar.sqrt() * x + (1 - a_bar).sqrt() * noise.to(x.device)
+    return noisy.to(pixel_values.dtype)
+
+
+def _prefill(model, inputs):
+    am = inputs["attention_mask"]
+    pos = (am.long().cumsum(-1) - 1).clamp(min=0)
+    out = model(**inputs, position_ids=pos, use_cache=True)
+    return out.past_key_values, out.logits[:, -1], am
+
+
+def _step(model, token_ids, past, am):
+    am = torch.cat([am, am.new_ones(am.shape[0], 1)], 1)
+    pos = am.long().sum(-1, keepdim=True) - 1
+    out = model(input_ids=token_ids[:, None], attention_mask=am, position_ids=pos,
+                past_key_values=past, use_cache=True)
+    return out.past_key_values, out.logits[:, -1], am
+
+
+def _seed(key) -> int:
+    return zlib.crc32(str(key).encode()) & 0x7FFFFFFF
+
+
 @torch.no_grad()
-def generate(model, processor, image, question: str, mode: str = "tgsc",
-             max_new_tokens: int = 64, tau: float = 0.5, alpha: float = 1.0,
-             beta: float = 0.1, gate_on: str = "content", track_bts: bool = True) -> DecodeResult:
+def generate_batch(model, processor, images, questions, mode: str = "tgsc",
+                   max_new_tokens: int = 64, tau: float = 0.5, alpha: float = 1.0,
+                   beta: float = 0.1, gate_on: str = "content", contrast: str = "blind",
+                   track_bts: bool = True, noise_step: int = 500, keys=None) -> list[DecodeResult]:
     """beta = plausibility cut-off (gamma in the paper).
-    gate_on: "content" (default) or "all" tokens.
-    track_bts: for mode="greedy", False skips the blind stream entirely (true baseline latency).
+    gate_on:   "content" (default) or "all" tokens.
+    track_bts: for mode="greedy", False skips the contrast stream entirely (true baseline latency).
+    keys:      per-example ids, used to seed the VCD noise reproducibly.
     """
     assert mode in {"greedy", "always", "tgsc"} and gate_on in {"content", "all"}
+    assert contrast in {"blind", "noise"}
     tok = processor.tokenizer
     eos_id = tok.eos_token_id
-    need_blind = mode != "greedy" or track_bts
+    pad_id = tok.pad_token_id if tok.pad_token_id is not None else eos_id
+    B = len(questions)
+    need_c = mode != "greedy" or track_bts
 
-    vis_inputs = build_inputs(model, processor, image, question, with_image=True)
-    out_v = model(**vis_inputs, use_cache=True)
-    past_v, lv = out_v.past_key_values, out_v.logits[:, -1]
+    vis = build_batch_inputs(model, processor, images, questions, with_image=True)
+    past_v, lv, am_v = _prefill(model, vis)
+    if need_c:
+        if contrast == "blind":
+            con = build_batch_inputs(model, processor, images, questions, with_image=False)
+        else:
+            con = dict(vis)
+            seeds = [_seed(k) for k in keys] if keys is not None else None
+            con["pixel_values"] = add_diffusion_noise(vis["pixel_values"], noise_step, seeds)
+        past_c, lc, am_c = _prefill(model, con)
     cmask = content_mask(tok, lv.device)
-    if need_blind:
-        blind_inputs = build_inputs(model, processor, image, question, with_image=False)
-        out_b = model(**blind_inputs, use_cache=True)
-        past_b, lb = out_b.past_key_values, out_b.logits[:, -1]
+    V = cmask.numel()
 
-    res = DecodeResult(text="")
+    results = [DecodeResult(text="") for _ in range(B)]
+    done = [False] * B
     for _ in range(max_new_tokens):
-        top_vis = lv.argmax(-1)
-        is_c = _is_content(cmask, top_vis.item())
-        apply = False
-        if need_blind:
-            s = bts_score(lv, lb, top_vis).item()
-            res.bts.append(s)
-            apply = mode == "always" or (mode == "tgsc" and s > tau and (gate_on == "all" or is_c))
-        next_tok = contrastive_logits(lv, lb, alpha, beta).argmax(-1) if apply else top_vis
-
-        res.content.append(is_c)
-        res.gated.append(apply)
-        res.changed.append(bool(apply and next_tok.item() != top_vis.item()))
-        res.token_ids.append(next_tok.item())
-        if next_tok.item() == eos_id:
+        top = lv.argmax(-1)
+        is_c = cmask[top.clamp(max=V - 1)] & (top < V)
+        if need_c:
+            s = bts_score(lv, lc, top)
+            if mode == "always":
+                apply = torch.ones_like(is_c)
+            elif mode == "tgsc":
+                apply = (s > tau) & (is_c | (gate_on == "all"))
+            else:
+                apply = torch.zeros_like(is_c)
+            nxt = torch.where(apply, contrastive_logits(lv, lc, alpha, beta).argmax(-1), top)
+            s_l = s.tolist()
+        else:
+            apply = torch.zeros_like(is_c)
+            nxt = top
+        top_l, nxt_l, c_l, a_l = top.tolist(), nxt.tolist(), is_c.tolist(), apply.tolist()
+        for i in range(B):
+            if done[i]:
+                nxt_l[i] = pad_id
+                continue
+            r = results[i]
+            if need_c:
+                r.bts.append(s_l[i])
+            r.content.append(c_l[i])
+            r.gated.append(a_l[i])
+            r.changed.append(bool(a_l[i] and nxt_l[i] != top_l[i]))
+            r.token_ids.append(nxt_l[i])
+            if nxt_l[i] == eos_id:
+                done[i] = True
+        if all(done):
             break
+        step_ids = torch.tensor(nxt_l, device=lv.device)
+        past_v, lv, am_v = _step(model, step_ids, past_v, am_v)
+        if need_c:
+            past_c, lc, am_c = _step(model, step_ids, past_c, am_c)
 
-        step = next_tok.view(1, 1)
-        out_v = model(input_ids=step, past_key_values=past_v, use_cache=True)
-        past_v, lv = out_v.past_key_values, out_v.logits[:, -1]
-        if need_blind:
-            out_b = model(input_ids=step, past_key_values=past_b, use_cache=True)
-            past_b, lb = out_b.past_key_values, out_b.logits[:, -1]
+    for r in results:
+        ids = [t for t in r.token_ids if t != eos_id]
+        r.tokens = tok.convert_ids_to_tokens(ids)
+        r.text = tok.decode(ids, skip_special_tokens=True).strip()
+    return results
 
-    ids = [t for t in res.token_ids if t != eos_id]
-    res.tokens = tok.convert_ids_to_tokens(ids)
-    res.text = tok.decode(ids, skip_special_tokens=True).strip()
-    return res
+
+def generate(model, processor, image, question: str, **kwargs) -> DecodeResult:
+    """Single-example convenience wrapper (same code path as the batched version)."""
+    return generate_batch(model, processor, [image], [question], **kwargs)[0]

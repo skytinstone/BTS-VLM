@@ -1,5 +1,5 @@
 # torch is preinstalled on Colab
-transformers>=4.45,<5
+transformers>=4.50,<5
 accelerate>=0.33
 bitsandbytes>=0.43
 peft>=0.12

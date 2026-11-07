@@ -96,7 +96,8 @@ class Monitor:
         self.metrics = {}
         if done:
             self.event(f"이전 세션에서 {done}/{total} 완료 → 이어서 진행")
-        self._new_display()
+        if self._handle is None:      # one live panel per Monitor, updated across stages
+            self._new_display()
         self._render(force=True)
 
     def update(self, n: int = 1, **metrics):
