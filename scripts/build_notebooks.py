@@ -110,7 +110,29 @@ for c in SUITE:   # 이전 세션의 진행 상태 (있다면)
         show_status(Run(name))
 '''),
     md("## ▶ 실행 — 모델을 하나씩 순서대로 (📊 패널에 현재 단계·진행률·종료 예정 시각 표시)"),
-    code("done = run_suite(SUITE, quick=QUICK_TEST)\nprint('완료된 모델:', done)"),
+    code('''
+# 점검(QUICK_TEST=True) → 오류 없이 끝나면 곧바로 본 실험 → 끝나면 런타임 반납.
+# 브라우저를 닫거나 컴퓨터를 꺼도 됩니다 (Colab Pro+ 백그라운드 실행).
+QUICK_THEN_FULL = True   # True: 점검 통과 시 본 실험까지 자동 진행
+AUTO_SHUTDOWN = True     # 끝나거나 오류로 멈추면 런타임 반납 → 컴퓨팅 단위 낭비 방지
+                         # (결과·오류 내용은 Drive와 GitHub results/<run_name>/에 저장됨)
+import traceback
+ok = False
+try:
+    if QUICK_TEST:
+        print("🧪 점검 실행 시작"); run_suite(SUITE, quick=True); print("✅ 점검 통과")
+    if (not QUICK_TEST) or QUICK_THEN_FULL:
+        print("🚀 본 실험 시작"); done = run_suite(SUITE, quick=False); print("✅ 본 실험 완료:", done)
+    ok = True
+except BaseException:
+    traceback.print_exc()
+    print("❌ 중단됨 — 진행분은 저장되어 있습니다. 오류 내용: GitHub results/<run_name>/logs/error.txt")
+finally:
+    if AUTO_SHUTDOWN and (ok or not QUICK_TEST or QUICK_THEN_FULL):
+        print("🔌 런타임 반납")
+        from google.colab import runtime
+        runtime.unassign()
+'''),
     md("## 결과 요약 (Drive에서 바로 읽기 — 언제든 실행 가능)"),
     code('''
 from IPython.display import Markdown, display

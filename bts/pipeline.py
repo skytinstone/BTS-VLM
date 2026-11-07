@@ -645,7 +645,15 @@ def run_suite(cfgs, quick: bool = False, root: str | None = None, repo_dir: str 
         loader = lambda c=cfg: load_model(c.model_id, dtype=dtype, load_in_4bit=load_in_4bit)
         model, processor = loader()
         pipe = Pipeline(cfg, model, processor, run, loader=loader)
-        pipe.run_all()
+        try:
+            pipe.run_all()
+        except BaseException:
+            import traceback
+            err = run.path("logs", "error.txt")
+            err.write_text(traceback.format_exc(), encoding="utf-8")
+            print(f"❌ {cfg.run_name}: error saved to {err} (pushed to GitHub results/{cfg.run_name}/logs/)")
+            run.sync(f"[{cfg.run_name}] ERROR — see logs/error.txt")
+            raise
         run.complete("suite_done")
         done.append(cfg.run_name)
         del pipe, model, processor
