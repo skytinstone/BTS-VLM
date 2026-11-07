@@ -76,5 +76,15 @@
  "eval_base_adversarial_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 01:05:03"
+ },
+ "cache": {
+  "n": 40,
+  "status": "done",
+  "finished_at": "2026-11-08 01:05:09"
+ },
+ "pairs": {
+  "n_pairs": 40,
+  "status": "done",
+  "finished_at": "2026-11-08 01:05:50"
  }
 }
