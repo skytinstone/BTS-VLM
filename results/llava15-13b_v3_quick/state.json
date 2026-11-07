@@ -14,5 +14,9 @@
  "diag_pope_popular": {
   "status": "done",
   "finished_at": "2026-11-08 01:59:01"
+ },
+ "diag_pope_adversarial": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:59:08"
  }
 }
