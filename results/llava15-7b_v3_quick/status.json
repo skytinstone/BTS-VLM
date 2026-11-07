@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v3_quick",
- "updated_at": "2026-11-08 01:56:21",
+ "updated_at": "2026-11-08 01:56:27",
  "stages": [
   {
    "key": "diag_example",
@@ -270,7 +270,7 @@
   {
    "key": "eval_papo_lam0p0_popular_tgsc",
    "label": "POPE λ=0.0·popular·tgsc",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_papo_lam0p0_adversarial_greedy",
@@ -293,30 +293,30 @@
    "state": "done"
   }
  ],
- "current": "eval_papo_lam0p0_popular_greedy",
- "current_label": "POPE λ=0.0·popular·greedy",
- "stage_index": 53,
+ "current": "eval_papo_lam0p0_popular_tgsc",
+ "current_label": "POPE λ=0.0·popular·tgsc",
+ "stage_index": 54,
  "n_stages": 58,
  "done": 24,
  "total": 24,
  "percent": 100.0,
- "started_at": "2026-11-08 01:56:18",
- "elapsed": "0:00:03",
+ "started_at": "2026-11-08 01:56:23",
+ "elapsed": "0:00:04",
  "remaining": "0:00:00",
- "eta": "2026-11-08 01:56:21",
- "rate": "7.52 it/s",
+ "eta": "2026-11-08 01:56:27",
+ "rate": "5.22 it/s",
  "metrics": {
   "acc": "0.8750",
   "f1": "0.9032",
-  "gate": "0.0000"
+  "gate": "0.0417"
  },
  "gpu": "28.4 GB (peak 34.5) / 85 GB",
  "events": [
-  "01:55:54  💾 체크포인트 저장 (step 31, opt_step 4)",
   "01:55:55  💾 체크포인트 저장 (step 31, opt_step 4)",
   "01:55:55  [PAPO λ=0.0] 완료",
   "01:56:07  [POPE λ=0.0·random·greedy] 완료",
   "01:56:13  [POPE λ=0.0·random·tgsc] 완료",
-  "01:56:21  [POPE λ=0.0·popular·greedy] 완료"
+  "01:56:21  [POPE λ=0.0·popular·greedy] 완료",
+  "01:56:27  [POPE λ=0.0·popular·tgsc] 완료"
  ]
 }
