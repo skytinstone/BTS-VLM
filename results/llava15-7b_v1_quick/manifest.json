@@ -69,6 +69,16 @@
    "stage": "figures_papo_lam1p0",
    "paper": "Figure A1",
    "saved_at": "2026-11-08 01:14:04"
+  },
+  "ablation_bars": {
+   "files": [
+    "figures/ablation_bars.png",
+    "figures/ablation_bars.pdf"
+   ],
+   "caption": "Complementarity of PAPO and TGSC on POPE F1.",
+   "stage": "eval_tables",
+   "paper": "Figure 6",
+   "saved_at": "2026-11-08 01:15:07"
   }
  },
  "tables": {
@@ -104,6 +114,28 @@
    "stage": "pairs",
    "paper": "Table A1",
    "saved_at": "2026-11-08 01:13:12"
+  },
+  "main_pope": {
+   "files": [
+    "tables/main_pope.csv",
+    "tables/main_pope.tex",
+    "tables/main_pope.md"
+   ],
+   "caption": "POPE results (N=20 per split, tau=0.35).",
+   "stage": "eval_tables",
+   "paper": "Table 3",
+   "saved_at": "2026-11-08 01:15:06"
+  },
+  "ablation_pope": {
+   "files": [
+    "tables/ablation_pope.csv",
+    "tables/ablation_pope.tex",
+    "tables/ablation_pope.md"
+   ],
+   "caption": "Ablation of training (PAPO) and decoding (TGSC).",
+   "stage": "eval_tables",
+   "paper": "Table 4",
+   "saved_at": "2026-11-08 01:15:06"
   }
  }
 }
