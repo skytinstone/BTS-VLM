@@ -114,5 +114,9 @@
  "eval_base_popular_tgsc_all": {
   "status": "done",
   "finished_at": "2026-11-08 01:51:30"
+ },
+ "eval_base_popular_tgsc_noise": {
+  "status": "done",
+  "finished_at": "2026-11-08 01:51:36"
  }
 }
