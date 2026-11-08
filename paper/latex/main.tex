@@ -421,6 +421,7 @@ Image-removed vs.\ noised-image & Random & 71 / 49 & 0.055 & -- & -- \\
 \caption{POPE on LLaVA-1.5-13B (2{,}400 questions per split) and LLaVA-NeXT-Mistral-7B (1{,}000). Accuracy in \%. ``Impr.\ / wors.'': questions correct only under the method / only under greedy decoding. $p$: exact McNemar, not corrected for multiplicity. FP and FN: greedy $\to$ TGSC.}
 \label{tab:models}
 \centering\small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llccccccccc@{}}
 \toprule
 Model & Split & Greedy & Noised & TGSC & TGSC impr.\ / wors. & $p$ & Noised impr.\ / wors. & $p$ & FP & FN \\
@@ -434,6 +435,7 @@ NeXT & Random & 89.90 & 90.10 & 91.10 & 16 / 4 & 0.012 & 14 / 12 & 0.85 & 6 $\to
  & Adversarial & 86.50 & 85.60 & 86.60 & 14 / 13 & 1.0 & 21 / 30 & 0.26 & 40 $\to$ 53 & 95 $\to$ 81 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}
 
 \begin{table}[t]
@@ -464,6 +466,7 @@ Table~\ref{tab:chair} reports CHAIR. No contrastive method reduces hallucination
 \caption{CHAIR on 500 COCO val2014 images (LLaVA-1.5-7B; lower CHAIR and higher recall are better). Fixed / new: captions that became hallucination-free / newly contain a hallucination, relative to greedy; $p$: exact McNemar on CHAIR\textsubscript{S}.}
 \label{tab:chair}
 \centering\small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Method & CHAIR\textsubscript{S} & CHAIR\textsubscript{I} & Recall & Words & Latency (ms) & Fixed / new & $p$ \\
@@ -477,6 +480,7 @@ PAPO ($\lambda=1$), greedy & 0.496 & 0.254 & 0.795 & 89.8 & 1608 & 66 / 57 & 0.4
 PAPO ($\lambda=1$) + TGSC (gate rate 15.8\%) & 0.540 & 0.283 & 0.805 & 88.6 & 2871 & 61 / 74 & 0.30 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}
 
 \subsection{Training and decoding}
