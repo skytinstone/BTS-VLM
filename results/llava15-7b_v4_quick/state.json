@@ -154,5 +154,16 @@
   "prior_answerable_rate": 0.3404,
   "status": "done",
   "finished_at": "2026-11-08 17:12:20"
+ },
+ "train_papo_lam1p0": {
+  "lam": 1.0,
+  "epochs": 1,
+  "lr": 5e-05,
+  "beta": 0.1,
+  "grad_accum": 8,
+  "save_every": 2,
+  "sync_every_min": 5,
+  "status": "done",
+  "finished_at": "2026-11-08 17:13:04"
  }
 }
