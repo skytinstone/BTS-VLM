@@ -1,0 +1,8 @@
+{
+ "total": 3000,
+ "blind_correct": 644,
+ "kept": 2347,
+ "invalid": 7,
+ "empty": 2,
+ "prior_answerable_rate": 0.215312604480107
+}

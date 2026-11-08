@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v4",
- "updated_at": "2026-11-08 19:28:12",
+ "updated_at": "2026-11-08 19:29:48",
  "stages": [
   {
    "key": "diag_example",
@@ -210,12 +210,12 @@
   {
    "key": "cache",
    "label": "학습 데이터",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "pairs",
    "label": "선호 쌍",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "train_papo_lam1p0",
@@ -308,30 +308,30 @@
    "state": "pending"
   }
  ],
- "current": "chair_base_tgsc",
- "current_label": "CHAIR base·tgsc",
- "stage_index": 41,
+ "current": "pairs",
+ "current_label": "선호 쌍",
+ "stage_index": 43,
  "n_stages": 61,
- "done": 500,
- "total": 500,
+ "done": 3000,
+ "total": 3000,
  "percent": 100.0,
- "started_at": "2026-11-08 19:16:49",
- "elapsed": "0:11:22",
+ "started_at": "2026-11-08 19:29:10",
+ "elapsed": "0:00:38",
  "remaining": "0:00:00",
- "eta": "2026-11-08 19:28:12",
- "rate": "1.4 s/it",
+ "eta": "2026-11-08 19:29:48",
+ "rate": "77.57 it/s",
  "metrics": {
-  "chair_s": "0.5280",
-  "chair_i": "0.2775",
-  "recall": "0.8021"
+  "kept": "2347",
+  "blind_correct": "644",
+  "invalid": "9"
  },
  "gpu": "14.1 GB (peak 44.5) / 85 GB",
  "events": [
-  "18:43:29  [POPE base·adversarial·always] 완료",
-  "18:48:02  [POPE base·adversarial·tgsc] 완료",
   "18:54:22  [CHAIR base·greedy] 완료",
   "19:06:31  [CHAIR base·vcd] 완료",
   "19:16:47  [CHAIR base·always] 완료",
-  "19:28:12  [CHAIR base·tgsc] 완료"
+  "19:28:12  [CHAIR base·tgsc] 완료",
+  "19:29:10  [학습 데이터] 완료",
+  "19:29:48  [선호 쌍] 완료"
  ]
 }
