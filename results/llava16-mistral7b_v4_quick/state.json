@@ -87,5 +87,9 @@
  "eval_base_random_vcd": {
   "status": "done",
   "finished_at": "2026-11-08 17:23:55"
+ },
+ "eval_base_random_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:24:05"
  }
 }
