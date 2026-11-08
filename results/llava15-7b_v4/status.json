@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v4",
- "updated_at": "2026-11-08 17:31:01",
+ "updated_at": "2026-11-08 17:50:06",
  "stages": [
   {
    "key": "diag_example",
@@ -30,92 +30,92 @@
   {
    "key": "diag_figures",
    "label": "진단·그림",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_greedy",
    "label": "τ greedy",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_always",
    "label": "τ always",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.2",
    "label": "τ tgsc 0.2",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.35",
    "label": "τ tgsc 0.35",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.5",
    "label": "τ tgsc 0.5",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.65",
    "label": "τ tgsc 0.65",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.8",
    "label": "τ tgsc 0.8",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_pmi_d0.0",
    "label": "PMI δ=0.0",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_pmi_d0.1",
    "label": "PMI δ=0.1",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_pmi_d0.25",
    "label": "PMI δ=0.25",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_pmi_d0.5",
    "label": "PMI δ=0.5",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a1.0_g0.1",
    "label": "α1.0·γ0.1",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a1.0_g0.01",
    "label": "α1.0·γ0.01",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a2.0_g0.1",
    "label": "α2.0·γ0.1",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a2.0_g0.01",
    "label": "α2.0·γ0.01",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a3.0_g0.1",
    "label": "α3.0·γ0.1",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a3.0_g0.01",
    "label": "α3.0·γ0.01",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_figures",
@@ -308,29 +308,30 @@
    "state": "pending"
   }
  ],
- "current": "diag_pope_adversarial",
- "current_label": "진단·POPE adversarial",
- "stage_index": 5,
+ "current": "dec_grid_a3.0_g0.01",
+ "current_label": "α3.0·γ0.01",
+ "stage_index": 23,
  "n_stages": 61,
- "done": 1000,
- "total": 1000,
+ "done": 600,
+ "total": 600,
  "percent": 100.0,
- "started_at": "2026-11-08 17:29:36",
- "elapsed": "0:01:25",
+ "started_at": "2026-11-08 17:48:58",
+ "elapsed": "0:01:07",
  "remaining": "0:00:00",
- "eta": "2026-11-08 17:31:01",
- "rate": "11.76 it/s",
+ "eta": "2026-11-08 17:50:06",
+ "rate": "8.84 it/s",
  "metrics": {
-  "acc": "0.8400",
-  "f1": "0.8340",
-  "gate": "0.0000"
+  "acc": "0.8200",
+  "f1": "0.8144",
+  "gate": "0.0392"
  },
  "gpu": "14.1 GB (peak 44.5) / 85 GB",
  "events": [
-  "17:25:39  [진단·예시] 완료",
-  "17:26:38  [진단·캡션] 완료",
-  "17:28:04  [진단·POPE random] 완료",
-  "17:29:33  [진단·POPE popular] 완료",
-  "17:31:01  [진단·POPE adversarial] 완료"
+  "17:44:26  [α1.0·γ0.1] 완료",
+  "17:45:34  [α1.0·γ0.01] 완료",
+  "17:46:42  [α2.0·γ0.1] 완료",
+  "17:47:50  [α2.0·γ0.01] 완료",
+  "17:48:58  [α3.0·γ0.1] 완료",
+  "17:50:06  [α3.0·γ0.01] 완료"
  ]
 }
