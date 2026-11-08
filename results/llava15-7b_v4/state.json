@@ -256,5 +256,9 @@
  "eval_papo_lam0p0_popular_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 22:00:47"
+ },
+ "eval_papo_lam0p0_popular_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 22:04:24"
  }
 }
