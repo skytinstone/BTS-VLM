@@ -216,5 +216,9 @@
  "figures_papo_lam0p0": {
   "status": "done",
   "finished_at": "2026-11-08 17:14:45"
+ },
+ "eval_papo_lam0p0_random_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:14:51"
  }
 }
