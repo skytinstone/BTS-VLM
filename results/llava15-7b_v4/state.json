@@ -229,5 +229,16 @@
  "chair_papo_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 21:09:13"
+ },
+ "train_papo_lam0p0": {
+  "lam": 0.0,
+  "epochs": 1,
+  "lr": 5e-05,
+  "beta": 0.1,
+  "grad_accum": 8,
+  "save_every": 25,
+  "sync_every_min": 30,
+  "status": "done",
+  "finished_at": "2026-11-08 21:50:41"
  }
 }

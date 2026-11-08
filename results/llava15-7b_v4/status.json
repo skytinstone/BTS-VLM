@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v4",
- "updated_at": "2026-11-08 21:40:53",
+ "updated_at": "2026-11-08 21:50:41",
  "stages": [
   {
    "key": "diag_example",
@@ -270,7 +270,7 @@
   {
    "key": "train_papo_lam0p0",
    "label": "PAPO λ=0.0",
-   "state": "running"
+   "state": "done"
   },
   {
    "key": "eval_papo_lam0p0_random_greedy",
@@ -312,28 +312,28 @@
  "current_label": "PAPO λ=0.0",
  "stage_index": 54,
  "n_stages": 61,
- "done": 1794,
+ "done": 2347,
  "total": 2347,
- "percent": 76.43800596506178,
+ "percent": 100.0,
  "started_at": "2026-11-08 21:09:23",
- "elapsed": "0:31:30",
- "remaining": "0:09:42",
- "eta": "2026-11-08 21:50:36",
+ "elapsed": "0:41:17",
+ "remaining": "0:00:00",
+ "eta": "2026-11-08 21:50:41",
  "rate": "1.1 s/it",
  "metrics": {
   "epoch": "1/1",
-  "opt_step": "224",
-  "loss": "0.0804",
-  "margin": "61.3030",
+  "opt_step": "294",
+  "loss": "0.1049",
+  "margin": "79.8741",
   "bts_w": "1.0000"
  },
  "gpu": "28.6 GB (peak 44.5) / 85 GB",
  "events": [
-  "21:19:56  💾 체크포인트 저장 (step 600, opt_step 75)",
-  "21:23:27  💾 체크포인트 저장 (step 800, opt_step 100)",
-  "21:26:58  💾 체크포인트 저장 (step 1000, opt_step 125)",
-  "21:30:29  💾 체크포인트 저장 (step 1200, opt_step 150)",
-  "21:34:00  💾 체크포인트 저장 (step 1400, opt_step 175)",
-  "21:37:30  💾 체크포인트 저장 (step 1600, opt_step 200)"
+  "21:37:30  💾 체크포인트 저장 (step 1600, opt_step 200)",
+  "21:41:00  💾 체크포인트 저장 (step 1800, opt_step 225)",
+  "21:44:34  💾 체크포인트 저장 (step 2000, opt_step 250)",
+  "21:48:05  💾 체크포인트 저장 (step 2200, opt_step 275)",
+  "21:50:41  💾 체크포인트 저장 (step 2347, opt_step 294)",
+  "21:50:41  [PAPO λ=0.0] 완료"
  ]
 }
