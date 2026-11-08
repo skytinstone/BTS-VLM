@@ -91,5 +91,9 @@
  "eval_base_random_greedy": {
   "status": "done",
   "finished_at": "2026-11-09 00:23:55"
+ },
+ "eval_base_random_vcd": {
+  "status": "done",
+  "finished_at": "2026-11-09 00:34:42"
  }
 }
