@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v4",
- "updated_at": "2026-11-08 20:11:28",
+ "updated_at": "2026-11-08 20:14:43",
  "stages": [
   {
    "key": "diag_example",
@@ -225,12 +225,12 @@
   {
    "key": "figures_papo_lam1p0",
    "label": "학습 그림",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_papo_random_greedy",
    "label": "POPE papo·random·greedy",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_papo_random_tgsc",
@@ -308,32 +308,30 @@
    "state": "pending"
   }
  ],
- "current": "train_papo_lam1p0",
- "current_label": "PAPO 학습",
- "stage_index": 44,
+ "current": "eval_papo_random_greedy",
+ "current_label": "POPE papo·random·greedy",
+ "stage_index": 46,
  "n_stages": 61,
- "done": 2347,
- "total": 2347,
+ "done": 2400,
+ "total": 2400,
  "percent": 100.0,
- "started_at": "2026-11-08 19:29:51",
- "elapsed": "0:41:37",
+ "started_at": "2026-11-08 20:11:34",
+ "elapsed": "0:03:08",
  "remaining": "0:00:00",
- "eta": "2026-11-08 20:11:28",
- "rate": "1.1 s/it",
+ "eta": "2026-11-08 20:14:43",
+ "rate": "12.73 it/s",
  "metrics": {
-  "epoch": "1/1",
-  "opt_step": "294",
-  "loss": "0.0714",
-  "margin": "80.2757",
-  "bts_w": "1.0250"
+  "acc": "0.8700",
+  "f1": "0.8542",
+  "gate": "0.0000"
  },
- "gpu": "14.4 GB (peak 44.5) / 85 GB",
+ "gpu": "14.2 GB (peak 44.5) / 85 GB",
  "events": [
-  "19:58:12  💾 체크포인트 저장 (step 1600, opt_step 200)",
   "20:01:44  💾 체크포인트 저장 (step 1800, opt_step 225)",
   "20:05:19  💾 체크포인트 저장 (step 2000, opt_step 250)",
   "20:08:51  💾 체크포인트 저장 (step 2200, opt_step 275)",
   "20:11:28  💾 체크포인트 저장 (step 2347, opt_step 294)",
-  "20:11:28  [PAPO 학습] 완료"
+  "20:11:28  [PAPO 학습] 완료",
+  "20:14:43  [POPE papo·random·greedy] 완료"
  ]
 }
