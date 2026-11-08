@@ -119,5 +119,9 @@
  "eval_base_random_always": {
   "status": "done",
   "finished_at": "2026-11-08 18:05:30"
+ },
+ "eval_base_random_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 18:10:02"
  }
 }
