@@ -10,5 +10,9 @@
  "diag_pope_random": {
   "status": "done",
   "finished_at": "2026-11-08 17:21:00"
+ },
+ "diag_pope_popular": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:21:10"
  }
 }
