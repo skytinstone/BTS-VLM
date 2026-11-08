@@ -14,18 +14,22 @@ jobs:
       - name: Install TeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science texlive-pictures texlive-bibtex-extra
+          sudo apt-get install -y -qq --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science texlive-pictures texlive-bibtex-extra poppler-utils
       - name: Compile
         working-directory: paper/latex
         run: |
           latexmk -pdf -f -interaction=nonstopmode main.tex > ../build_log.txt 2>&1 || true
           grep -nE "^!|LaTeX Warning: (Citation|Reference)|Output written" main.log | head -60 || true
           if [ -f main.pdf ]; then cp main.pdf ../BTS_draft.pdf; fi
+      - name: Render page previews
+        run: |
+          rm -rf paper/preview; mkdir -p paper/preview
+          pdftoppm -r 100 -png paper/BTS_draft.pdf paper/preview/p
       - name: Commit PDF
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp paper/latex/main.log paper/build_main_log.txt || true
-          git add -f paper/BTS_draft.pdf paper/build_log.txt paper/build_main_log.txt || true
+          git add -f paper/BTS_draft.pdf paper/build_log.txt paper/build_main_log.txt paper/preview || true
           git commit -m "Build paper PDF [skip ci]" || true
           git push origin HEAD:paper-pdf
