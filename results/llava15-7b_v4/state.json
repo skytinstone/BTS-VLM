@@ -135,5 +135,9 @@
  "eval_base_popular_always": {
   "status": "done",
   "finished_at": "2026-11-08 18:24:30"
+ },
+ "eval_base_popular_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 18:29:02"
  }
 }
