@@ -264,5 +264,9 @@
  "eval_papo_lam0p0_adversarial_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 22:07:38"
+ },
+ "eval_papo_lam0p0_adversarial_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 22:11:15"
  }
 }
