@@ -75,5 +75,9 @@
   "best_gamma": 0.1,
   "status": "done",
   "finished_at": "2026-11-08 17:10:24"
+ },
+ "dec_qualitative": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:10:44"
  }
 }
