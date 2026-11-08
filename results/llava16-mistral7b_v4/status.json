@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava16-mistral7b_v4",
- "updated_at": "2026-11-08 23:53:04",
+ "updated_at": "2026-11-09 00:17:08",
  "stages": [
   {
    "key": "diag_example",
@@ -30,67 +30,67 @@
   {
    "key": "diag_figures",
    "label": "진단·그림",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_greedy",
    "label": "τ greedy",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_always",
    "label": "τ always",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.2",
    "label": "τ tgsc 0.2",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.35",
    "label": "τ tgsc 0.35",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.5",
    "label": "τ tgsc 0.5",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.65",
    "label": "τ tgsc 0.65",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_tgsc_tau0.8",
    "label": "τ tgsc 0.8",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_pmi_d0.0",
    "label": "PMI δ=0.0",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_pmi_d0.1",
    "label": "PMI δ=0.1",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_pmi_d0.25",
    "label": "PMI δ=0.25",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_pmi_d0.5",
    "label": "PMI δ=0.5",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_grid_a1.0_g0.1",
    "label": "α1.0·γ0.1",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "dec_figures",
@@ -153,29 +153,30 @@
    "state": "pending"
   }
  ],
- "current": "diag_pope_adversarial",
- "current_label": "진단·POPE adversarial",
- "stage_index": 5,
+ "current": "dec_grid_a1.0_g0.1",
+ "current_label": "α1.0·γ0.1",
+ "stage_index": 18,
  "n_stages": 30,
  "done": 300,
  "total": 300,
  "percent": 100.0,
- "started_at": "2026-11-08 23:51:24",
- "elapsed": "0:01:40",
+ "started_at": "2026-11-09 00:15:07",
+ "elapsed": "0:02:01",
  "remaining": "0:00:00",
- "eta": "2026-11-08 23:53:04",
- "rate": "2.99 it/s",
+ "eta": "2026-11-09 00:17:08",
+ "rate": "2.48 it/s",
  "metrics": {
-  "acc": "0.8800",
-  "f1": "0.8696",
-  "gate": "0.0000"
+  "acc": "0.8500",
+  "f1": "0.8515",
+  "gate": "0.0563"
  },
  "gpu": "15.2 GB (peak 44.5) / 85 GB",
  "events": [
-  "23:45:44  [진단·예시] 완료",
-  "23:47:57  [진단·캡션] 완료",
-  "23:49:38  [진단·POPE random] 완료",
-  "23:51:21  [진단·POPE popular] 완료",
-  "23:53:04  [진단·POPE adversarial] 완료"
+  "00:07:02  [τ tgsc 0.8] 완료",
+  "00:09:03  [PMI δ=0.0] 완료",
+  "00:11:05  [PMI δ=0.1] 완료",
+  "00:13:06  [PMI δ=0.25] 완료",
+  "00:15:07  [PMI δ=0.5] 완료",
+  "00:17:08  [α1.0·γ0.1] 완료"
  ]
 }

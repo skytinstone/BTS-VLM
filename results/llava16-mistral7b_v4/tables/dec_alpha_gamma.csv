@@ -1,0 +1,2 @@
+mode,gate,tau,alpha,gamma,accuracy,f1,yes_ratio,fp,fn,help,harm,gate_rate,latency_ms
+tgsc,pmi,0.0,1.0,0.1,0.85,0.8514851485148515,0.5,21,24,7,5,0.05625,400.632
