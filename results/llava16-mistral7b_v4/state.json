@@ -95,5 +95,41 @@
  "eval_base_random_vcd": {
   "status": "done",
   "finished_at": "2026-11-09 00:34:42"
+ },
+ "eval_base_random_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-09 00:41:23"
+ },
+ "eval_base_popular_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-09 00:47:10"
+ },
+ "eval_base_popular_vcd": {
+  "status": "done",
+  "finished_at": "2026-11-09 00:57:58"
+ },
+ "eval_base_popular_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-09 01:04:40"
+ },
+ "eval_base_adversarial_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-09 01:10:28"
+ },
+ "eval_base_adversarial_vcd": {
+  "status": "done",
+  "finished_at": "2026-11-09 01:21:17"
+ },
+ "eval_base_adversarial_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-09 01:28:00"
+ },
+ "eval_tables": {
+  "status": "done",
+  "finished_at": "2026-11-09 01:28:06"
+ },
+ "suite_done": {
+  "status": "done",
+  "finished_at": "2026-11-09 01:28:07"
  }
 }
