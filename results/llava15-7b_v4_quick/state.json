@@ -224,5 +224,9 @@
  "eval_papo_lam0p0_random_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 17:14:57"
+ },
+ "eval_papo_lam0p0_popular_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:15:03"
  }
 }
