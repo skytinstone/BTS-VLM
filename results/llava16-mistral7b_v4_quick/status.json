@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava16-mistral7b_v4_quick",
- "updated_at": "2026-11-08 17:20:36",
+ "updated_at": "2026-11-08 17:21:00",
  "stages": [
   {
    "key": "diag_example",
@@ -10,12 +10,12 @@
   {
    "key": "diag_captions",
    "label": "진단·캡션",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "diag_pope_random",
    "label": "진단·POPE random",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "diag_pope_popular",
@@ -143,21 +143,27 @@
    "state": "pending"
   }
  ],
- "current": "diag_example",
- "current_label": "진단·예시",
- "stage_index": 1,
+ "current": "diag_pope_random",
+ "current_label": "진단·POPE random",
+ "stage_index": 3,
  "n_stages": 28,
- "done": 1,
- "total": 1,
+ "done": 24,
+ "total": 24,
  "percent": 100.0,
- "started_at": "2026-11-08 17:20:29",
- "elapsed": "0:00:06",
+ "started_at": "2026-11-08 17:20:52",
+ "elapsed": "0:00:07",
  "remaining": "0:00:00",
- "eta": "2026-11-08 17:20:36",
- "rate": "6.9 s/it",
- "metrics": {},
+ "eta": "2026-11-08 17:21:00",
+ "rate": "3.25 it/s",
+ "metrics": {
+  "acc": "0.8333",
+  "f1": "0.8667",
+  "gate": "0.0000"
+ },
  "gpu": "15.2 GB (peak 44.5) / 85 GB",
  "events": [
-  "17:20:36  [진단·예시] 완료"
+  "17:20:36  [진단·예시] 완료",
+  "17:20:51  [진단·캡션] 완료",
+  "17:21:00  [진단·POPE random] 완료"
  ]
 }
