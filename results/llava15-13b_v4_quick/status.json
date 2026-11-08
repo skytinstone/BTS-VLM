@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-13b_v4_quick",
- "updated_at": "2026-11-08 17:18:54",
+ "updated_at": "2026-11-08 17:19:00",
  "stages": [
   {
    "key": "diag_example",
@@ -105,7 +105,7 @@
   {
    "key": "eval_base_random_tgsc",
    "label": "POPE base·random·tgsc",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_base_popular_greedy",
@@ -143,30 +143,30 @@
    "state": "pending"
   }
  ],
- "current": "eval_base_random_vcd",
- "current_label": "POPE base·random·vcd",
- "stage_index": 20,
+ "current": "eval_base_random_tgsc",
+ "current_label": "POPE base·random·tgsc",
+ "stage_index": 21,
  "n_stages": 28,
  "done": 24,
  "total": 24,
  "percent": 100.0,
- "started_at": "2026-11-08 17:18:48",
- "elapsed": "0:00:06",
+ "started_at": "2026-11-08 17:18:56",
+ "elapsed": "0:00:03",
  "remaining": "0:00:00",
- "eta": "2026-11-08 17:18:54",
- "rate": "3.79 it/s",
+ "eta": "2026-11-08 17:19:00",
+ "rate": "6.36 it/s",
  "metrics": {
-  "acc": "0.8750",
-  "f1": "0.9032",
-  "gate": "1.0000"
+  "acc": "0.9167",
+  "f1": "0.9375",
+  "gate": "0.0260"
  },
  "gpu": "26.7 GB (peak 44.5) / 85 GB",
  "events": [
-  "17:18:06  [α1.0·γ0.01] 완료",
   "17:18:11  [α3.0·γ0.1] 완료",
   "17:18:15  [α3.0·γ0.01] 완료",
   "17:18:40  [디코딩·정성] 완료",
   "17:18:47  [POPE base·random·greedy] 완료",
-  "17:18:54  [POPE base·random·vcd] 완료"
+  "17:18:54  [POPE base·random·vcd] 완료",
+  "17:19:00  [POPE base·random·tgsc] 완료"
  ]
 }
