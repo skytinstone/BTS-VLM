@@ -107,5 +107,9 @@
  "eval_base_popular_vcd": {
   "status": "done",
   "finished_at": "2026-11-09 00:57:58"
+ },
+ "eval_base_popular_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-09 01:04:40"
  }
 }
