@@ -143,5 +143,9 @@
  "eval_base_adversarial_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 18:32:34"
+ },
+ "eval_base_adversarial_vcd": {
+  "status": "done",
+  "finished_at": "2026-11-08 18:38:58"
  }
 }
