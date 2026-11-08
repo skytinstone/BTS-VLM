@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 16:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 16:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1024,26 +1024,22 @@ File: ../figures/fig_flips.pdf Graphic file (type pdf)
 Package pdftex.def Info: ../figures/fig_flips.pdf  used on input line 407.
 (pdftex.def)             Requested size: 243.91125pt x 140.53514pt.
  [6]
-Overfull \hbox (3.01082pt too wide) in paragraph at lines 445--458
- [][] 
- []
-
 <../figures/fig_ablation.pdf, id=381, 224.5853pt x 136.877pt>
 File: ../figures/fig_ablation.pdf Graphic file (type pdf)
 <use ../figures/fig_ablation.pdf>
-Package pdftex.def Info: ../figures/fig_ablation.pdf  used on input line 491.
+Package pdftex.def Info: ../figures/fig_ablation.pdf  used on input line 493.
 (pdftex.def)             Requested size: 243.91125pt x 148.6583pt.
-[7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../figures/
-fig_flips.pdf>]
+ [7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../figures
+/fig_flips.pdf>]
 <../figures/qual_success.png, id=423, 2083.785pt x 754.82pt>
 File: ../figures/qual_success.png Graphic file (type png)
 <use ../figures/qual_success.png>
-Package pdftex.def Info: ../figures/qual_success.png  used on input line 525.
+Package pdftex.def Info: ../figures/qual_success.png  used on input line 527.
 (pdftex.def)             Requested size: 505.89pt x 183.2452pt.
 <../figures/qual_failure.png, id=424, 2167.09625pt x 757.83125pt>
 File: ../figures/qual_failure.png Graphic file (type png)
 <use ../figures/qual_failure.png>
-Package pdftex.def Info: ../figures/qual_failure.png  used on input line 526.
+Package pdftex.def Info: ../figures/qual_failure.png  used on input line 528.
 (pdftex.def)             Requested size: 505.89pt x 176.91089pt.
  [8 <../figures/fig_ablation.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -1060,17 +1056,17 @@ copy)>]
 <../figures/fig_train.pdf, id=502, 491.49121pt x 121.3289pt>
 File: ../figures/fig_train.pdf Graphic file (type pdf)
 <use ../figures/fig_train.pdf>
-Package pdftex.def Info: ../figures/fig_train.pdf  used on input line 678.
+Package pdftex.def Info: ../figures/fig_train.pdf  used on input line 680.
 (pdftex.def)             Requested size: 505.89pt x 124.88869pt.
 <../figures/fig_token.pdf, id=503, 487.52638pt x 210.56918pt>
 File: ../figures/fig_token.pdf Graphic file (type pdf)
 <use ../figures/fig_token.pdf>
-Package pdftex.def Info: ../figures/fig_token.pdf  used on input line 685.
+Package pdftex.def Info: ../figures/fig_token.pdf  used on input line 687.
 (pdftex.def)             Requested size: 505.89pt x 218.51125pt.
 <../figures/fig_tau.pdf, id=504, 390.95183pt x 136.01001pt>
 File: ../figures/fig_tau.pdf Graphic file (type pdf)
 <use ../figures/fig_tau.pdf>
-Package pdftex.def Info: ../figures/fig_tau.pdf  used on input line 692.
+Package pdftex.def Info: ../figures/fig_tau.pdf  used on input line 694.
 (pdftex.def)             Requested size: 404.71353pt x 140.80162pt.
  [14
 
@@ -1115,7 +1111,7 @@ urier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (15 pages, 2472877 bytes).
+Output written on main.pdf (15 pages, 2472925 bytes).
 PDF statistics:
  701 PDF objects out of 1000 (max. 8388607)
  577 compressed objects within 6 object streams
