@@ -1,0 +1,15 @@
+{
+ "figures": {
+  "diag_token_bts": {
+   "files": [
+    "figures/diag_token_bts.png",
+    "figures/diag_token_bts.pdf"
+   ],
+   "caption": "Per-token BTS score on a COCO caption (red: content tokens).",
+   "stage": "diag_example",
+   "paper": "Figure 2",
+   "saved_at": "2026-11-08 17:20:38"
+  }
+ },
+ "tables": {}
+}
