@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-13b_v4",
- "updated_at": "2026-11-08 23:29:19",
+ "updated_at": "2026-11-08 23:39:03",
  "stages": [
   {
    "key": "diag_example",
@@ -165,7 +165,7 @@
   {
    "key": "eval_base_adversarial_vcd",
    "label": "POPE base·adversarial·vcd",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "eval_base_adversarial_tgsc",
@@ -178,30 +178,30 @@
    "state": "pending"
   }
  ],
- "current": "eval_base_adversarial_greedy",
- "current_label": "POPE base·adversarial·greedy",
- "stage_index": 32,
+ "current": "eval_base_adversarial_vcd",
+ "current_label": "POPE base·adversarial·vcd",
+ "stage_index": 33,
  "n_stages": 35,
  "done": 2400,
  "total": 2400,
  "percent": 100.0,
- "started_at": "2026-11-08 23:24:19",
- "elapsed": "0:05:00",
+ "started_at": "2026-11-08 23:29:21",
+ "elapsed": "0:09:42",
  "remaining": "0:00:00",
- "eta": "2026-11-08 23:29:19",
- "rate": "8.00 it/s",
+ "eta": "2026-11-08 23:39:03",
+ "rate": "4.12 it/s",
  "metrics": {
-  "acc": "0.8375",
-  "f1": "0.8396",
-  "gate": "0.0000"
+  "acc": "0.8179",
+  "f1": "0.8207",
+  "gate": "1.0000"
  },
  "gpu": "26.7 GB (peak 44.5) / 85 GB",
  "events": [
-  "22:57:37  [POPE base·random·vcd] 완료",
   "23:03:43  [POPE base·random·tgsc] 완료",
   "23:08:40  [POPE base·popular·greedy] 완료",
   "23:18:22  [POPE base·popular·vcd] 완료",
   "23:24:16  [POPE base·popular·tgsc] 완료",
-  "23:29:19  [POPE base·adversarial·greedy] 완료"
+  "23:29:19  [POPE base·adversarial·greedy] 완료",
+  "23:39:03  [POPE base·adversarial·vcd] 완료"
  ]
 }
