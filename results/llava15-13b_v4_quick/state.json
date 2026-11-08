@@ -27,5 +27,53 @@
   },
   "status": "done",
   "finished_at": "2026-11-08 17:17:31"
+ },
+ "dec_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:17:37"
+ },
+ "dec_always": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:17:40"
+ },
+ "dec_tgsc_tau0.35": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:17:44"
+ },
+ "dec_tgsc_tau0.65": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:17:49"
+ },
+ "dec_pmi_d0.0": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:17:53"
+ },
+ "dec_pmi_d0.25": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:17:57"
+ },
+ "dec_grid_a1.0_g0.1": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:18:02"
+ },
+ "dec_grid_a1.0_g0.01": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:18:06"
+ },
+ "dec_grid_a3.0_g0.1": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:18:11"
+ },
+ "dec_grid_a3.0_g0.01": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:18:15"
+ },
+ "dec_figures": {
+  "best_gate": "pmi",
+  "best_tau": 0.0,
+  "best_alpha": 1.0,
+  "best_gamma": 0.1,
+  "status": "done",
+  "finished_at": "2026-11-08 17:18:16"
  }
 }
