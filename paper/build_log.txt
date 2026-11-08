@@ -747,17 +747,14 @@ LaTeX Warning: Reference `eq:residual' on page 11 undefined on input line 525.
 
 LaTeX Warning: Reference `eq:bts' on page 11 undefined on input line 542.
 
-(../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
+[11] (../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
 (../../results/llava15-7b_v4/tables/pairs_examples.tex)
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
 (../../results/llava15-7b_v4/tables/ablation_pope.tex)
 
 Package natbib Warning: There were undefined citations.
 
-[11] [12 <../figures/fig_train.pdf> <../figures/fig_token.pdf>] [13 <../figures
-/fig_tau.pdf>] (./main.aux)
+[12 <../figures/fig_train.pdf>] [13 <../figures/fig_token.pdf> <../figures/fig_
+tau.pdf>] [14] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -795,7 +792,7 @@ texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 ri8a.pfb>
-Output written on main.pdf (13 pages, 2448788 bytes).
+Output written on main.pdf (14 pages, 2449140 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -1385,17 +1382,14 @@ ures/qual_success.png (PNG copy)> <../figures/qual_failure.png (PNG copy)>]
 Package natbib Warning: Citation `lin1991divergence' on page 12 undefined on in
 put line 519.
 
-(../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
+[12] (../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
 (../../results/llava15-7b_v4/tables/pairs_examples.tex)
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
 (../../results/llava15-7b_v4/tables/ablation_pope.tex)
 
 Package natbib Warning: There were undefined citations.
 
-[12] [13 <../figures/fig_train.pdf> <../figures/fig_token.pdf>] [14 <../figures
-/fig_tau.pdf>] (./main.aux
+[13 <../figures/fig_train.pdf>] [14 <../figures/fig_token.pdf> <../figures/fig_
+tau.pdf>] [15] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -1435,7 +1429,7 @@ texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 ri8a.pfb>
-Output written on main.pdf (14 pages, 2461872 bytes).
+Output written on main.pdf (15 pages, 2462356 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -1699,13 +1693,11 @@ Underfull \vbox (badness 10000) has occurred while \output is active [8 <../fig
 ures/fig_ablation.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active [9 <../fig
 ures/qual_success.png (PNG copy)> <../figures/qual_failure.png (PNG copy)>]
-(./main.bbl [10]) [11] (../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
+(./main.bbl [10]) [11] [12]
+(../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
 (../../results/llava15-7b_v4/tables/pairs_examples.tex)
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-(../../results/llava15-7b_v4/tables/ablation_pope.tex) [12] [13 <../figures/fig
-_train.pdf> <../figures/fig_token.pdf>] [14 <../figures/fig_tau.pdf>]
+(../../results/llava15-7b_v4/tables/ablation_pope.tex) [13 <../figures/fig_trai
+n.pdf>] [14 <../figures/fig_token.pdf> <../figures/fig_tau.pdf>] [15]
 (./main.aux) )
 (see the transcript file for additional information)</usr/share/texlive/texmf-d
 ist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fo
@@ -1732,7 +1724,7 @@ texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 ri8a.pfb>
-Output written on main.pdf (14 pages, 2465914 bytes).
+Output written on main.pdf (15 pages, 2466267 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
