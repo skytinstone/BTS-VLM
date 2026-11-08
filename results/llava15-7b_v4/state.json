@@ -272,5 +272,9 @@
  "eval_tables": {
   "status": "done",
   "finished_at": "2026-11-08 22:11:42"
+ },
+ "suite_done": {
+  "status": "done",
+  "finished_at": "2026-11-08 22:11:44"
  }
 }
