@@ -201,5 +201,9 @@
  "eval_papo_random_greedy": {
   "status": "done",
   "finished_at": "2026-11-08 20:14:43"
+ },
+ "eval_papo_random_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 20:18:16"
  }
 }
