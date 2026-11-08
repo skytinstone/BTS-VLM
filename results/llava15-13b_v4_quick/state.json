@@ -119,5 +119,9 @@
  "eval_tables": {
   "status": "done",
   "finished_at": "2026-11-08 17:19:38"
+ },
+ "suite_done": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:19:39"
  }
 }
