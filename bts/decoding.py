@@ -63,6 +63,7 @@ class DecodeResult:
     content: list[bool] = field(default_factory=list)   # whether the visual top-1 is a content token
     gated: list[bool] = field(default_factory=list)     # whether correction was applied
     changed: list[bool] = field(default_factory=list)   # whether correction changed the token
+    pmi: list[float] = field(default_factory=list)      # log p_vis(top) - log p_contrast(top) at each step
 
 
 def contrastive_logits(logits_vis, logits_con, alpha: float = 1.0, beta: float = 0.1):
@@ -111,14 +112,17 @@ def _seed(key) -> int:
 def generate_batch(model, processor, images, questions, mode: str = "tgsc",
                    max_new_tokens: int = 64, tau: float = 0.5, alpha: float = 1.0,
                    beta: float = 0.1, gate_on: str = "content", contrast: str = "blind",
-                   track_bts: bool = True, noise_step: int = 500, keys=None) -> list[DecodeResult]:
+                   track_bts: bool = True, noise_step: int = 500, keys=None,
+                   gate_signal: str = "bts") -> list[DecodeResult]:
     """beta = plausibility cut-off (gamma in the paper).
     gate_on:   "content" (default) or "all" tokens.
+    gate_signal: "bts" opens the gate when BTS > tau; "pmi" when log p_vis(top) - log p_contrast(top) < -tau,
+               i.e. the image lowered the probability of the token that is still ranked first.
     track_bts: for mode="greedy", False skips the contrast stream entirely (true baseline latency).
     keys:      per-example ids, used to seed the VCD noise reproducibly.
     """
     assert mode in {"greedy", "always", "tgsc"} and gate_on in {"content", "all"}
-    assert contrast in {"blind", "noise"}
+    assert contrast in {"blind", "noise"} and gate_signal in {"bts", "pmi"}
     tok = processor.tokenizer
     eos_id = tok.eos_token_id
     pad_id = tok.pad_token_id if tok.pad_token_id is not None else eos_id
@@ -145,14 +149,16 @@ def generate_batch(model, processor, images, questions, mode: str = "tgsc",
         is_c = cmask[top.clamp(max=V - 1)] & (top < V)
         if need_c:
             s = bts_score(lv, lc, top)
+            pmi = (lv.float().log_softmax(-1) - lc.float().log_softmax(-1)).gather(-1, top[:, None])[:, 0]
             if mode == "always":
                 apply = torch.ones_like(is_c)
             elif mode == "tgsc":
-                apply = (s > tau) & (is_c | (gate_on == "all"))
+                fired = (s > tau) if gate_signal == "bts" else (pmi < -tau)
+                apply = fired & (is_c | (gate_on == "all"))
             else:
                 apply = torch.zeros_like(is_c)
             nxt = torch.where(apply, contrastive_logits(lv, lc, alpha, beta).argmax(-1), top)
-            s_l = s.tolist()
+            s_l, pmi_l = s.tolist(), pmi.tolist()
         else:
             apply = torch.zeros_like(is_c)
             nxt = top
@@ -164,6 +170,7 @@ def generate_batch(model, processor, images, questions, mode: str = "tgsc",
             r = results[i]
             if need_c:
                 r.bts.append(s_l[i])
+                r.pmi.append(pmi_l[i])
             r.content.append(c_l[i])
             r.gated.append(a_l[i])
             r.changed.append(bool(a_l[i] and nxt_l[i] != top_l[i]))

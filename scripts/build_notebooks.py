@@ -33,14 +33,11 @@ cells = [
 
 | 모델 | 실험 범위 |
 |---|---|
-| LLaVA-1.5-7B (주 모델) | 진단 · τ/α/γ 선택 · POPE 6개 방법 · CHAIR · PAPO · λ=0 ablation |
-| LLaVA-1.5-13B | 진단 · 선택 · POPE (Greedy/VCD/TGSC) · CHAIR · PAPO |
-| LLaVA-NeXT-Mistral-7B | 진단 · 선택 · POPE (Greedy/VCD/TGSC) · CHAIR · PAPO |
+| LLaVA-1.5-7B (주 모델) | 진단 · 게이트 선택 · POPE · CHAIR · PAPO · λ=0 ablation |
+| LLaVA-1.5-13B | 진단 · 게이트 선택 · POPE (Greedy/VCD/TGSC) |
+| LLaVA-NeXT-Mistral-7B | 진단 · 게이트 선택 · POPE 1,000문항/split (Greedy/VCD/TGSC) |
 
-- POPE: split당 **2,700 test 문항** (+300 val 문항은 τ/α/γ 선택에만 사용, 겹치지 않음)
-- CHAIR: COCO val2014 **500장**, 최대 512 토큰
-- PAPO: VQAv2 **5,000** 샘플
-- 통계: 95% bootstrap CI, Greedy 대비 exact McNemar 검정
+전체 약 10 A100 시간 (추정). 게이트와 α·γ는 test와 겹치지 않는 val 문항에서만 선택합니다.
 
 **권장 순서:** ① `QUICK_TEST = True`로 모두 실행 (모델당 수 분, 별도 폴더 `*_quick`) → ② 문제 없으면 `False`로 본 실험.
 """),
@@ -82,17 +79,8 @@ print("✅ setup done |", "자동 업로드 ON" if _tok else "⚠️ 토큰 없�
 # ⚙️ 실험 설정
 QUICK_TEST = True   # ★ 처음엔 True (모델당 수 분, 별도 폴더 *_quick) → 문제 없으면 False로 본 실험
 
-from bts.pipeline import Config, run_suite
-SUITE = [
-    # 주 모델: 모든 방법 + λ=0 ablation
-    Config(run_name="llava15-7b_v3", model_id="llava-hf/llava-1.5-7b-hf", ablation_lams=(0.0,)),
-    # 규모 확장 (13B)
-    Config(run_name="llava15-13b_v3", model_id="llava-hf/llava-1.5-13b-hf",
-           base_modes=("greedy", "vcd", "tgsc"), batch_size=16, chair_batch_size=8),
-    # 다른 LLM·해상도 (LLaVA-NeXT, Mistral-7B, 고해상도 → 배치 축소)
-    Config(run_name="llava16-mistral7b_v3", model_id="llava-hf/llava-v1.6-mistral-7b-hf",
-           base_modes=("greedy", "vcd", "tgsc"), batch_size=8, chair_batch_size=4),
-]
+from bts.pipeline import default_suite, run_suite
+SUITE = default_suite()
 for c in SUITE:
     print(f"{c.run_name:24s} {c.model_id:40s} POPE {c.n_eval}/split · CHAIR {c.chair_n} · PAPO {c.n_train}")
 '''),

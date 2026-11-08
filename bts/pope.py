@@ -81,6 +81,7 @@ def evaluate(model, processor, ds, mode: str = "greedy", run=None, monitor=None,
         return [dict(pred=parse_yes_no(r.text), label=e["answer"].strip().lower(), text=r.text,
                      question=e["question"],
                      bts0=r.bts[0] if r.bts else None,
+                     pmi0=r.pmi[0] if r.pmi else None,
                      gate_rate=sum(r.gated) / max(len(r.gated), 1),
                      changed=int(sum(r.changed)))
                 for e, r in zip(exs, rs)]

@@ -43,7 +43,7 @@ def lam_tag(lam: float) -> str:
 # ====================================================================== config
 @dataclass
 class Config:
-    run_name: str = "llava15-7b_v3"
+    run_name: str = "llava15-7b_v4"
     model_id: str = "llava-hf/llava-1.5-7b-hf"
     stages: tuple = ALL_STAGES
     splits: tuple = ("random", "popular", "adversarial")
@@ -52,28 +52,29 @@ class Config:
     n_diag_pope: int = 1000
     n_caption: int = 50
     # decoding (selected on POPE-adversarial *validation* questions)
-    n_sweep: int = 300
+    n_sweep: int = 600
     taus: tuple = (0.2, 0.35, 0.5, 0.65, 0.8)
+    pmi_deltas: tuple = (0.0, 0.1, 0.25, 0.5)   # PMI gate: fires when PMI < -delta
     alphas: tuple = (1.0, 2.0, 3.0)
     gammas: tuple = (0.1, 0.01)        # plausibility cut-off (code arg: beta)
     gate_on: str = "content"
     n_qualitative: int = 3
     decode_from: str | None = None     # take tau/alpha/gamma from another run of the same model
     # POPE test
-    n_eval: int = 2700                 # per split; n_eval + n_sweep <= 3000
-    base_modes: tuple = ("greedy", "vcd", "always", "tgsc", "tgsc_all", "tgsc_noise")
+    n_eval: int = 2400                 # per split; n_eval + n_sweep <= 3000
+    base_modes: tuple = ("greedy", "vcd", "always", "tgsc")
     papo_modes: tuple = ("greedy", "tgsc")
     # CHAIR
     chair_n: int = 500
     chair_max_tokens: int = 512
     chair_batch_size: int = 8
-    chair_base_modes: tuple = ("greedy", "vcd", "tgsc")
+    chair_base_modes: tuple = ("greedy", "vcd", "always", "tgsc")
     chair_papo_modes: tuple = ("greedy", "tgsc")
     data_root: str = "/content/drive/MyDrive/BTS-VLM/data"
     # training
     train_dataset: str = "lmms-lab/VQAv2"
     train_split: str = "validation"
-    n_train: int = 5000
+    n_train: int = 3000
     lam: float = 1.0
     ablation_lams: tuple = ()          # e.g. (0.0,): extra PAPO runs from a fresh model
     lora_r: int = 16
@@ -89,7 +90,7 @@ class Config:
         """Tiny smoke-test version (separate run directory, ~minutes per model)."""
         hp = dict(self.train_hp, save_every=2, sync_every_min=5)
         return replace(self, run_name=self.run_name + "_quick", n_diag_pope=24, n_caption=4,
-                       n_sweep=24, taus=(0.35, 0.65), alphas=(1.0, 3.0), gammas=(0.1, 0.01),
+                       n_sweep=24, taus=(0.35, 0.65), pmi_deltas=(0.0, 0.25), alphas=(1.0, 3.0), gammas=(0.1, 0.01),
                        n_qualitative=1, n_eval=24, chair_n=8, chair_max_tokens=48, n_train=48,
                        train_hp=hp, decode_from=(self.decode_from + "_quick") if self.decode_from else None)
 
@@ -110,6 +111,10 @@ class Pipeline:
     @staticmethod
     def _dec_name(mode, tau):
         return f"dec_{mode}" + (f"_tau{tau}" if tau is not None else "")
+
+    @staticmethod
+    def _pmi_name(d):
+        return f"dec_pmi_d{d}"
 
     @staticmethod
     def _grid_name(a, g):
@@ -139,6 +144,7 @@ class Pipeline:
         if "decoding" in S:
             st.update({self._dec_name(m, t): f"τ {m}" + (f" {t}" if t is not None else "")
                        for m, t in self._tau_configs()})
+            st.update({self._pmi_name(d): f"PMI δ={d}" for d in c.pmi_deltas})
             st.update({self._grid_name(a, g): f"α{a}·γ{g}" for a in c.alphas for g in c.gammas})
             st.update({"dec_figures": "디코딩·선택", "dec_qualitative": "디코딩·정성"})
         if "eval_base" in S:
@@ -170,14 +176,15 @@ class Pipeline:
             if p.exists():
                 s = json.loads(p.read_text(encoding="utf-8")).get("dec_figures")
         s = s or {}
-        return dict(tau=s.get("best_tau", 0.5), alpha=s.get("best_alpha", self.cfg.alphas[0]),
+        return dict(gate=s.get("best_gate", "bts"), tau=s.get("best_tau", 0.5),
+                    alpha=s.get("best_alpha", self.cfg.alphas[0]),
                     gamma=s.get("best_gamma", self.cfg.gammas[0]))
 
     def mode_kwargs(self, name: str, **override) -> dict:
         """Decoding kwargs of a named method (registry used by every evaluation)."""
         b = {**self.best(), **override}
         tgsc = dict(mode="tgsc", contrast="blind", tau=b["tau"], alpha=b["alpha"], beta=b["gamma"],
-                    gate_on=self.cfg.gate_on)
+                    gate_on=self.cfg.gate_on, gate_signal=b["gate"])
         table = {
             "greedy": dict(mode="greedy", track_bts=False),      # true baseline: no contrast stream
             "vcd": dict(mode="always", contrast="noise", alpha=1.0, beta=0.1),   # VCD defaults
@@ -282,10 +289,21 @@ class Pipeline:
             y = [int(r["pred"] != r["label"]) for r in recs]
             fp = [int(r["pred"] == "yes" and r["label"] == "no") for r in recs]
             sc = [r["bts0"] for r in recs]
+            neg_pmi = [-r["pmi0"] for r in recs]
+            no = [int(r["pred"] == "no") for r in recs]
             curves[s] = (y, sc)
-            auc = lambda t: roc_auc_score(t, sc) if 0 < sum(t) < len(t) else float("nan")
-            rows.append(dict(split=s, n=len(y), error_rate=sum(y) / len(y), auroc=auc(y),
-                             fp_rate=sum(fp) / len(fp), auroc_fp=auc(fp)))
+
+            def auc(t, v, keep=None):
+                idx = [i for i in range(len(t)) if keep is None or no[i] == keep]
+                tt, vv = [t[i] for i in idx], [v[i] for i in idx]
+                return roc_auc_score(tt, vv) if 0 < sum(tt) < len(tt) else float("nan")
+
+            # Errors are mostly "No" answers, so every score is also reported within each answer polarity.
+            rows.append(dict(split=s, n=len(y), error_rate=sum(y) / len(y), fp_rate=sum(fp) / len(fp),
+                             auroc=auc(y, sc), auroc_fp=auc(fp, sc), auroc_answer_no=auc(y, no),
+                             auroc_yes=auc(y, sc, 0), auroc_no=auc(y, sc, 1),
+                             auroc_pmi=auc(y, neg_pmi), auroc_pmi_yes=auc(y, neg_pmi, 0),
+                             auroc_pmi_no=auc(y, neg_pmi, 1)))
         auroc = pd.DataFrame(rows).set_index("split")
         _show(auroc)
         run.save_table(auroc, "diag_auroc", stage="diag_figures", paper="Table 2",
@@ -319,41 +337,50 @@ class Pipeline:
         a0, g0 = c.alphas[0], c.gammas[0]
         val_ds = load_pope("adversarial", n=c.n_sweep, part="val")   # disjoint from the test questions
         with self._base_ctx():
-            tau_rows = []
-            for mode, t in self._tau_configs():
-                name = self._dec_name(mode, t)
-                kw = self.mode_kwargs(mode, tau=t if t is not None else 0.5, alpha=a0, gamma=g0)
-                res, _ = evaluate(m, p, val_ds, run=run, monitor=mon, name=name,
-                                  batch_size=c.batch_size, **kw)
-                tau_rows.append(dict(mode=mode, tau=t, alpha=a0, gamma=g0, **res))
+            greedy_recs = []
+
+            def help_harm(recs):
+                by_id = {r["id"]: r for r in greedy_recs}
+                ok = lambda r: r["pred"] == r["label"]
+                pairs = [(by_id[r["id"]], r) for r in recs if r["id"] in by_id]
+                return dict(help=sum(not ok(x) and ok(y) for x, y in pairs),
+                            harm=sum(ok(x) and not ok(y) for x, y in pairs))
+
+            def sweep(name, mode, gate, t, a, g):
+                kw = self.mode_kwargs(mode, tau=t if t is not None else 0.5, alpha=a, gamma=g,
+                                      gate=gate if gate != "-" else "bts")
+                res, recs = evaluate(m, p, val_ds, run=run, monitor=mon, name=name,
+                                     batch_size=c.batch_size, **kw)
+                if mode == "greedy":
+                    greedy_recs.extend(recs)
                 run.complete(name, monitor=mon, sync=False)
+                return dict(mode=mode, gate=gate, tau=t, alpha=a, gamma=g, **res, **help_harm(recs))
+
+            rank = dict(by=["f1", "harm", "help", "gate_rate"], ascending=[False, True, False, True])
+            tau_rows = [sweep(self._dec_name(mo, t), mo, "bts" if mo == "tgsc" else "-", t, a0, g0)
+                        for mo, t in self._tau_configs()]
+            tau_rows += [sweep(self._pmi_name(d), "tgsc", "pmi", d, a0, g0) for d in c.pmi_deltas]
             tau_df = pd.DataFrame(tau_rows)
-            tg = tau_df[tau_df["mode"] == "tgsc"].sort_values(["f1", "gate_rate"], ascending=[False, True])
-            best_tau = float(tg.iloc[0]["tau"])
+            top = tau_df[tau_df["mode"] == "tgsc"].sort_values(**rank).iloc[0]
+            best_gate, best_tau = str(top["gate"]), float(top["tau"])
+            grid_df = pd.DataFrame([sweep(self._grid_name(a, g), "tgsc", best_gate, best_tau, a, g)
+                                    for a in c.alphas for g in c.gammas])
+            bg = grid_df.sort_values(**rank).iloc[0]
+            best = dict(best_gate=best_gate, best_tau=best_tau, best_alpha=float(bg["alpha"]),
+                        best_gamma=float(bg["gamma"]))
 
-            grid_rows = []
-            for a in c.alphas:
-                for g in c.gammas:
-                    name = self._grid_name(a, g)
-                    kw = self.mode_kwargs("tgsc", tau=best_tau, alpha=a, gamma=g)
-                    res, _ = evaluate(m, p, val_ds, run=run, monitor=mon, name=name,
-                                      batch_size=c.batch_size, **kw)
-                    grid_rows.append(dict(mode="tgsc", tau=best_tau, alpha=a, gamma=g, **res))
-                    run.complete(name, monitor=mon, sync=False)
-            grid_df = pd.DataFrame(grid_rows)
-            bg = grid_df.sort_values(["f1", "gate_rate"], ascending=[False, True]).iloc[0]
-            best = dict(best_tau=best_tau, best_alpha=float(bg["alpha"]), best_gamma=float(bg["gamma"]))
-
-        cols = ["mode", "tau", "alpha", "gamma", "accuracy", "f1", "yes_ratio", "fp", "fn",
-                "gate_rate", "latency_ms"]
+        cols = ["mode", "gate", "tau", "alpha", "gamma", "accuracy", "f1", "yes_ratio", "fp", "fn",
+                "help", "harm", "gate_rate", "latency_ms"]
         _show(tau_df[cols])
         _show(grid_df[cols])
         run.save_table(tau_df[cols], "dec_tau_sweep", stage="dec_figures", paper="Table 5", index=False,
-                       caption="Gate threshold tau on POPE-adversarial validation questions.")
+                       caption="BTS and PMI gates on POPE-adversarial validation questions; help/harm count "
+                               "answers fixed/broken relative to greedy decoding.")
         run.save_table(grid_df[cols], "dec_alpha_gamma", stage="dec_figures", paper="Table A2", index=False,
-                       caption="Contrast strength alpha and plausibility gamma at the selected tau (validation).")
-        run.save_fig(plots.tau_sensitivity(tau_df), "dec_tau_sensitivity", stage="dec_figures",
-                     paper="Figure 4", caption="Sensitivity of TGSC to the gate threshold tau (validation).")
+                       caption="Contrast strength alpha and plausibility gamma at the selected gate (validation).")
+        run.save_fig(plots.tau_sensitivity(tau_df[tau_df["gate"] != "pmi"]), "dec_tau_sensitivity",
+                     stage="dec_figures", paper="Figure 4",
+                     caption="Sensitivity of TGSC to the BTS gate threshold tau (validation).")
         run.complete("dec_figures", monitor=mon, **best)
         print("selected on validation:", best)
 
@@ -619,6 +646,19 @@ class Pipeline:
 
 
 # ====================================================================== suite
+def default_suite() -> list:
+    """About 10 A100 hours: everything on 7B; decoding on POPE only for the other two models."""
+    other = dict(stages=("diagnosis", "decoding", "eval_base", "final"),
+                 base_modes=("greedy", "vcd", "tgsc"))
+    return [
+        Config(run_name="llava15-7b_v4", model_id="llava-hf/llava-1.5-7b-hf", ablation_lams=(0.0,)),
+        Config(run_name="llava15-13b_v4", model_id="llava-hf/llava-1.5-13b-hf", n_diag_pope=300, **other),
+        Config(run_name="llava16-mistral7b_v4", model_id="llava-hf/llava-v1.6-mistral-7b-hf",
+               n_diag_pope=300, n_sweep=300, n_eval=1000, alphas=(1.0,), gammas=(0.1,),
+               batch_size=8, chair_batch_size=4, **other),
+    ]
+
+
 def run_suite(cfgs, quick: bool = False, root: str | None = None, repo_dir: str | None = None,
               dtype=None, load_in_4bit: bool = False):
     """Run several model configs one after another (one model in GPU memory at a time).
