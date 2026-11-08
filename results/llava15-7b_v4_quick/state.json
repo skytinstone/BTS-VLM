@@ -123,5 +123,9 @@
  "eval_base_adversarial_always": {
   "status": "done",
   "finished_at": "2026-11-08 17:11:41"
+ },
+ "eval_base_adversarial_tgsc": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:11:46"
  }
 }
