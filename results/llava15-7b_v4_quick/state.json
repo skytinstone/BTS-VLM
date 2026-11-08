@@ -177,5 +177,9 @@
  "eval_papo_random_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 17:13:19"
+ },
+ "eval_papo_popular_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:13:25"
  }
 }
