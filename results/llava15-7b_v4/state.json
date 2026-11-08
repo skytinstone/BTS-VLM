@@ -147,5 +147,9 @@
  "eval_base_adversarial_vcd": {
   "status": "done",
   "finished_at": "2026-11-08 18:38:58"
+ },
+ "eval_base_adversarial_always": {
+  "status": "done",
+  "finished_at": "2026-11-08 18:43:29"
  }
 }
