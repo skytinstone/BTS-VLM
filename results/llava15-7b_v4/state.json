@@ -2,5 +2,13 @@
  "diag_example": {
   "status": "done",
   "finished_at": "2026-11-08 17:25:40"
+ },
+ "diag_captions": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:26:38"
+ },
+ "diag_pope_random": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:28:04"
  }
 }
