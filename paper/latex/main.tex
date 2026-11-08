@@ -461,14 +461,8 @@ Figure~\ref{fig:ablation} and Appendix Table~\ref{tab:ablation} isolate the two 
 \subsection{Sensitivity of the gate}
 \label{sec:res-gate}
 
-Table~\ref{tab:tau} sweeps the gate on the 600 validation questions (Appendix Figure~\ref{fig:tau}). Differences between settings are within one to three questions: F1 ranges from 0.811 to 0.814, and $\alpha=3$ is selected over $\alpha=1$ by a one-question difference (F1 0.8144 versus 0.8138). The selected values should therefore be read as one acceptable setting and not as an optimum. The BTS gate at $\tau\le 0.5$ and the PMI gate at $\tau=0$ give identical validation metrics, but the PMI gate is open far less often (gate rate 3.4\% versus 10.6--44.1\%). Raising either threshold removes the helpful flips first.
+Appendix Table~\ref{tab:tau} sweeps the gate on the 600 validation questions (Appendix Figure~\ref{fig:tau}). Differences between settings are within one to three questions: F1 ranges from 0.811 to 0.814, and $\alpha=3$ is selected over $\alpha=1$ by a one-question difference (F1 0.8144 versus 0.8138). The selected values should therefore be read as one acceptable setting and not as an optimum. The BTS gate at $\tau\le 0.5$ and the PMI gate at $\tau=0$ give identical validation metrics, but the PMI gate is open far less often (gate rate 3.4\% versus 10.6--44.1\%). Raising either threshold removes the helpful flips first.
 
-\begin{table*}[t]
-\caption{Gate selection on 600 POPE-adversarial validation questions.}
-\label{tab:tau}
-\centering\small
-\restab{dec_tau_sweep}
-\end{table*}
 
 \subsection{Qualitative results}
 Figure~\ref{fig:qual} shows one case in which the gated decoder removes an object that the image does not show and one in which it loses a correct detail. They illustrate the behaviour and are not evidence of an effect; the aggregate result is in Table~\ref{tab:chair}.
@@ -578,6 +572,13 @@ Diagnostic captions & 50 COCO images, $\le 96$ new tokens \\
 
 \section{Additional results}
 \label{app:results}
+
+\begin{table}[!htbp]
+\caption{Gate selection on 600 POPE-adversarial validation questions.}
+\label{tab:tau}
+\centering\small
+\restab{dec_tau_sweep}
+\end{table}
 
 \begin{table}[!h]
 \caption{Examples of PAPO preference pairs (dispreferred $=$ blind response).}
