@@ -221,5 +221,9 @@
  "eval_papo_adversarial_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 20:31:46"
+ },
+ "chair_papo_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 20:45:14"
  }
 }
