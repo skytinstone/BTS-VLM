@@ -143,5 +143,16 @@
  "chair_base_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 17:12:13"
+ },
+ "cache": {
+  "n": 48,
+  "status": "done",
+  "finished_at": "2026-11-08 17:12:19"
+ },
+ "pairs": {
+  "n_pairs": 31,
+  "prior_answerable_rate": 0.3404,
+  "status": "done",
+  "finished_at": "2026-11-08 17:12:20"
  }
 }
