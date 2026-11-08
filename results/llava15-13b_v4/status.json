@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-13b_v4",
- "updated_at": "2026-11-08 22:14:39",
+ "updated_at": "2026-11-08 22:15:20",
  "stages": [
   {
    "key": "diag_example",
@@ -25,7 +25,7 @@
   {
    "key": "diag_pope_adversarial",
    "label": "진단·POPE adversarial",
-   "state": "pending"
+   "state": "done"
   },
   {
    "key": "diag_figures",
@@ -178,21 +178,21 @@
    "state": "pending"
   }
  ],
- "current": "diag_pope_popular",
- "current_label": "진단·POPE popular",
- "stage_index": 4,
+ "current": "diag_pope_adversarial",
+ "current_label": "진단·POPE adversarial",
+ "stage_index": 5,
  "n_stages": 35,
  "done": 300,
  "total": 300,
  "percent": 100.0,
- "started_at": "2026-11-08 22:14:01",
+ "started_at": "2026-11-08 22:14:42",
  "elapsed": "0:00:37",
  "remaining": "0:00:00",
- "eta": "2026-11-08 22:14:39",
- "rate": "7.93 it/s",
+ "eta": "2026-11-08 22:15:20",
+ "rate": "7.98 it/s",
  "metrics": {
-  "acc": "0.9100",
-  "f1": "0.9053",
+  "acc": "0.8533",
+  "f1": "0.8543",
   "gate": "0.0000"
  },
  "gpu": "26.7 GB (peak 44.5) / 85 GB",
@@ -200,6 +200,7 @@
   "22:12:07  [진단·예시] 완료",
   "22:13:20  [진단·캡션] 완료",
   "22:13:59  [진단·POPE random] 완료",
-  "22:14:39  [진단·POPE popular] 완료"
+  "22:14:39  [진단·POPE popular] 완료",
+  "22:15:20  [진단·POPE adversarial] 완료"
  ]
 }
