@@ -1,6 +1,6 @@
 {
  "title": "BTS pipeline — llava15-7b_v4",
- "updated_at": "2026-11-08 19:29:48",
+ "updated_at": "2026-11-08 20:01:35",
  "stages": [
   {
    "key": "diag_example",
@@ -220,7 +220,7 @@
   {
    "key": "train_papo_lam1p0",
    "label": "PAPO 학습",
-   "state": "pending"
+   "state": "running"
   },
   {
    "key": "figures_papo_lam1p0",
@@ -308,30 +308,32 @@
    "state": "pending"
   }
  ],
- "current": "pairs",
- "current_label": "선호 쌍",
- "stage_index": 43,
+ "current": "train_papo_lam1p0",
+ "current_label": "PAPO 학습",
+ "stage_index": 44,
  "n_stages": 61,
- "done": 3000,
- "total": 3000,
- "percent": 100.0,
- "started_at": "2026-11-08 19:29:10",
- "elapsed": "0:00:38",
- "remaining": "0:00:00",
- "eta": "2026-11-08 19:29:48",
- "rate": "77.57 it/s",
+ "done": 1792,
+ "total": 2347,
+ "percent": 76.35279079676182,
+ "started_at": "2026-11-08 19:29:51",
+ "elapsed": "0:31:44",
+ "remaining": "0:09:49",
+ "eta": "2026-11-08 20:11:25",
+ "rate": "1.1 s/it",
  "metrics": {
-  "kept": "2347",
-  "blind_correct": "644",
-  "invalid": "9"
+  "epoch": "1/1",
+  "opt_step": "224",
+  "loss": "0.0803",
+  "margin": "64.6587",
+  "bts_w": "1.0265"
  },
- "gpu": "14.1 GB (peak 44.5) / 85 GB",
+ "gpu": "14.4 GB (peak 44.5) / 85 GB",
  "events": [
-  "18:54:22  [CHAIR base·greedy] 완료",
-  "19:06:31  [CHAIR base·vcd] 완료",
-  "19:16:47  [CHAIR base·always] 완료",
-  "19:28:12  [CHAIR base·tgsc] 완료",
-  "19:29:10  [학습 데이터] 완료",
-  "19:29:48  [선호 쌍] 완료"
+  "19:40:30  💾 체크포인트 저장 (step 600, opt_step 75)",
+  "19:44:02  💾 체크포인트 저장 (step 800, opt_step 100)",
+  "19:47:35  💾 체크포인트 저장 (step 1000, opt_step 125)",
+  "19:51:08  💾 체크포인트 저장 (step 1200, opt_step 150)",
+  "19:54:41  💾 체크포인트 저장 (step 1400, opt_step 175)",
+  "19:58:12  💾 체크포인트 저장 (step 1600, opt_step 200)"
  ]
 }
