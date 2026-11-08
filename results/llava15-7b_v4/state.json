@@ -163,5 +163,9 @@
  "chair_base_vcd": {
   "status": "done",
   "finished_at": "2026-11-08 19:06:31"
+ },
+ "chair_base_always": {
+  "status": "done",
+  "finished_at": "2026-11-08 19:16:47"
  }
 }
