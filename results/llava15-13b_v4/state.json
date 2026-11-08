@@ -18,5 +18,14 @@
  "diag_pope_adversarial": {
   "status": "done",
   "finished_at": "2026-11-08 22:15:20"
+ },
+ "diag_figures": {
+  "auroc": {
+   "random": 0.7229,
+   "popular": 0.8179,
+   "adversarial": 0.8337
+  },
+  "status": "done",
+  "finished_at": "2026-11-08 22:15:22"
  }
 }
