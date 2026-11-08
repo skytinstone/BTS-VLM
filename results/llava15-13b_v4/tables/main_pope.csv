@@ -1,0 +1,6 @@
+,accuracy,accuracy,accuracy,f1,f1,f1
+split,adversarial,popular,random,adversarial,popular,random
+method,,,,,,
+Greedy,0.8375,0.8788,0.9058,0.8396,0.8754,0.9005
+VCD,0.8179,0.8546,0.8842,0.8207,0.8516,0.8782
+TGSC,0.8438,0.8829,0.9062,0.8459,0.8798,0.9014

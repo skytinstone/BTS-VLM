@@ -1,0 +1,15 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+method & split & accuracy & f1 & yes\_ratio & fp & fn & gate\_rate & latency\_ms \\
+\midrule
+Greedy & random & 0.9058 & 0.9005 & 0.4508 & 59 & 167 & 0.0000 & 121.6033 \\
+VCD & random & 0.8842 & 0.8782 & 0.4550 & 90 & 188 & 1.0000 & 239.6980 \\
+TGSC & random & 0.9062 & 0.9014 & 0.4546 & 63 & 162 & 0.0191 & 148.9707 \\
+Greedy & popular & 0.8788 & 0.8754 & 0.4771 & 123 & 168 & 0.0000 & 119.6967 \\
+VCD & popular & 0.8546 & 0.8516 & 0.4838 & 160 & 189 & 1.0000 & 239.3367 \\
+TGSC & popular & 0.8829 & 0.8798 & 0.4779 & 119 & 162 & 0.0167 & 143.9900 \\
+Greedy & adversarial & 0.8375 & 0.8396 & 0.5175 & 221 & 169 & 0.0000 & 122.4667 \\
+VCD & adversarial & 0.8179 & 0.8207 & 0.5196 & 247 & 190 & 1.0000 & 239.9287 \\
+TGSC & adversarial & 0.8438 & 0.8459 & 0.5179 & 214 & 161 & 0.0285 & 150.3007 \\
+\bottomrule
+\end{tabular}
