@@ -24,6 +24,8 @@
 \newcommand{\JSD}{\mathrm{JSD}}
 \newcommand{\pref}{\pi_{\mathrm{ref}}}
 \newcommand{\ptheta}{\pi_{\theta}}
+\graphicspath{{../figures/}{figures/}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
 
 \btstitle{BTS: Treating Blind Trust Syndrome in Language Priors\\
           Towards Hallucination-Free Vision-Language Models}
@@ -34,7 +36,7 @@
   \texttt{horcruxtech.ai@gmail.com}\quad\texttt{stevenshin16@korea.ac.kr}}
 
 \btsabstract{%
-Vision-language models (VLMs) can answer as if they had not looked at the image. We study this failure, which we call \emph{Blind Trust Syndrome}, by comparing each next-token distribution with the one the same model produces when the image is removed. The resulting token-level \emph{BTS score} detects wrong answers on POPE with AUROC 0.71--0.77 on LLaVA-1.5-7B and rises along generated captions on content words, but a simpler pointwise mutual information (PMI) signal detects them significantly better (0.78--0.81). We show that contrastive decoding against the image-removed stream is exactly a PMI re-ranking, derive the condition under which it changes the output, and prove that for two-way answers a zero-threshold PMI gate preserves every answer flip. The experiments confirm this: across 7{,}200 POPE test questions the gate changes no yes/no answer relative to always-on correction, yet edits 70--76\% fewer responses. Image-removed contrast raises adversarial POPE accuracy from 83.58\% to 84.50\% (exact McNemar $p=0.004$), whereas a noised-image contrast under the same greedy baseline lowers it to 80.71\%. The benefit does not transfer to long captions: neither form of contrast reduces CHAIR hallucination, and image-removed contrast significantly increases CHAIR\textsubscript{I}. We therefore argue that contrastive correction is a narrow tool for closed-form answers, and that evaluation against a greedy baseline is essential. \TBD{one sentence on PAPO, once training and the ablation are finished}}
+Vision-language models (VLMs) can answer as if they had not looked at the image. We study this failure, which we call \emph{Blind Trust Syndrome}, by comparing each next-token distribution with the one the same model produces when the image is removed. The resulting token-level \emph{BTS score} detects wrong answers on POPE with AUROC 0.71--0.77 on LLaVA-1.5-7B and rises along generated captions on content words, but a simpler pointwise mutual information (PMI) signal detects them significantly better (0.78--0.81). We show that contrastive decoding against the image-removed stream is exactly a PMI re-ranking, derive the condition under which it changes the output, and prove that a zero-threshold PMI gate preserves every answer flip when the image-free distribution is concentrated on the two answers. The experiments are consistent with this: across 7{,}200 POPE test questions the gated decoder, which acts only on content tokens with negative PMI, changes no yes/no answer relative to always-on correction, yet edits 70--76\% fewer responses. Image-removed contrast raises adversarial POPE accuracy from 83.58\% to 84.50\% (exact McNemar $p=0.004$), whereas a noised-image contrast under the same greedy baseline lowers it to 80.71\%. The benefit does not transfer to long captions: neither form of contrast reduces CHAIR hallucination, and image-removed contrast significantly increases CHAIR\textsubscript{I}. We therefore argue that contrastive correction is a narrow tool for closed-form answers, and that evaluation against a greedy baseline is essential. \TBD{one sentence on PAPO, once training and the ablation are finished}}
 
 \btskeywords{vision-language models; object hallucination; language priors; preference optimization; contrastive decoding; self-correction.}
 
@@ -70,7 +72,7 @@ Three questions remain open. \emph{Is blind trust a measurable predictor of erro
   \draw[arr] (q.north east) -- (vis.south west);
   % diagnosis
   \node[box, fill=red!10, minimum width=4.0cm] (bts) at (9.4, 0)
-       {\textbf{Diagnose}: BTS score (Eq.~\ref{eq:bts})\\ $\BTS_t = \pb(\hat y_t)\bigl(1-\JSD/\ln 2\bigr)$};
+       {\textbf{Diagnose}: BTS (Eq.~\ref{eq:bts}) and PMI (Eq.~\ref{eq:pmi})\\ $\BTS_t = \pb(\hat y_t)\bigl(1-\JSD/\ln 2\bigr)$\\ $\mathrm{PMI}_t(\hat y_t)=\log\pv(\hat y_t)-\log\pb(\hat y_t)$};
   \draw[arr] (vis.east) -- (bts.north west);
   \draw[arr] (bl.east) -- (bts.south west);
   % gate
@@ -90,7 +92,7 @@ Three questions remain open. \emph{Is blind trust a measurable predictor of erro
   \node[box, fill=violet!10, minimum width=21.6cm] (papo) at (10.0,-3.5)
        {\textbf{Treat (training)}: PAPO \quad preferred $y^{+}$ = reference answer \quad vs.\quad
         dispreferred $y^{-}$ = the model's own \emph{blind} response\\
-        token weights $w_t = 1 + \lambda\,\BTS_t$ on $y^{-}$ \quad $\Rightarrow$ \quad LoRA update of the VLM (Eq.~\ref{eq:papo})};
+        token weights $w_t = 1 + \lambda\,\BTS_t\,\mathbb{1}[y^{-}_t\in\mathcal{C}]$ on $y^{-}$ \quad $\Rightarrow$ \quad LoRA update of the VLM (Eq.~\ref{eq:papo})};
   \draw[arr, dashed] (bl.south) -- node[right, font=\scriptsize] {generates $y^{-}$} (bl.south |- papo.north);
   \draw[arr, dashed] (bts.south) -- node[right, font=\scriptsize] {weights $w_t$} (bts.south |- papo.north);
 \end{tikzpicture}}
@@ -102,7 +104,7 @@ This paper examines image-removed contrast as a diagnostic, as a decoding rule a
 \begin{itemize}
   \setlength{\itemsep}{2pt}
   \item \textbf{A validated diagnostic.} We define the BTS score and test it, together with PMI, against ground-truth POPE answers with bootstrap intervals and within each answer polarity (Sections~\ref{sec:diagnosis} and~\ref{sec:res-diag}). PMI is the stronger detector on every split.
-  \item \textbf{An exact flip criterion.} Image-removed contrast equals PMI re-ranking; we characterize when it changes a token and prove that a zero-threshold PMI gate is lossless for two-way answers (Propositions~\ref{prop:flip} and~\ref{prop:binary}).
+  \item \textbf{An exact flip criterion.} Image-removed contrast equals PMI re-ranking; we characterize when it changes a token and prove that a zero-threshold PMI gate is lossless when the image-free distribution is concentrated on two answers (Propositions~\ref{prop:flip} and~\ref{prop:binary}).
   \item \textbf{A controlled comparison.} On 7{,}200 POPE questions and 500 COCO captions we compare greedy decoding, noised-image contrast, always-on image-removed contrast and gated correction, paired per sample (Sections~\ref{sec:res-main} and~\ref{sec:res-chair}). The gate preserves all yes/no answers while editing far fewer responses, and neither contrast improves captions.
   \item \textbf{Blind-negative preference optimization (PAPO).} A DPO objective with the model's own blind answers as dispreferred samples and BTS-weighted rejected tokens (Section~\ref{sec:papo}). \TBD{result of the PAPO $\times$ decoding ablation.}
 \end{itemize}
@@ -121,7 +123,7 @@ This paper examines image-removed contrast as a diagnostic, as a decoding rule a
 
 \paragraph{Post-hoc correction.} Woodpecker~\citep{yin2023woodpecker} verifies claims with expert models, LURE~\citep{zhou2024lure} trains a revisor, and Volcano~\citep{lee2024volcano} revises with self-feedback. They act after generation and typically require additional models or passes.
 
-\paragraph{How this work differs.} Image-removed contrast, gating on a confidence signal and its combination with DPO are all present in M3ID~\citep{favero2024m3id}, and we do not claim them as new. Table~\ref{tab:related} summarizes the landscape. Our work differs in the question it asks and the evidence it provides. (i) \emph{Validation of the signal:} to our knowledge, M3ID, C-PMI, V-DPO and PGPO use an image/no-image gap without reporting how well it discriminates erroneous answers; we report answer-level AUROC with intervals and within answer polarity, and find that the simpler PMI outperforms our own composite score. (ii) \emph{An exact account:} we are not aware of a statement of when contrast changes a token in the works above; Propositions~\ref{prop:flip} and~\ref{prop:binary} do, and they predict the observed equivalence of gated and always-on correction on POPE. (iii) \emph{The gate condition:} M3ID gates on the visual stream's confidence, so its gate does not depend on the blind stream, while ours tests whether the image lowered the chosen token's probability. (iv) \emph{Baselines and negative results:} we pair every comparison with greedy decoding and report that the same rule that helps on POPE does not help on CHAIR. (v) \emph{Training:} PGPO up-weights tokens with \emph{high} visual dependency across sampled responses in a policy-gradient objective; PAPO up-weights the \emph{prior-driven} tokens of a rejected, model-generated blind answer in DPO. OPERA's ``over-trust'' concerns an attention pattern over summary tokens, whereas the quantity here is defined on output distributions.
+\paragraph{How this work differs.} Image-removed contrast, gating on a confidence signal and its combination with DPO are all present in M3ID~\citep{favero2024m3id}, and we do not claim them as new. Table~\ref{tab:related} summarizes the landscape. Our work differs in the question it asks and the evidence it provides. (i) \emph{Validation of the signal:} to our knowledge, M3ID, C-PMI, V-DPO and PGPO use an image/no-image gap without reporting how well it discriminates erroneous answers; we report answer-level AUROC with intervals and within answer polarity, and find that the simpler PMI outperforms our own composite score. (ii) \emph{An exact account:} we are not aware of a statement of when contrast changes a token in the works above; Propositions~\ref{prop:flip} and~\ref{prop:binary} do, and the observed equivalence of gated and always-on correction on POPE is consistent with them. (iii) \emph{The gate condition:} M3ID gates on the visual stream's confidence, so its gate does not depend on the blind stream, while ours tests whether the image lowered the chosen token's probability. (iv) \emph{Baselines and negative results:} we pair every comparison with greedy decoding and report that the same rule that helps on POPE does not help on CHAIR. (v) \emph{Training:} PGPO up-weights tokens with \emph{high} visual dependency across sampled responses in a policy-gradient objective; PAPO up-weights the \emph{prior-driven} tokens of a rejected, model-generated blind answer in DPO. OPERA's ``over-trust'' concerns an attention pattern over summary tokens, whereas the quantity here is defined on output distributions.
 
 \begin{table*}[t]
 \caption{Comparison with existing hallucination-mitigation methods. \checkmark: yes; $\triangle$: partly (the image is distorted rather than removed, so the language prior is not isolated). \TBD{verify remaining rows against the papers; add Octopus, MoD and other 2025--2026 gated decoders}.}
@@ -197,22 +199,22 @@ where $\JSD(p\|q)=\tfrac12\mathrm{KL}(p\|m)+\tfrac12\mathrm{KL}(q\|m)$, $m=\tfra
 
 \begin{proposition}[Range and limits]
 \label{prop:bts}
-$0 \le \BTS_t \le \pb(\hat y_t) \le 1$. $\BTS_t = \pb(\hat y_t)$ if and only if $\pv=\pb$, and $\BTS_t = 0$ whenever $\pv$ and $\pb$ have disjoint supports or the blind model assigns $\hat y_t$ zero probability.
+$0 \le \BTS_t \le \pb(\hat y_t) \le 1$. If $\pb(\hat y_t)>0$, then $\BTS_t = \pb(\hat y_t)$ if and only if $\pv=\pb$, and $\BTS_t = 0$ whenever $\pv$ and $\pb$ have disjoint supports or the blind model assigns $\hat y_t$ zero probability.
 \end{proposition}
 
-The proof (Appendix~\ref{app:proof}) uses $0\le\JSD\le\ln 2$. A high score therefore requires \emph{both} that the image did not move the distribution and that the chosen token is already likely without it; a token that is common in language but strongly supported by the image (low agreement) and a token that the image changed (low $\pb(\hat y_t)$) both receive low scores. The score needs no training, no labels and no extra model.
+The proof (Appendix~\ref{app:proof}) uses $0\le\JSD\le\ln 2$. Softmax outputs have full support, so the zero cases are limits that are approached but not attained. A high score therefore requires \emph{both} that the image did not move the distribution and that the chosen token is already likely without it; a token that is common in language but strongly supported by the image (low agreement) and a token that the image changed (low $\pb(\hat y_t)$) both receive low scores. The score needs no training, no labels and no extra model.
 
 \subsection{Training treatment: Prior-Aware Preference Optimization}
 \label{sec:papo}
 
-\paragraph{Dispreferred samples from the blind model.} For a training example $(I,x,y^{+})$ with a reference answer $y^{+}$, we let the model answer \emph{without} the image, $y^{-}\sim\pb(\cdot\mid x)$ (greedy), and keep the pair when $y^{-}\neq y^{+}$. The blind response is by construction a prior-driven answer, and no human annotation or external model is needed. Negatives from a model with masked visual tokens also appear in M3ID+DPO~\citep{favero2024m3id}; the addition here is the token-level weighting below.
+\paragraph{Dispreferred samples from the blind model.} For a training example $(I,x,y^{+})$ with a reference answer $y^{+}$, we let the model answer \emph{without} the image by greedy decoding of $\pb$, which gives $y^{-}$, and keep the pair unless $y^{-}$ equals or contains $y^{+}$ after VQA-style normalization. The blind response is by construction a prior-driven answer, and no human annotation or external model is needed. Negatives from a model with masked visual tokens also appear in M3ID+DPO~\citep{favero2024m3id}; the addition here is the token-level weighting below.
 
 \paragraph{BTS-weighted objective.} Let $\pref$ be the frozen initial model and $\ptheta$ the model being trained (LoRA~\citep{hu2022lora} on the language model; the reference is the same network with the adapter disabled). With $\log\pi(y\mid I,x)=\sum_t \log\pi(y_t\mid I,x,y_{<t})$ and per-token weights on the dispreferred response
 \begin{equation}
   w_t = 1 + \lambda\,\BTS_t^{\mathrm{ref}}(y^{-}_t)\,\mathbb{1}[y^{-}_t\in\mathcal{C}], \qquad \lambda\ge 0,
   \label{eq:weights}
 \end{equation}
-computed with the reference model under teacher forcing, PAPO minimizes
+where $\BTS_t^{\mathrm{ref}}(y^{-}_t)$ is Eq.~\eqref{eq:bts} with $\hat y_t$ replaced by $y^{-}_t$, computed with the reference model and both streams teacher-forced on $y^{-}_{<t}$, PAPO minimizes
 \begin{equation}
 \begin{split}
   \mathcal{L}_{\mathrm{PAPO}} = -\log\sigma\Bigl(\beta\Bigl[&\log\tfrac{\ptheta(y^{+}\mid I,x)}{\pref(y^{+}\mid I,x)}\\
@@ -220,7 +222,7 @@ computed with the reference model under teacher forcing, PAPO minimizes
 \end{split}
 \label{eq:papo}
 \end{equation}
-With $\lambda=0$, Eq.~\eqref{eq:papo} reduces to DPO~\citep{rafailov2023dpo} with blind negatives; $\lambda>0$ concentrates the push-away on the tokens of $y^{-}$ that are most prior-driven, rather than on function words that $y^{+}$ and $y^{-}$ share.
+With $\lambda=0$, Eq.~\eqref{eq:papo} reduces to DPO~\citep{rafailov2023dpo} with blind negatives; $\lambda>0$ adds weight to the content tokens of $y^{-}$ in proportion to their BTS score. Both responses include the end-of-sequence token. In our training run the increase is small: the mean of $w_t$ over tokens and steps is 1.03 at $\lambda=1$, so the objective stays close to the case $\lambda=0$ (Figure~\ref{fig:train}).
 
 \subsection{Decoding treatment: Trust-Gated Self-Correction}
 \label{sec:tgsc}
@@ -230,7 +232,7 @@ At inference time we run both streams at every step. Define the pointwise mutual
   \mathrm{PMI}_t(v) = \log\pv(v) - \log\pb(v).
   \label{eq:pmi}
 \end{equation}
-A negative value means that seeing the image \emph{lowered} the token's probability.
+A negative value means that seeing the image \emph{lowered} the token's probability. We use the term by analogy: a true conditional PMI has the marginal over images in its denominator, whereas $\pb$ is the model's output with no image, which only stands in for that marginal. A negative PMI is also a different condition from blind trust as defined above. Blind trust describes an image that changed the distribution little ($\pv\approx\pb$, so PMI is near zero), whereas $\mathrm{PMI}_t(\hat y_t)<0$ means that the image moved probability away from a token that is still ranked first.
 
 \paragraph{Content tokens.} Sub-word continuations (``c\,|\,ouch'') and function words (``the'', ``on'') are largely fixed by the preceding text. We therefore restrict the gate to the set $\mathcal{C}$ of \emph{content tokens}: word-initial alphabetic tokens that are not function words, and digits; ``yes'' and ``no'' are retained.
 
@@ -238,7 +240,7 @@ A negative value means that seeing the image \emph{lowered} the token's probabil
 \begin{equation}
 \begin{gathered}
   \tilde\ell_t = (1+\alpha)\,\lv_t - \alpha\,\lb_t,\\
-  \mathcal{V}_t = \{v : \pv(v) \ge \gamma \max_{u}\pv(u)\},\qquad
+  \mathcal{V}_t = \{v : \pv(v) \ge \gamma \max_{u}\pv(u)\},\\
   y_t = \arg\max_{v\in\mathcal{V}_t} \tilde\ell_t(v).
 \end{gathered}
 \label{eq:tgsc}
@@ -249,7 +251,7 @@ Algorithm~\ref{alg:tgsc} gives one decoding step. Both streams are evaluated at 
 
 \begin{proposition}[Flip criterion]
 \label{prop:flip}
-Let $\Delta_t(v)=\log\pv(\hat y_t)-\log\pv(v)\ge 0$, and let ties be broken in favour of $\hat y_t$. Applying Eq.~\eqref{eq:tgsc} changes the output token if and only if some $v\in\mathcal{V}_t\setminus\{\hat y_t\}$ satisfies
+Let $\alpha>0$, $\gamma\in(0,1]$, $\Delta_t(v)=\log\pv(\hat y_t)-\log\pv(v)\ge 0$, and let ties be broken in favour of $\hat y_t$. Applying Eq.~\eqref{eq:tgsc} changes the output token if and only if some $v\in\mathcal{V}_t\setminus\{\hat y_t\}$ satisfies
 \begin{equation}
   \mathrm{PMI}_t(v)-\mathrm{PMI}_t(\hat y_t) > \Delta_t(v)/\alpha .
   \label{eq:flip}
@@ -257,14 +259,19 @@ Let $\Delta_t(v)=\log\pv(\hat y_t)-\log\pv(v)\ge 0$, and let ties be broken in f
 In particular, if $\pv=\pb$ the output never changes.
 \end{proposition}
 
-A gate can only remove steps at which the correction applies. At a fixed prefix, every token changed by the gated rule is therefore also changed by the always-on rule, and the gate can improve on always-on correction only by blocking harmful changes. For two-way answers, the correspondence is tighter.
+Membership in $\mathcal{V}_t$ also bounds the deficit: $\Delta_t(v)\le\ln(1/\gamma)$, about $2.30$ for $\gamma=0.1$. A token with no competitor in $\mathcal{V}_t$ therefore cannot change at any strength $\alpha$. A gate can only remove steps at which the correction applies. At a fixed prefix, every token changed by the gated rule is therefore also changed by the always-on rule, and the gate can improve on always-on correction only by blocking harmful changes. When the image-free distribution is concentrated on two answers, the correspondence is tighter.
 
-\begin{proposition}[Two-way answers]
+\begin{proposition}[Two-way answers and residual mass]
 \label{prop:binary}
-Suppose $\pv$ and $\pb$ are both supported on $\{\hat y_t,v\}$. If the correction changes $\hat y_t$ to $v$, then $\mathrm{PMI}_t(\hat y_t)<0$. Hence the PMI gate with $\tau=0$ is open at every step where always-on correction would change the token.
+For $v\neq\hat y_t$ let $R_t(v)=1-\pb(\hat y_t)-\pb(v)$. If the correction changes $\hat y_t$ to $v$ while $\mathrm{PMI}_t(\hat y_t)\ge 0$, then $\pv(v)>\pb(v)$ and
+\begin{equation}
+  \bigl[\pv(\hat y_t)-\pb(\hat y_t)\bigr]+\bigl[\pv(v)-\pb(v)\bigr]\le R_t(v).
+  \label{eq:residual}
+\end{equation}
+In particular, if $\pb$ is supported on $\{\hat y_t,v\}$, so that $R_t(v)=0$, every such change implies $\mathrm{PMI}_t(\hat y_t)<0$. If also $\hat y_t\in\mathcal{C}$, the PMI gate with $\tau=0$ is open at every step where always-on correction would change the token.
 \end{proposition}
 
-Yes/no answers concentrate most of their mass on two tokens, so Proposition~\ref{prop:binary} predicts that the zero-threshold gate leaves the answers of always-on correction unchanged. Proofs are in Appendix~\ref{app:proof2}.
+Softmax outputs have full support, so $R_t(v)=0$ holds only approximately. By Eq.~\eqref{eq:residual}, the gate can miss a flip only when the blind model places enough probability outside the two answers. We did not log $R_t$, so this concentration is an assumption and not a measurement; at the answer token of POPE, which is the first generated token, the observed agreement of gated and always-on answers is consistent with it. Proofs are in Appendix~\ref{app:proof2}.
 
 \begin{algorithm}[t]
 \caption{One decoding step of TGSC}
@@ -286,7 +293,7 @@ append $y_t$ to both streams\;
 \label{sec:metrics}
 \paragraph{Detection.} An answer is labelled as an error when it disagrees with the POPE ground truth. We report the AUROC of the BTS score and of $-\mathrm{PMI}$ at the answer token, also separately for ``yes'' and ``no'' answers, because answer polarity alone predicts errors (Table~\ref{tab:auroc}).
 \paragraph{Hallucination.} POPE accuracy, F1, yes-ratio, false positives (FP, ``yes'' on an absent object) and false negatives (FN)~\citep{li2023pope}; CHAIR\textsubscript{S}, CHAIR\textsubscript{I} and object recall~\citep{rohrbach2018chair}.
-\paragraph{Cost and side effects.} Gate rate (fraction of generated tokens corrected), latency per answer, and the number of responses whose text differs from greedy decoding.
+\paragraph{Cost and side effects.} Gate rate (fraction of generated tokens at which the correction is applied, whether or not it changes the token), latency per answer, and the number of responses whose text differs from greedy decoding.
 
 % =====================================================================
 \section{Experimental Setup}
@@ -294,15 +301,15 @@ append $y_t$ to both streams\;
 
 \paragraph{Models.} Three VLMs in bf16 without quantization: LLaVA-1.5-7B and LLaVA-1.5-13B~\citep{liu2024llava15} and LLaVA-NeXT-Mistral-7B (\texttt{llava-v1.6-mistral-7b}). LLaVA-1.5-7B is the main model. The other two are used for diagnosis and POPE only (Greedy, noised-image contrast, TGSC), with CHAIR and PAPO not run; \TBD{these runs are in progress}.
 
-\paragraph{Baselines.} Greedy decoding; a VCD-style noised-image contrast~\citep{leng2024vcd} in the same decoding loop (the released diffusion-noise schedule, noise step 500, $\alpha=1$, plausibility $0.1$, greedy selection); and always-on contrast against the blind stream (TGSC without the gate). The noise step differs from the 999 used for POPE in the VCD paper, and that paper reports sampling, so we refer to this baseline as \emph{noised-image contrast} and do not present it as a reproduction of VCD. The baseline was not tuned on validation data.
+\paragraph{Baselines.} Greedy decoding; a VCD-style noised-image contrast~\citep{leng2024vcd} in the same decoding loop (the released diffusion-noise schedule, noise step 500, $\alpha=1$, plausibility $0.1$, greedy selection); and always-on contrast against the blind stream, applied at every token including non-content tokens. The noise step differs from the 999 used for POPE in the VCD paper, and that paper reports sampling, so we refer to this baseline as \emph{noised-image contrast} and do not present it as a reproduction of VCD. The baseline was not tuned on validation data.
 
-\paragraph{Training data.} 3{,}000 open-ended question--answer pairs from the VQAv2 validation split~\citep{goyal2017vqav2} (yes/no questions removed). Every question carries LLaVA-1.5's short-answer instruction, so preferred and dispreferred answers share one format. Blind responses are generated greedily; refusals, non-English and over-long outputs are discarded, and pairs whose blind answer matches the reference after VQA-style normalization are dropped. \TBD{overlap with POPE/COCO images; share of prior-answerable questions}
+\paragraph{Training data.} 3{,}000 open-ended question--answer pairs from the VQAv2 validation split~\citep{goyal2017vqav2} (yes/no questions removed). Every question carries LLaVA-1.5's short-answer instruction, so preferred and dispreferred answers share one format. Blind responses are generated greedily; refusals, non-English and over-long outputs are discarded, and pairs whose blind answer matches or contains the reference after VQA-style normalization are dropped. \TBD{overlap with POPE/COCO images; share of prior-answerable questions}
 
 \paragraph{PAPO.} LoRA ($r=16$, $\alpha_{\mathrm{LoRA}}=32$, dropout $0.05$) on the query, key, value and output projections of the language model; AdamW, learning rate $5\times10^{-5}$, $\beta=0.1$, $\lambda=1.0$, gradient accumulation 8, one epoch.
 
-\paragraph{Decoding selection.} The gate signal and threshold (BTS: $\tau\in\{0.2,0.35,0.5,0.65,0.8\}$; PMI: $\tau\in\{0,0.1,0.25,0.5\}$) are selected first at $\alpha=1$, $\gamma=0.1$, then $\alpha\in\{1,2,3\}$ and $\gamma\in\{0.1,0.01\}$, by F1 on 600 POPE-adversarial \emph{validation} questions disjoint from the test questions; ties are broken by lower harm, higher help, then lower gate rate. The selected setting on LLaVA-1.5-7B is the PMI gate with $\tau=0$, $\alpha=3$, $\gamma=0.1$. The always-on baseline uses the same $\alpha,\gamma$.
+\paragraph{Decoding selection.} The gate signal and threshold (BTS: $\tau\in\{0.2,0.35,0.5,0.65,0.8\}$; PMI: $\tau\in\{0,0.1,0.25,0.5\}$) are selected first at $\alpha=1$, $\gamma=0.1$, then $\alpha\in\{1,2,3\}$ and $\gamma\in\{0.1,0.01\}$, by F1 on 600 POPE-adversarial \emph{validation} questions disjoint from the test questions (300 questions and only $\alpha=1$, $\gamma=0.1$ on NeXT); ties are broken by lower harm, higher help, then lower gate rate. The selected setting on LLaVA-1.5-7B is the PMI gate with $\tau=0$, $\alpha=3$, $\gamma=0.1$. The always-on baseline uses the same $\alpha,\gamma$.
 
-\paragraph{Evaluation.} POPE~\citep{li2023pope}: of the 3{,}000 questions per split, 2{,}400 form the test set on LLaVA-1.5-7B/13B (1{,}000 on NeXT); prompt suffix ``Please answer yes or no.'' Diagnosis uses the first 1{,}000 test questions per split under greedy decoding and involves no selection. CHAIR~\citep{rohrbach2018chair}: 500 random COCO val2014 images, ``Please describe this image in detail.'', at most 512 new tokens; ground-truth objects are the union of instance annotations and objects mentioned in reference captions, using our re-implementation of the synonym mapping, so absolute CHAIR values are not comparable with other papers.
+\paragraph{Evaluation.} POPE~\citep{li2023pope}: of the 3{,}000 questions per split, 2{,}400 form the test set on LLaVA-1.5-7B/13B (1{,}000 on NeXT); prompt suffix ``Please answer yes or no.'' Diagnosis uses the first 1{,}000 test questions per split on LLaVA-1.5-7B (300 on 13B and NeXT) under greedy decoding and involves no selection. CHAIR~\citep{rohrbach2018chair}: 500 random COCO val2014 images, ``Please describe this image in detail.'', at most 512 new tokens; ground-truth objects are the union of instance annotations and objects mentioned in reference captions, using our re-implementation of the synonym mapping, so absolute CHAIR values are not comparable with other papers.
 
 \paragraph{Statistics.} All comparisons are paired on the same questions or images. We report 2{,}000-resample bootstrap intervals for AUROC and for the CHAIR\textsubscript{I} difference, and exact two-sided McNemar tests for POPE accuracy and CHAIR\textsubscript{S}. POPE splits share their positive questions, so we test each split separately and do not pool them; Bonferroni-corrected values across the three splits are given where we claim significance.
 
@@ -315,14 +322,7 @@ append $y_t$ to both streams\;
 \subsection{The image/no-image gap predicts errors}
 \label{sec:res-diag}
 
-\begin{figure}[t]
-\centering
-\resfig{diag_token_bts}
-\caption{Per-token BTS score on a COCO caption generated by LLaVA-1.5-7B.}
-\label{fig:token}
-\end{figure}
-
-Table~\ref{tab:auroc} shows that both signals carry information about answer errors. BTS reaches an AUROC of 0.71--0.77. Answering ``no'' alone predicts errors with AUROC 0.56--0.67, so we also report each signal within one answer polarity, where it cannot exploit that shortcut. PMI is significantly better than BTS on all splits (paired bootstrap intervals of the difference $[0.052,0.104]$, $[0.030,0.070]$ and $[0.023,0.063]$ for random, popular and adversarial), and the two signals are highly correlated (Pearson $r\approx 0.91$ between BTS and $-$PMI). The product form of BTS therefore adds no detection power over the log-ratio it approximates.
+Table~\ref{tab:auroc} and Figure~\ref{fig:diag} show that both signals carry information about answer errors. BTS reaches an AUROC of 0.71--0.77. Answering ``no'' alone predicts errors with AUROC 0.56--0.67, so we also report each signal within one answer polarity, where it cannot exploit that shortcut. PMI is significantly better than BTS on all splits (paired bootstrap intervals of the difference $[0.052,0.104]$, $[0.030,0.070]$ and $[0.023,0.063]$ for random, popular and adversarial), and the two signals are highly correlated (Pearson $r\approx 0.91$ between BTS and $-$PMI). On these data, the product form of BTS therefore adds no detection power over the simpler log-ratio. Appendix Figure~\ref{fig:token} shows the score on one caption.
 
 \begin{table*}[t]
 \caption{Detection of erroneous POPE answers at the answer token (LLaVA-1.5-7B, greedy; 1{,}000 questions per split). Brackets: 95\% bootstrap interval. ``Ans.\ no'': AUROC of the answer polarity alone.}
@@ -342,14 +342,19 @@ Adversarial & 160 (59 / 101) & 0.769 [0.731, 0.808] & 0.812 [0.775, 0.848] & 0.8
 
 \begin{figure*}[t]
 \centering
-\begin{subfigure}[t]{0.32\textwidth}\centering\resfig{diag_bts_hist}\caption{BTS distribution}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.32\textwidth}\centering\resfig{diag_bts_over_length}\caption{BTS vs.\ generation step}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.32\textwidth}\centering\resfig{diag_bts_roc}\caption{ROC}\end{subfigure}
-\caption{Diagnosis. (a) BTS score at the answer token for correct and erroneous POPE answers (adversarial). (b) Mean BTS over generation steps for 50 captions. (c) ROC of BTS-based detection on the three POPE splits.}
+\includegraphics[width=\textwidth]{fig_detection.pdf}
+\caption{Detection of wrong POPE answers on LLaVA-1.5-7B (1{,}000 questions per split). Left three panels: ROC of $-$PMI and BTS at the answer token, with AUROC in the legend. Right: BTS at the answer token for correct and wrong answers on the adversarial split.}
 \label{fig:diag}
 \end{figure*}
 
-\paragraph{Blind trust grows along a caption.} On 50 captions of at most 96 tokens, mean BTS on content tokens rises from 0.34 (first 25 tokens) to 0.46 (tokens 25--49) and 0.52 (tokens 50 onward); Spearman $\rho=0.24$ over 1{,}783 content tokens, and the per-caption slope is positive for 94\% of captions. Non-content tokens are high from the start and change little (0.67, 0.68, 0.72; $\rho=0.06$). The trend agrees with the fall in JSD reported by~\citet{liu2026selfval} and with the increasing weight used by M3ID~\citep{favero2024m3id}. It is a correlation with position in 50 captions, and does not by itself show that late tokens are more often hallucinated.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_caption_bts.pdf}
+\caption{Mean BTS by position in 50 captions, pooled over tokens. Bars: 95\% bootstrap interval, resampling captions.}
+\label{fig:captionbts}
+\end{figure}
+
+\paragraph{Blind trust grows along a caption.} On 50 captions (Figure~\ref{fig:captionbts}) of at most 96 tokens, mean BTS on content tokens rises from 0.34 (first 25 tokens) to 0.46 (tokens 25--49) and 0.52 (tokens 50 onward); Spearman $\rho=0.24$ over 1{,}783 content tokens, and the per-caption slope is positive for 94\% of captions. Non-content tokens are high from the start and change little (0.67, 0.68, 0.72; $\rho=0.06$). The trend agrees with the fall in JSD reported by~\citet{liu2026selfval} and with the increasing weight used by M3ID~\citep{favero2024m3id}. It is a correlation with position in 50 captions, and does not by itself show that late tokens are more often hallucinated.
 
 \subsection{POPE}
 \label{sec:res-main}
@@ -396,9 +401,16 @@ Image-removed vs.\ noised-image & Random & 71 / 49 & 0.055 & -- & -- \\
 \end{tabular}
 \end{table*}
 
-\paragraph{The gate preserves answers and removes edits.} TGSC and always-on correction give the same yes/no answer on all 7{,}200 questions, as Proposition~\ref{prop:binary} predicts. They are not the same decoder: TGSC edits 70--76\% fewer responses, with a gate rate of 3.4--4.3\% of generated tokens. The extra edits of always-on correction do not alter the answer, so on POPE they bring no measurable benefit.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_flips.pdf}
+\caption{Answers changed relative to greedy decoding, by direction (LLaVA-1.5-7B, 2{,}400 questions per split).}
+\label{fig:flips}
+\end{figure}
 
-\paragraph{Noised-image contrast.} Under our configuration, noised-image contrast is significantly worse than greedy decoding on the popular and adversarial splits. It flips answers mostly toward ``yes'' (no$\to$yes outnumbers yes$\to$no 3:1 on the adversarial split) and raises false positives from 141 to 220, while image-removed flips are balanced. The two contrasts are also largely disjoint: only 19 of the 54 adversarial flips of image-removed contrast are also flipped by noised-image contrast. Our noise step (500), strength ($\alpha=1$) and greedy selection differ from the POPE setting reported for VCD, so these results describe this configuration and not VCD itself. We note that the VCD paper reports sampled decoding as its baseline (83.29/81.88/78.96\% on random/popular/adversarial) and 87.73/85.38/80.88\% with VCD. Our greedy baseline already reaches 88.17/86.29/83.58\%. The question sets and implementations differ, so this is not a direct comparison, but it shows that the choice of baseline can account for a difference of this size.
+\paragraph{The gate preserves answers and removes edits.} TGSC and always-on correction give the same yes/no answer on all 7{,}200 questions, which is consistent with Proposition~\ref{prop:binary}. They are not the same decoder: TGSC edits 70--76\% fewer responses, with a gate rate of 3.4--4.3\% of generated tokens. Always-on correction applies at every token, whereas TGSC applies only at content tokens with negative PMI, so this reduction reflects both conditions. The extra edits of always-on correction do not alter the answer, so on POPE they bring no measurable benefit.
+
+\paragraph{Noised-image contrast.} Under our configuration, noised-image contrast is significantly worse than greedy decoding on the popular and adversarial splits. It flips answers mostly toward ``yes'' (no$\to$yes outnumbers yes$\to$no 3:1 on the adversarial split; Figure~\ref{fig:flips}) and raises false positives from 141 to 220, while image-removed flips are balanced. The two contrasts are also largely disjoint: only 19 of the 54 adversarial flips of image-removed contrast are also flipped by noised-image contrast. Our noise step (500), strength ($\alpha=1$) and greedy selection differ from the POPE setting reported for VCD, so these results describe this configuration and not VCD itself. We note that the VCD paper reports sampled decoding as its baseline (83.29/81.88/78.96\% on random/popular/adversarial) and 87.73/85.38/80.88\% with VCD. Our greedy baseline already reaches 88.17/86.29/83.58\%. The question sets and implementations differ, so this is not a direct comparison, but it shows that the choice of baseline can account for a difference of this size.
 
 \paragraph{Cost.} Latency per answer is 85\,ms for greedy, 110\,ms for image-removed contrast (+29\%), and 156\,ms for noised-image contrast (+84\%), which needs a second image-conditioned pass. TGSC and always-on correction cost the same, since both run the blind stream at every step.
 
@@ -438,8 +450,8 @@ TGSC (PMI gate; gate rate 18.5\%) & 0.528 & 0.277 & 0.802 & 81.3 & 1362 & 61 / 6
 
 \begin{figure}[t]
 \centering
-\resfig{ablation_bars}
-\caption{Training $\times$ decoding ablation on POPE F1.}
+\includegraphics[width=\linewidth]{fig_ablation.pdf}
+\caption{POPE accuracy of the base model and of the PAPO models (LLaVA-1.5-7B). The vertical axis starts at 82\%. Adding TGSC to either PAPO model leaves accuracy unchanged, so those points are omitted.}
 \label{fig:ablation}
 \end{figure}
 
@@ -455,14 +467,7 @@ Figure~\ref{fig:ablation} and Table~\ref{tab:ablation} isolate the two stages. \
 \subsection{Sensitivity of the gate}
 \label{sec:res-gate}
 
-\begin{figure}[t]
-\centering
-\resfig{dec_tau_sensitivity}
-\caption{Sensitivity of the gate threshold on the POPE-adversarial validation set.}
-\label{fig:tau}
-\end{figure}
-
-Table~\ref{tab:tau} sweeps the gate on the 600 validation questions. Differences between settings are within one to three questions: F1 ranges from 0.811 to 0.814, and $\alpha=3$ is selected over $\alpha=1$ by a one-question difference (F1 0.8144 versus 0.8138). The selected values should therefore be read as one acceptable setting and not as an optimum. The BTS gate at $\tau\le 0.5$ and the PMI gate at $\tau=0$ give identical validation metrics, but the PMI gate is open far less often (gate rate 3.4\% versus 10.6--44.1\%). Raising either threshold removes the helpful flips first.
+Table~\ref{tab:tau} sweeps the gate on the 600 validation questions (Appendix Figure~\ref{fig:tau} plots the BTS gate). Differences between settings are within one to three questions: F1 ranges from 0.811 to 0.814, and $\alpha=3$ is selected over $\alpha=1$ by a one-question difference (F1 0.8144 versus 0.8138). The selected values should therefore be read as one acceptable setting and not as an optimum. The BTS gate at $\tau\le 0.5$ and the PMI gate at $\tau=0$ give identical validation metrics, but the PMI gate is open far less often (gate rate 3.4\% versus 10.6--44.1\%). Raising either threshold removes the helpful flips first.
 
 \begin{table}[t]
 \caption{Gate selection on 600 POPE-adversarial validation questions.}
@@ -474,17 +479,18 @@ Table~\ref{tab:tau} sweeps the gate on the 600 validation questions. Differences
 \subsection{Qualitative results}
 \begin{figure*}[t]
 \centering
-\resfig[width=0.9\textwidth]{dec_qualitative_0}
-\caption{Qualitative comparison of decoders on the same image. \TBD{select examples after reviewing the figures}.}
+\includegraphics[width=0.9\textwidth]{qual_success.png}\\[4pt]
+\includegraphics[width=0.9\textwidth]{qual_failure.png}
+\caption{Illustrative captions, not representative samples; each stops at the 80-token limit. ``noised'' is the noised-image contrast. Top: greedy decoding mentions a TV that is not visible, and TGSC does not. Bottom: TGSC no longer says that the woman holds the baby and describes her as standing.}
 \label{fig:qual}
 \end{figure*}
 
 % =====================================================================
 \section{Insights}
 \label{sec:analysis}
-\paragraph{Contrast is a re-ranking of what the model already considers.} The criterion in Eq.~\eqref{eq:flip} explains why the effect is small: a token changes only if a plausible competitor gains more PMI than its log-probability deficit scaled by $1/\alpha$. A confident error therefore cannot be corrected, and the roughly 250 false negatives per split stay almost unchanged.
+\paragraph{Contrast is a re-ranking of what the model already considers.} The criterion in Eq.~\eqref{eq:flip} explains why the effect is small: a token changes only if a competitor inside $\mathcal{V}_t$ gains more PMI than its log-probability deficit scaled by $1/\alpha$. An answer with no competitor in $\mathcal{V}_t$ cannot change at any strength. This may contribute to the roughly 250 false negatives per split that stay almost unchanged; we did not log competitor probabilities, so it remains a hypothesis.
 \paragraph{Which distribution is subtracted matters.} Image-removed contrast and noised-image contrast change mostly different questions and shift the answers in different directions. The noised-image stream still contains an image-shaped input, and in our setting subtracting it pushes answers toward ``yes''. This suggests that noised-image contrast is not simply an approximation of the prior.
-\paragraph{A gate decides how much text changes, not which answer is given.} On two-way answers the zero-threshold gate has no effect on the decision, by Proposition~\ref{prop:binary}. Its value is in avoiding edits to the rest of the response.
+\paragraph{A gate decides how much text changes, not which answer is given.} In our POPE runs the zero-threshold gate had no effect on the yes/no decision, consistent with Proposition~\ref{prop:binary}. Its value is in avoiding edits to the rest of the response.
 \paragraph{Why correction does not transfer to captions.} In a caption, the blind stream is conditioned on a long prefix that was itself written from the image, so it is no longer a pure language prior; a token that is well supported by that prefix is penalized even when correct. We hypothesize that this, rather than a lack of strength, explains the increase in CHAIR\textsubscript{I} and the shorter captions under always-on correction. We did not test this mechanism directly; M3ID's increasing weight points in the opposite direction, and it reports caption gains against a sampled baseline, so the role of baseline and weighting needs separate study.
 \paragraph{What does PAPO change?} \TBD{Distribution of BTS before and after training; fill from the PAPO run.}
 
@@ -525,7 +531,7 @@ For any two distributions, $0\le\JSD(p\|q)\le\ln 2$, with equality on the left i
 \label{app:proof2}
 \paragraph{Proposition~\ref{prop:flip}.} Let $\lv_t(v)=\log\pv(v)+c_1$ and $\lb_t(v)=\log\pb(v)+c_2$. Then $\tilde\ell_t(v)=(1+\alpha)\log\pv(v)-\alpha\log\pb(v)+c=\log\pv(v)+\alpha\,\mathrm{PMI}_t(v)+c$, with $c$ independent of $v$. Since $\gamma\le 1$, $\hat y_t\in\mathcal{V}_t$. The output differs from $\hat y_t$ iff some $v\in\mathcal{V}_t\setminus\{\hat y_t\}$ has a strictly larger score, i.e.\ $\alpha(\mathrm{PMI}_t(v)-\mathrm{PMI}_t(\hat y_t))>\log\pv(\hat y_t)-\log\pv(v)=\Delta_t(v)$. If $\pv=\pb$, all PMI values are zero and the left side is $0$, which cannot exceed $\Delta_t(v)\ge 0$. \hfill$\square$
 
-\paragraph{Proposition~\ref{prop:binary}.} Suppose $\mathrm{PMI}_t(\hat y_t)\ge 0$, i.e.\ $\pv(\hat y_t)\ge\pb(\hat y_t)$. As both distributions sum to one on $\{\hat y_t,v\}$, $\pv(v)\le\pb(v)$ and so $\mathrm{PMI}_t(v)\le 0\le\mathrm{PMI}_t(\hat y_t)$. The left side of Eq.~\eqref{eq:flip} is then non-positive and cannot exceed $\Delta_t(v)/\alpha\ge 0$, so no flip occurs. Hence a flip implies $\mathrm{PMI}_t(\hat y_t)<0$. \hfill$\square$
+\paragraph{Proposition~\ref{prop:binary}.} Suppose the correction changes $\hat y_t$ to $v$ and $\mathrm{PMI}_t(\hat y_t)\ge 0$. By Proposition~\ref{prop:flip}, $\mathrm{PMI}_t(v)>\mathrm{PMI}_t(\hat y_t)+\Delta_t(v)/\alpha\ge 0$, so $\pv(v)>\pb(v)$. Since $\pv(\hat y_t)+\pv(v)\le 1=\pb(\hat y_t)+\pb(v)+R_t(v)$, Eq.~\eqref{eq:residual} follows. If $R_t(v)=0$, the left side of Eq.~\eqref{eq:residual} is strictly positive because its first bracket is non-negative and its second is positive, which is a contradiction; hence $\mathrm{PMI}_t(\hat y_t)<0$. When also $\hat y_t\in\mathcal{C}$, this is the condition under which the PMI gate with $\tau=0$ is open. \hfill$\square$
 
 \section{Experimental details}
 \label{app:details}
@@ -581,6 +587,27 @@ Diagnostic captions & 50 COCO images, $\le 96$ new tokens \\
 \resfig[width=0.8\textwidth]{train_curves_papo_lam1p0}
 \caption{PAPO training curves ($\lambda=1.0$): loss, preference margin and mean BTS weight; 25-step moving average.}
 \label{fig:train}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\resfig[width=0.8\textwidth]{train_curves_papo_lam0p0}
+\caption{PAPO training curves ($\lambda=0$).}
+\label{fig:train0}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\resfig[width=\textwidth]{diag_token_bts}
+\caption{Per-token BTS score on a COCO caption generated by LLaVA-1.5-7B. Red: content tokens; grey: other tokens.}
+\label{fig:token}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\resfig[width=0.55\textwidth]{dec_tau_sensitivity}
+\caption{Sensitivity of the BTS gate threshold on the 600 POPE-adversarial validation questions. Differences between settings amount to one to three questions; the vertical axis is strongly magnified. The selected PMI gate is reported in Table~\ref{tab:tau}.}
+\label{fig:tau}
 \end{figure}
 
 \begin{table}[h]
