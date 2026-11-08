@@ -268,5 +268,9 @@
  "eval_papo_lam0p0_adversarial_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 22:11:15"
+ },
+ "eval_tables": {
+  "status": "done",
+  "finished_at": "2026-11-08 22:11:42"
  }
 }
