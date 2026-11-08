@@ -91,5 +91,9 @@
  "eval_base_random_tgsc": {
   "status": "done",
   "finished_at": "2026-11-08 17:19:00"
+ },
+ "eval_base_popular_greedy": {
+  "status": "done",
+  "finished_at": "2026-11-08 17:19:05"
  }
 }
