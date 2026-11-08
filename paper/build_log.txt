@@ -222,567 +222,530 @@ zlibrarycalc.code.tex))
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
 
 Package natbib Warning: Citation `liu2023llava' on page 1 undefined on input li
-ne 48.
+ne 50.
 
 
 Package natbib Warning: Citation `liu2024llava15' on page 1 undefined on input 
-line 48.
+line 50.
 
 
 Package natbib Warning: Citation `rohrbach2018chair' on page 1 undefined on inp
-ut line 48.
+ut line 50.
 
 
 Package natbib Warning: Citation `li2023pope' on page 1 undefined on input line
- 48.
+ 50.
 
 
 Package natbib Warning: Citation `bai2024survey' on page 1 undefined on input l
-ine 48.
+ine 50.
 
 
 Package natbib Warning: Citation `agrawal2018dont' on page 1 undefined on input
- line 50.
-
-
-Package natbib Warning: Citation `leng2024vcd' on page 1 undefined on input lin
-e 50.
+ line 52.
 
 
 Package natbib Warning: Citation `leng2024vcd' on page 1 undefined on input lin
 e 52.
+
+
+Package natbib Warning: Citation `leng2024vcd' on page 1 undefined on input lin
+e 54.
 
 
 Package natbib Warning: Citation `wang2024icd' on page 1 undefined on input lin
-e 52.
+e 54.
 
 
 Package natbib Warning: Citation `favero2024m3id' on page 1 undefined on input 
-line 52.
+line 54.
 
 
 Package natbib Warning: Citation `fang2025cpmi' on page 1 undefined on input li
-ne 52.
+ne 54.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active [1{/var/li
 b/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts
 /enc/dvips/base/8r.enc}]
 
-LaTeX Warning: Reference `eq:bts' on page 2 undefined on input line 96.
+LaTeX Warning: Reference `eq:bts' on page 2 undefined on input line 98.
 
 
-LaTeX Warning: Reference `eq:papo' on page 2 undefined on input line 96.
+LaTeX Warning: Reference `eq:pmi' on page 2 undefined on input line 98.
 
 
-LaTeX Warning: Reference `fig:overview' on page 2 undefined on input line 101.
+LaTeX Warning: Reference `eq:papo' on page 2 undefined on input line 98.
+
+
+LaTeX Warning: Reference `fig:overview' on page 2 undefined on input line 103.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd)
 
-LaTeX Warning: Reference `sec:diagnosis' on page 2 undefined on input line 104.
+LaTeX Warning: Reference `sec:diagnosis' on page 2 undefined on input line 106.
 
 
 
-LaTeX Warning: Reference `sec:res-diag' on page 2 undefined on input line 104.
+LaTeX Warning: Reference `sec:res-diag' on page 2 undefined on input line 106.
 
 
-LaTeX Warning: Reference `prop:flip' on page 2 undefined on input line 105.
+LaTeX Warning: Reference `prop:flip' on page 2 undefined on input line 107.
 
 
-LaTeX Warning: Reference `prop:binary' on page 2 undefined on input line 105.
+LaTeX Warning: Reference `prop:binary' on page 2 undefined on input line 107.
 
 
-LaTeX Warning: Reference `sec:res-main' on page 2 undefined on input line 106.
+LaTeX Warning: Reference `sec:res-main' on page 2 undefined on input line 108.
 
 
-LaTeX Warning: Reference `sec:res-chair' on page 2 undefined on input line 106.
+LaTeX Warning: Reference `sec:res-chair' on page 2 undefined on input line 108.
 
 
 
-LaTeX Warning: Reference `sec:papo' on page 2 undefined on input line 107.
+LaTeX Warning: Reference `sec:papo' on page 2 undefined on input line 109.
 
 
-LaTeX Warning: Reference `sec:related' on page 2 undefined on input line 110.
+LaTeX Warning: Reference `sec:related' on page 2 undefined on input line 112.
 
 
-LaTeX Warning: Reference `sec:background' on page 2 undefined on input line 110
+LaTeX Warning: Reference `sec:background' on page 2 undefined on input line 112
 .
 
 
-LaTeX Warning: Reference `sec:method' on page 2 undefined on input line 110.
+LaTeX Warning: Reference `sec:method' on page 2 undefined on input line 112.
 
 
-LaTeX Warning: Reference `sec:setup' on page 2 undefined on input line 110.
+LaTeX Warning: Reference `sec:setup' on page 2 undefined on input line 112.
 
 
-LaTeX Warning: Reference `sec:analysis' on page 2 undefined on input line 110.
+LaTeX Warning: Reference `sec:analysis' on page 2 undefined on input line 112.
 
 
-LaTeX Warning: Reference `sec:discussion' on page 2 undefined on input line 110
+LaTeX Warning: Reference `sec:discussion' on page 2 undefined on input line 112
 .
 
 
 Package natbib Warning: Citation `rohrbach2018chair' on page 2 undefined on inp
-ut line 116.
+ut line 118.
 
 
 Package natbib Warning: Citation `li2023pope' on page 2 undefined on input line
- 116.
+ 118.
 
 
 Package natbib Warning: Citation `wang2023amber' on page 2 undefined on input l
-ine 116.
+ine 118.
 
 
 Package natbib Warning: Citation `guan2024hallusionbench' on page 2 undefined o
-n input line 116.
-
-
-Package natbib Warning: Citation `sun2023llavarlhf' on page 2 undefined on inpu
-t line 116.
-
-
-Package natbib Warning: Citation `bai2024survey' on page 2 undefined on input l
-ine 116.
-
-
-Package natbib Warning: Citation `agrawal2018dont' on page 2 undefined on input
- line 116.
-
-
-Package natbib Warning: Citation `goyal2017vqav2' on page 2 undefined on input 
-line 116.
-
-
-Package natbib Warning: Citation `liu2024lrv' on page 2 undefined on input line
- 118.
+n input line 118.
 
 
 Package natbib Warning: Citation `sun2023llavarlhf' on page 2 undefined on inpu
 t line 118.
 
 
-Package natbib Warning: Citation `yu2024rlhfv' on page 2 undefined on input lin
-e 118.
-
-
-Package natbib Warning: Citation `zhao2023hadpo' on page 2 undefined on input l
+Package natbib Warning: Citation `bai2024survey' on page 2 undefined on input l
 ine 118.
 
 
-Package natbib Warning: Citation `zhou2024povid' on page 2 undefined on input l
-ine 118.
-
-
-Package natbib Warning: Citation `rafailov2023dpo' on page 2 undefined on input
+Package natbib Warning: Citation `agrawal2018dont' on page 2 undefined on input
  line 118.
 
 
-Package natbib Warning: Citation `xie2024vdpo' on page 2 undefined on input lin
-e 118.
-
-
-Package natbib Warning: Citation `ye2026pgpo' on page 2 undefined on input line
- 118.
-
-
-Package natbib Warning: Citation `li2023contrastive' on page 2 undefined on inp
-ut line 120.
-
-
-Package natbib Warning: Citation `leng2024vcd' on page 2 undefined on input lin
-e 120.
-
-
-Package natbib Warning: Citation `wang2024icd' on page 2 undefined on input lin
-e 120.
-
-
-Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
-line 120.
-
-
-Package natbib Warning: Citation `fang2025cpmi' on page 2 undefined on input li
-ne 120.
-
-
-Package natbib Warning: Citation `huang2024opera' on page 2 undefined on input 
-line 120.
-
-
-Package natbib Warning: Citation `chen2024halc' on page 2 undefined on input li
-ne 120.
-
-
-Package natbib Warning: Citation `liu2024pai' on page 2 undefined on input line
- 120.
-
-
-Package natbib Warning: Citation `liu2026selfval' on page 2 undefined on input 
-line 120.
-
-
-Package natbib Warning: Citation `yin2023woodpecker' on page 2 undefined on inp
-ut line 122.
-
-
-Package natbib Warning: Citation `zhou2024lure' on page 2 undefined on input li
-ne 122.
-
-
-Package natbib Warning: Citation `lee2024volcano' on page 2 undefined on input 
-line 122.
-
-
-Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
-line 124.
-
-
-LaTeX Warning: Reference `tab:related' on page 2 undefined on input line 124.
-
-
-LaTeX Warning: Reference `prop:flip' on page 2 undefined on input line 124.
-
-
-LaTeX Warning: Reference `prop:binary' on page 2 undefined on input line 124.
+Package natbib Warning: Citation `goyal2017vqav2' on page 2 undefined on input 
+line 118.
 
 
 Package natbib Warning: Citation `liu2024lrv' on page 2 undefined on input line
- 135.
+ 120.
 
 
 Package natbib Warning: Citation `sun2023llavarlhf' on page 2 undefined on inpu
-t line 136.
+t line 120.
 
 
 Package natbib Warning: Citation `yu2024rlhfv' on page 2 undefined on input lin
-e 137.
+e 120.
 
 
 Package natbib Warning: Citation `zhao2023hadpo' on page 2 undefined on input l
-ine 138.
+ine 120.
 
 
 Package natbib Warning: Citation `zhou2024povid' on page 2 undefined on input l
-ine 139.
+ine 120.
 
 
-Package natbib Warning: Citation `leng2024vcd' on page 2 undefined on input lin
-e 140.
-
-
-Package natbib Warning: Citation `wang2024icd' on page 2 undefined on input lin
-e 141.
-
-
-Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
-line 142.
-
-
-Package natbib Warning: Citation `fang2025cpmi' on page 2 undefined on input li
-ne 143.
-
-
-Package natbib Warning: Citation `liu2026selfval' on page 2 undefined on input 
-line 144.
+Package natbib Warning: Citation `rafailov2023dpo' on page 2 undefined on input
+ line 120.
 
 
 Package natbib Warning: Citation `xie2024vdpo' on page 2 undefined on input lin
-e 145.
+e 120.
 
 
 Package natbib Warning: Citation `ye2026pgpo' on page 2 undefined on input line
- 146.
+ 120.
+
+
+Package natbib Warning: Citation `li2023contrastive' on page 2 undefined on inp
+ut line 122.
+
+
+Package natbib Warning: Citation `leng2024vcd' on page 2 undefined on input lin
+e 122.
+
+
+Package natbib Warning: Citation `wang2024icd' on page 2 undefined on input lin
+e 122.
+
+
+Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
+line 122.
+
+
+Package natbib Warning: Citation `fang2025cpmi' on page 2 undefined on input li
+ne 122.
 
 
 Package natbib Warning: Citation `huang2024opera' on page 2 undefined on input 
-line 147.
+line 122.
 
 
 Package natbib Warning: Citation `chen2024halc' on page 2 undefined on input li
-ne 148.
+ne 122.
 
 
 Package natbib Warning: Citation `liu2024pai' on page 2 undefined on input line
- 149.
+ 122.
+
+
+Package natbib Warning: Citation `liu2026selfval' on page 2 undefined on input 
+line 122.
 
 
 Package natbib Warning: Citation `yin2023woodpecker' on page 2 undefined on inp
-ut line 150.
+ut line 124.
 
 
 Package natbib Warning: Citation `zhou2024lure' on page 2 undefined on input li
-ne 151.
+ne 124.
 
 
 Package natbib Warning: Citation `lee2024volcano' on page 2 undefined on input 
-line 152.
+line 124.
+
+
+Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
+line 126.
+
+
+LaTeX Warning: Reference `tab:related' on page 2 undefined on input line 126.
+
+
+LaTeX Warning: Reference `prop:flip' on page 2 undefined on input line 126.
+
+
+LaTeX Warning: Reference `prop:binary' on page 2 undefined on input line 126.
+
+
+Package natbib Warning: Citation `liu2024lrv' on page 2 undefined on input line
+ 137.
+
+
+Package natbib Warning: Citation `sun2023llavarlhf' on page 2 undefined on inpu
+t line 138.
+
+
+Package natbib Warning: Citation `yu2024rlhfv' on page 2 undefined on input lin
+e 139.
+
+
+Package natbib Warning: Citation `zhao2023hadpo' on page 2 undefined on input l
+ine 140.
+
+
+Package natbib Warning: Citation `zhou2024povid' on page 2 undefined on input l
+ine 141.
+
+
+Package natbib Warning: Citation `leng2024vcd' on page 2 undefined on input lin
+e 142.
+
+
+Package natbib Warning: Citation `wang2024icd' on page 2 undefined on input lin
+e 143.
+
+
+Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
+line 144.
+
+
+Package natbib Warning: Citation `fang2025cpmi' on page 2 undefined on input li
+ne 145.
+
+
+Package natbib Warning: Citation `liu2026selfval' on page 2 undefined on input 
+line 146.
+
+
+Package natbib Warning: Citation `xie2024vdpo' on page 2 undefined on input lin
+e 147.
+
+
+Package natbib Warning: Citation `ye2026pgpo' on page 2 undefined on input line
+ 148.
+
+
+Package natbib Warning: Citation `huang2024opera' on page 2 undefined on input 
+line 149.
+
+
+Package natbib Warning: Citation `chen2024halc' on page 2 undefined on input li
+ne 150.
+
+
+Package natbib Warning: Citation `liu2024pai' on page 2 undefined on input line
+ 151.
+
+
+Package natbib Warning: Citation `yin2023woodpecker' on page 2 undefined on inp
+ut line 152.
+
+
+Package natbib Warning: Citation `zhou2024lure' on page 2 undefined on input li
+ne 153.
+
+
+Package natbib Warning: Citation `lee2024volcano' on page 2 undefined on input 
+line 154.
 
 
 Package natbib Warning: Citation `liu2024llava15' on page 2 undefined on input 
-line 165.
-
-[2]
-
-LaTeX Warning: Reference `tab:notation' on page 3 undefined on input line 170.
+line 167.
 
 
-LaTeX Warning: Reference `app:details' on page 3 undefined on input line 170.
+Underfull \vbox (badness 10000) has occurred while \output is active [2]
+
+LaTeX Warning: Reference `tab:notation' on page 3 undefined on input line 172.
+
+
+LaTeX Warning: Reference `app:details' on page 3 undefined on input line 172.
 
 
 Package natbib Warning: Citation `leng2024vcd' on page 3 undefined on input lin
-e 178.
+e 180.
 
 
 Package natbib Warning: Citation `favero2024m3id' on page 3 undefined on input 
-line 178.
+line 180.
+
+[3]
+
+Package natbib Warning: Citation `lin1991divergence' on page 4 undefined on inp
+ut line 197.
 
 
-Package natbib Warning: Citation `lin1991divergence' on page 3 undefined on inp
-ut line 195.
-
-
-Underfull \vbox (badness 1048) has occurred while \output is active [3]
-
-LaTeX Warning: Reference `app:proof' on page 4 undefined on input line 203.
+LaTeX Warning: Reference `app:proof' on page 4 undefined on input line 205.
 
 
 Package natbib Warning: Citation `favero2024m3id' on page 4 undefined on input 
-line 208.
+line 210.
 
 
 Package natbib Warning: Citation `hu2022lora' on page 4 undefined on input line
- 210.
+ 212.
 
 
-LaTeX Warning: Reference `eq:papo' on page 4 undefined on input line 223.
+LaTeX Warning: Reference `eq:bts' on page 4 undefined on input line 217.
+
+
+LaTeX Warning: Reference `eq:papo' on page 4 undefined on input line 225.
 
 
 Package natbib Warning: Citation `rafailov2023dpo' on page 4 undefined on input
- line 223.
+ line 225.
 
 
-Underfull \hbox (badness 1205) in paragraph at lines 225--225
+LaTeX Warning: Reference `fig:train' on page 4 undefined on input line 225.
+
+
+Underfull \hbox (badness 1205) in paragraph at lines 227--227
 |[]\T1/ptm/b/n/12 (+20) Decoding treat-ment: Trust-Gated Self-
 
 Package natbib Warning: Citation `li2023contrastive' on page 4 undefined on inp
-ut line 237.
+ut line 239.
 
 
 Package natbib Warning: Citation `leng2024vcd' on page 4 undefined on input lin
-e 237.
+e 239.
 
 
 Package natbib Warning: Citation `favero2024m3id' on page 4 undefined on input 
-line 237.
+line 239.
 
 
-Overfull \hbox (6.08627pt too wide) detected at line 245
-[][][][][]
-
-LaTeX Warning: Reference `alg:tgsc' on page 4 undefined on input line 246.
+LaTeX Warning: Reference `alg:tgsc' on page 4 undefined on input line 248.
 
 
 Package natbib Warning: Citation `ho2022cfg' on page 4 undefined on input line 
-248.
+250.
 
 
-LaTeX Warning: Reference `eq:tgsc' on page 4 undefined on input line 252.
-
-
-LaTeX Warning: Reference `prop:binary' on page 4 undefined on input line 267.
-
-
-LaTeX Warning: Reference `app:proof2' on page 4 undefined on input line 267.
-
-
-LaTeX Warning: Reference `eq:bts' on page 4 undefined on input line 276.
-
-
-LaTeX Warning: Reference `eq:pmi' on page 4 undefined on input line 276.
-
-
-LaTeX Warning: Reference `tab:auroc' on page 4 undefined on input line 287.
-
-
-Package natbib Warning: Citation `li2023pope' on page 4 undefined on input line
- 288.
-
-
-Package natbib Warning: Citation `rohrbach2018chair' on page 4 undefined on inp
-ut line 288.
+LaTeX Warning: Reference `eq:tgsc' on page 4 undefined on input line 254.
 
 [4]
 
-Package natbib Warning: Citation `liu2024llava15' on page 5 undefined on input 
-line 295.
+LaTeX Warning: Reference `eq:residual' on page 5 undefined on input line 274.
 
 
-Package natbib Warning: Citation `leng2024vcd' on page 5 undefined on input lin
-e 297.
+LaTeX Warning: Reference `app:proof2' on page 5 undefined on input line 274.
 
 
-Package natbib Warning: Citation `goyal2017vqav2' on page 5 undefined on input 
-line 299.
+LaTeX Warning: Reference `eq:bts' on page 5 undefined on input line 283.
+
+
+LaTeX Warning: Reference `eq:pmi' on page 5 undefined on input line 283.
+
+
+LaTeX Warning: Reference `tab:auroc' on page 5 undefined on input line 294.
 
 
 Package natbib Warning: Citation `li2023pope' on page 5 undefined on input line
- 305.
+ 295.
 
 
 Package natbib Warning: Citation `rohrbach2018chair' on page 5 undefined on inp
-ut line 305.
+ut line 295.
 
 
-LaTeX Warning: Reference `tab:auroc' on page 5 undefined on input line 325.
+Package natbib Warning: Citation `liu2024llava15' on page 5 undefined on input 
+line 302.
 
 
-Package natbib Warning: Citation `liu2026selfval' on page 5 undefined on input 
-line 352.
+Package natbib Warning: Citation `leng2024vcd' on page 5 undefined on input lin
+e 304.
 
 
-Package natbib Warning: Citation `favero2024m3id' on page 5 undefined on input 
-line 352.
-
-[5 <../../results/llava15-7b_v4/figures/diag_token_bts.pdf>]
-
-LaTeX Warning: Reference `tab:main' on page 6 undefined on input line 357.
+Package natbib Warning: Citation `goyal2017vqav2' on page 5 undefined on input 
+line 306.
 
 
-LaTeX Warning: Reference `tab:paired' on page 6 undefined on input line 357.
+Package natbib Warning: Citation `li2023pope' on page 5 undefined on input line
+ 312.
 
 
-LaTeX Warning: Reference `prop:binary' on page 6 undefined on input line 399.
+Package natbib Warning: Citation `rohrbach2018chair' on page 5 undefined on inp
+ut line 312.
+
+[5]
+
+LaTeX Warning: Reference `tab:auroc' on page 6 undefined on input line 325.
 
 
-LaTeX Warning: Reference `tab:models' on page 6 undefined on input line 405.
+LaTeX Warning: Reference `fig:diag' on page 6 undefined on input line 325.
+
+
+LaTeX Warning: Reference `fig:token' on page 6 undefined on input line 325.
+
+
+LaTeX Warning: Reference `fig:captionbts' on page 6 undefined on input line 357
+.
+
+
+Package natbib Warning: Citation `liu2026selfval' on page 6 undefined on input 
+line 357.
+
+
+Package natbib Warning: Citation `favero2024m3id' on page 6 undefined on input 
+line 357.
+
+
+LaTeX Warning: Reference `tab:main' on page 6 undefined on input line 362.
+
+
+LaTeX Warning: Reference `tab:paired' on page 6 undefined on input line 362.
+
+
+LaTeX Warning: Reference `prop:binary' on page 6 undefined on input line 411.
+
+
+LaTeX Warning: Reference `fig:flips' on page 6 undefined on input line 413.
+
+
+LaTeX Warning: Reference `tab:models' on page 6 undefined on input line 417.
 
 (../../results/llava15-13b_v4/tables/main_pope.tex)
 
-LaTeX Warning: Reference `tab:chair' on page 6 undefined on input line 418.
-
-[6 <../../results/llava15-7b_v4/figures/diag_bts_hist.pdf> <../../results/llava
-15-7b_v4/figures/diag_bts_over_length.pdf> <../../results/llava15-7b_v4/figures
-/diag_bts_roc.pdf>]
-
-LaTeX Warning: Reference `fig:ablation' on page 7 undefined on input line 446.
+LaTeX Warning: Reference `tab:chair' on page 6 undefined on input line 430.
 
 
-LaTeX Warning: Reference `tab:ablation' on page 7 undefined on input line 446.
-
-(../../results/llava15-7b_v4/tables/ablation_pope.tex
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.23 PAPO (λ
-             =0.0) & random & 0.8654 & 0.8474 & 0.3862 & 30 & 293 & 0.0000 &...
+LaTeX Warning: Reference `fig:ablation' on page 6 undefined on input line 458.
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
+LaTeX Warning: Reference `tab:ablation' on page 6 undefined on input line 458.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.24 PAPO (λ
-             =0.0) + TGSC & random & 0.8654 & 0.8474 & 0.3862 & 30 & 293 & 0...
+(../../results/llava15-7b_v4/tables/ablation_pope.tex)
+
+LaTeX Warning: Reference `tab:tau' on page 6 undefined on input line 470.
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
+LaTeX Warning: Reference `fig:tau' on page 6 undefined on input line 470.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.25 PAPO (λ
-             =0.0) & popular & 0.8488 & 0.8316 & 0.4021 & 69 & 294 & 0.0000 ...
+[6] (../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
+
+LaTeX Warning: Reference `eq:flip' on page 7 undefined on input line 491.
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
+LaTeX Warning: Reference `prop:binary' on page 7 undefined on input line 493.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.26 PAPO (λ
-             =0.0) + TGSC & popular & 0.8488 & 0.8316 & 0.4021 & 69 & 294 & ...
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.27 PAPO (λ
-             =0.0) & adversarial & 0.8321 & 0.8166 & 0.4196 & 110 & 293 & 0....
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.28 PAPO (λ
-             =0.0) + TGSC & adversarial & 0.8321 & 0.8166 & 0.4196 & 110 & 2...
-
-)
-
-LaTeX Warning: Reference `tab:tau' on page 7 undefined on input line 465.
-
-(../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
-
-LaTeX Warning: Reference `eq:flip' on page 7 undefined on input line 485.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active [7 <../../
-results/llava15-7b_v4/figures/ablation_bars.pdf>]
-
-LaTeX Warning: Reference `prop:binary' on page 8 undefined on input line 487.
-
-
-Underfull \vbox (badness 1888) has occurred while \output is active [8]
+[7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../figures/
+fig_flips.pdf>] [8 <../figures/fig_ablation.pdf>]
+Underfull \vbox (badness 7273) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [9]
 No file main.bbl.
-[9 <../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf>] [10 <../../re
-sults/llava15-7b_v4/figures/dec_qualitative_0.pdf>]
+[10] [11 <../figures/qual_success.png (PNG copy)> <../figures/qual_failure.png 
+(PNG copy)>]
 
-LaTeX Warning: Reference `prop:bts' on page 11 undefined on input line 520.
-
-
-Package natbib Warning: Citation `lin1991divergence' on page 11 undefined on in
-put line 522.
+LaTeX Warning: Reference `prop:bts' on page 12 undefined on input line 526.
 
 
-LaTeX Warning: Reference `prop:flip' on page 11 undefined on input line 524.
+Package natbib Warning: Citation `lin1991divergence' on page 12 undefined on in
+put line 528.
 
 
-LaTeX Warning: Reference `prop:binary' on page 11 undefined on input line 524.
+LaTeX Warning: Reference `prop:flip' on page 12 undefined on input line 530.
 
 
-LaTeX Warning: Reference `prop:flip' on page 11 undefined on input line 526.
+LaTeX Warning: Reference `prop:binary' on page 12 undefined on input line 530.
 
 
-LaTeX Warning: Reference `prop:binary' on page 11 undefined on input line 528.
+LaTeX Warning: Reference `prop:flip' on page 12 undefined on input line 532.
 
 
-LaTeX Warning: Reference `eq:flip' on page 11 undefined on input line 528.
+LaTeX Warning: Reference `prop:binary' on page 12 undefined on input line 534.
 
 
-LaTeX Warning: Reference `eq:bts' on page 11 undefined on input line 545.
+LaTeX Warning: Reference `prop:flip' on page 12 undefined on input line 534.
+
+
+LaTeX Warning: Reference `eq:residual' on page 12 undefined on input line 534.
+
+
+LaTeX Warning: Reference `eq:residual' on page 12 undefined on input line 534.
+
+
+LaTeX Warning: Reference `eq:bts' on page 12 undefined on input line 551.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: Reference `tab:tau' on page 12 undefined on input line 609.
+
+
+LaTeX Warning: Reference `tab:tau' on page 12 undefined on input line 609.
 
 (../../results/llava15-7b_v4/tables/pairs_examples.tex)
 
@@ -791,8 +754,10 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 Package natbib Warning: There were undefined citations.
 
-[11] [12 <../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf>]
-(./main.aux)
+[12] [13 <../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf> <..
+/../results/llava15-7b_v4/figures/train_curves_papo_lam0p0.pdf> <../../results/
+llava15-7b_v4/figures/diag_token_bts.pdf> <../../results/llava15-7b_v4/figures/
+dec_tau_sensitivity.pdf>] [14] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -828,7 +793,7 @@ ls/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb
 xlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 urw/times/utmri8a.pfb>
-Output written on main.pdf (12 pages, 1520543 bytes).
+Output written on main.pdf (14 pages, 3784333 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -1080,47 +1045,47 @@ zlibrarycalc.code.tex))
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
 
 Package natbib Warning: Citation `liu2023llava' on page 1 undefined on input li
-ne 48.
+ne 50.
 
 
 Package natbib Warning: Citation `liu2024llava15' on page 1 undefined on input 
-line 48.
+line 50.
 
 
 Package natbib Warning: Citation `rohrbach2018chair' on page 1 undefined on inp
-ut line 48.
+ut line 50.
 
 
 Package natbib Warning: Citation `li2023pope' on page 1 undefined on input line
- 48.
+ 50.
 
 
 Package natbib Warning: Citation `bai2024survey' on page 1 undefined on input l
-ine 48.
+ine 50.
 
 
 Package natbib Warning: Citation `agrawal2018dont' on page 1 undefined on input
- line 50.
-
-
-Package natbib Warning: Citation `leng2024vcd' on page 1 undefined on input lin
-e 50.
+ line 52.
 
 
 Package natbib Warning: Citation `leng2024vcd' on page 1 undefined on input lin
 e 52.
+
+
+Package natbib Warning: Citation `leng2024vcd' on page 1 undefined on input lin
+e 54.
 
 
 Package natbib Warning: Citation `wang2024icd' on page 1 undefined on input lin
-e 52.
+e 54.
 
 
 Package natbib Warning: Citation `favero2024m3id' on page 1 undefined on input 
-line 52.
+line 54.
 
 
 Package natbib Warning: Citation `fang2025cpmi' on page 1 undefined on input li
-ne 52.
+ne 54.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active [1{/var/li
@@ -1129,361 +1094,297 @@ b/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd)
 
 Package natbib Warning: Citation `rohrbach2018chair' on page 2 undefined on inp
-ut line 116.
+ut line 118.
 
 
 Package natbib Warning: Citation `li2023pope' on page 2 undefined on input line
- 116.
+ 118.
 
 
 Package natbib Warning: Citation `wang2023amber' on page 2 undefined on input l
-ine 116.
+ine 118.
 
 
 Package natbib Warning: Citation `guan2024hallusionbench' on page 2 undefined o
-n input line 116.
-
-
-Package natbib Warning: Citation `sun2023llavarlhf' on page 2 undefined on inpu
-t line 116.
-
-
-Package natbib Warning: Citation `bai2024survey' on page 2 undefined on input l
-ine 116.
-
-
-Package natbib Warning: Citation `agrawal2018dont' on page 2 undefined on input
- line 116.
-
-
-Package natbib Warning: Citation `goyal2017vqav2' on page 2 undefined on input 
-line 116.
-
-
-Package natbib Warning: Citation `liu2024lrv' on page 2 undefined on input line
- 118.
+n input line 118.
 
 
 Package natbib Warning: Citation `sun2023llavarlhf' on page 2 undefined on inpu
 t line 118.
 
 
-Package natbib Warning: Citation `yu2024rlhfv' on page 2 undefined on input lin
-e 118.
-
-
-Package natbib Warning: Citation `zhao2023hadpo' on page 2 undefined on input l
+Package natbib Warning: Citation `bai2024survey' on page 2 undefined on input l
 ine 118.
 
 
-Package natbib Warning: Citation `zhou2024povid' on page 2 undefined on input l
-ine 118.
-
-
-Package natbib Warning: Citation `rafailov2023dpo' on page 2 undefined on input
+Package natbib Warning: Citation `agrawal2018dont' on page 2 undefined on input
  line 118.
 
 
-Package natbib Warning: Citation `xie2024vdpo' on page 2 undefined on input lin
-e 118.
-
-
-Package natbib Warning: Citation `ye2026pgpo' on page 2 undefined on input line
- 118.
-
-
-Package natbib Warning: Citation `li2023contrastive' on page 2 undefined on inp
-ut line 120.
-
-
-Package natbib Warning: Citation `leng2024vcd' on page 2 undefined on input lin
-e 120.
-
-
-Package natbib Warning: Citation `wang2024icd' on page 2 undefined on input lin
-e 120.
-
-
-Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
-line 120.
-
-
-Package natbib Warning: Citation `fang2025cpmi' on page 2 undefined on input li
-ne 120.
-
-
-Package natbib Warning: Citation `huang2024opera' on page 2 undefined on input 
-line 120.
-
-
-Package natbib Warning: Citation `chen2024halc' on page 2 undefined on input li
-ne 120.
-
-
-Package natbib Warning: Citation `liu2024pai' on page 2 undefined on input line
- 120.
-
-
-Package natbib Warning: Citation `liu2026selfval' on page 2 undefined on input 
-line 120.
-
-
-Package natbib Warning: Citation `yin2023woodpecker' on page 2 undefined on inp
-ut line 122.
-
-
-Package natbib Warning: Citation `zhou2024lure' on page 2 undefined on input li
-ne 122.
-
-
-Package natbib Warning: Citation `lee2024volcano' on page 2 undefined on input 
-line 122.
-
-
-Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
-line 124.
+Package natbib Warning: Citation `goyal2017vqav2' on page 2 undefined on input 
+line 118.
 
 
 Package natbib Warning: Citation `liu2024lrv' on page 2 undefined on input line
- 135.
+ 120.
 
 
 Package natbib Warning: Citation `sun2023llavarlhf' on page 2 undefined on inpu
-t line 136.
+t line 120.
 
 
 Package natbib Warning: Citation `yu2024rlhfv' on page 2 undefined on input lin
-e 137.
+e 120.
 
 
 Package natbib Warning: Citation `zhao2023hadpo' on page 2 undefined on input l
-ine 138.
+ine 120.
 
 
 Package natbib Warning: Citation `zhou2024povid' on page 2 undefined on input l
-ine 139.
+ine 120.
 
 
-Package natbib Warning: Citation `leng2024vcd' on page 2 undefined on input lin
-e 140.
-
-
-Package natbib Warning: Citation `wang2024icd' on page 2 undefined on input lin
-e 141.
-
-
-Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
-line 142.
-
-
-Package natbib Warning: Citation `fang2025cpmi' on page 2 undefined on input li
-ne 143.
-
-
-Package natbib Warning: Citation `liu2026selfval' on page 2 undefined on input 
-line 144.
+Package natbib Warning: Citation `rafailov2023dpo' on page 2 undefined on input
+ line 120.
 
 
 Package natbib Warning: Citation `xie2024vdpo' on page 2 undefined on input lin
-e 145.
+e 120.
 
 
 Package natbib Warning: Citation `ye2026pgpo' on page 2 undefined on input line
- 146.
+ 120.
+
+
+Package natbib Warning: Citation `li2023contrastive' on page 2 undefined on inp
+ut line 122.
+
+
+Package natbib Warning: Citation `leng2024vcd' on page 2 undefined on input lin
+e 122.
+
+
+Package natbib Warning: Citation `wang2024icd' on page 2 undefined on input lin
+e 122.
+
+
+Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
+line 122.
+
+
+Package natbib Warning: Citation `fang2025cpmi' on page 2 undefined on input li
+ne 122.
 
 
 Package natbib Warning: Citation `huang2024opera' on page 2 undefined on input 
-line 147.
+line 122.
 
 
 Package natbib Warning: Citation `chen2024halc' on page 2 undefined on input li
-ne 148.
+ne 122.
 
 
 Package natbib Warning: Citation `liu2024pai' on page 2 undefined on input line
- 149.
+ 122.
+
+
+Package natbib Warning: Citation `liu2026selfval' on page 2 undefined on input 
+line 122.
 
 
 Package natbib Warning: Citation `yin2023woodpecker' on page 2 undefined on inp
-ut line 150.
+ut line 124.
 
 
 Package natbib Warning: Citation `zhou2024lure' on page 2 undefined on input li
-ne 151.
+ne 124.
 
 
 Package natbib Warning: Citation `lee2024volcano' on page 2 undefined on input 
-line 152.
+line 124.
+
+
+Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
+line 126.
+
+
+Package natbib Warning: Citation `liu2024lrv' on page 2 undefined on input line
+ 137.
+
+
+Package natbib Warning: Citation `sun2023llavarlhf' on page 2 undefined on inpu
+t line 138.
+
+
+Package natbib Warning: Citation `yu2024rlhfv' on page 2 undefined on input lin
+e 139.
+
+
+Package natbib Warning: Citation `zhao2023hadpo' on page 2 undefined on input l
+ine 140.
+
+
+Package natbib Warning: Citation `zhou2024povid' on page 2 undefined on input l
+ine 141.
+
+
+Package natbib Warning: Citation `leng2024vcd' on page 2 undefined on input lin
+e 142.
+
+
+Package natbib Warning: Citation `wang2024icd' on page 2 undefined on input lin
+e 143.
+
+
+Package natbib Warning: Citation `favero2024m3id' on page 2 undefined on input 
+line 144.
+
+
+Package natbib Warning: Citation `fang2025cpmi' on page 2 undefined on input li
+ne 145.
+
+
+Package natbib Warning: Citation `liu2026selfval' on page 2 undefined on input 
+line 146.
+
+
+Package natbib Warning: Citation `xie2024vdpo' on page 2 undefined on input lin
+e 147.
+
+
+Package natbib Warning: Citation `ye2026pgpo' on page 2 undefined on input line
+ 148.
+
+
+Package natbib Warning: Citation `huang2024opera' on page 2 undefined on input 
+line 149.
+
+
+Package natbib Warning: Citation `chen2024halc' on page 2 undefined on input li
+ne 150.
+
+
+Package natbib Warning: Citation `liu2024pai' on page 2 undefined on input line
+ 151.
+
+
+Package natbib Warning: Citation `yin2023woodpecker' on page 2 undefined on inp
+ut line 152.
+
+
+Package natbib Warning: Citation `zhou2024lure' on page 2 undefined on input li
+ne 153.
+
+
+Package natbib Warning: Citation `lee2024volcano' on page 2 undefined on input 
+line 154.
 
 
 Package natbib Warning: Citation `liu2024llava15' on page 2 undefined on input 
-line 165.
+line 167.
 
 [2]
 
 Package natbib Warning: Citation `leng2024vcd' on page 3 undefined on input lin
-e 178.
+e 180.
 
 
 Package natbib Warning: Citation `favero2024m3id' on page 3 undefined on input 
-line 178.
+line 180.
 
 
 Package natbib Warning: Citation `lin1991divergence' on page 3 undefined on inp
-ut line 195.
+ut line 197.
 
-[3]
+
+Underfull \vbox (badness 1028) has occurred while \output is active [3]
 
 Package natbib Warning: Citation `favero2024m3id' on page 4 undefined on input 
-line 208.
+line 210.
 
 
 Package natbib Warning: Citation `hu2022lora' on page 4 undefined on input line
- 210.
+ 212.
 
 
 Package natbib Warning: Citation `rafailov2023dpo' on page 4 undefined on input
- line 223.
+ line 225.
 
 
-Underfull \hbox (badness 1205) in paragraph at lines 225--225
+Underfull \hbox (badness 1205) in paragraph at lines 227--227
 |[]\T1/ptm/b/n/12 (+20) Decoding treat-ment: Trust-Gated Self-
 
 Package natbib Warning: Citation `li2023contrastive' on page 4 undefined on inp
-ut line 237.
+ut line 239.
 
 
 Package natbib Warning: Citation `leng2024vcd' on page 4 undefined on input lin
-e 237.
+e 239.
 
 
 Package natbib Warning: Citation `favero2024m3id' on page 4 undefined on input 
-line 237.
+line 239.
 
-
-Overfull \hbox (6.08627pt too wide) detected at line 245
-[][][][][]
 
 Package natbib Warning: Citation `ho2022cfg' on page 4 undefined on input line 
-248.
-
-
-Package natbib Warning: Citation `li2023pope' on page 4 undefined on input line
- 288.
-
-
-Package natbib Warning: Citation `rohrbach2018chair' on page 4 undefined on inp
-ut line 288.
-
-
-Package natbib Warning: Citation `liu2024llava15' on page 4 undefined on input 
-line 295.
+250.
 
 [4]
 
-Package natbib Warning: Citation `leng2024vcd' on page 5 undefined on input lin
-e 297.
-
-
-Package natbib Warning: Citation `goyal2017vqav2' on page 5 undefined on input 
-line 299.
-
-
 Package natbib Warning: Citation `li2023pope' on page 5 undefined on input line
- 305.
+ 295.
 
 
 Package natbib Warning: Citation `rohrbach2018chair' on page 5 undefined on inp
-ut line 305.
+ut line 295.
 
 
-Package natbib Warning: Citation `liu2026selfval' on page 5 undefined on input 
-line 352.
+Package natbib Warning: Citation `liu2024llava15' on page 5 undefined on input 
+line 302.
 
 
-Package natbib Warning: Citation `favero2024m3id' on page 5 undefined on input 
-line 352.
-
-[5 <../../results/llava15-7b_v4/figures/diag_token_bts.pdf>]
-(../../results/llava15-13b_v4/tables/main_pope.tex) [6 <../../results/llava15-7
-b_v4/figures/diag_bts_hist.pdf> <../../results/llava15-7b_v4/figures/diag_bts_o
-ver_length.pdf> <../../results/llava15-7b_v4/figures/diag_bts_roc.pdf>]
-(../../results/llava15-7b_v4/tables/ablation_pope.tex
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.23 PAPO (λ
-             =0.0) & random & 0.8654 & 0.8474 & 0.3862 & 30 & 293 & 0.0000 &...
+Package natbib Warning: Citation `leng2024vcd' on page 5 undefined on input lin
+e 304.
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.24 PAPO (λ
-             =0.0) + TGSC & random & 0.8654 & 0.8474 & 0.3862 & 30 & 293 & 0...
+Package natbib Warning: Citation `goyal2017vqav2' on page 5 undefined on input 
+line 306.
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.25 PAPO (λ
-             =0.0) & popular & 0.8488 & 0.8316 & 0.4021 & 69 & 294 & 0.0000 ...
+Package natbib Warning: Citation `li2023pope' on page 5 undefined on input line
+ 312.
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.26 PAPO (λ
-             =0.0) + TGSC & popular & 0.8488 & 0.8316 & 0.4021 & 69 & 294 & ...
+Package natbib Warning: Citation `rohrbach2018chair' on page 5 undefined on inp
+ut line 312.
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
+Underfull \vbox (badness 10000) has occurred while \output is active [5]
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.27 PAPO (λ
-             =0.0) & adversarial & 0.8321 & 0.8166 & 0.4196 & 110 & 293 & 0....
+Package natbib Warning: Citation `liu2026selfval' on page 6 undefined on input 
+line 357.
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
+Package natbib Warning: Citation `favero2024m3id' on page 6 undefined on input 
+line 357.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.28 PAPO (λ
-             =0.0) + TGSC & adversarial & 0.8321 & 0.8166 & 0.4196 & 110 & 2...
-
-) (../../results/llava15-7b_v4/tables/dec_tau_sweep.tex) [7 <../../results/llav
-a15-7b_v4/figures/ablation_bars.pdf>]
+(../../results/llava15-13b_v4/tables/main_pope.tex)
+(../../results/llava15-7b_v4/tables/ablation_pope.tex)
+(../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
+Underfull \vbox (badness 1009) has occurred while \output is active [6]
+[7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../figures/
+fig_flips.pdf>]
+Underfull \vbox (badness 1603) has occurred while \output is active
+Underfull \vbox (badness 2573) has occurred while \output is active [8 <../figu
+res/fig_ablation.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active
-Underfull \vbox (badness 10000) has occurred while \output is active [8]
-(./main.bbl [9 <../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf>]
-[10 <../../results/llava15-7b_v4/figures/dec_qualitative_0.pdf>]) [11]
+Underfull \vbox (badness 1655) has occurred while \output is active [9]
+(./main.bbl [10]) [11] [12 <../figures/qual_success.png (PNG copy)> <../figures
+/qual_failure.png (PNG copy)>]
 
-Package natbib Warning: Citation `lin1991divergence' on page 12 undefined on in
-put line 522.
+Package natbib Warning: Citation `lin1991divergence' on page 13 undefined on in
+put line 528.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
@@ -1495,8 +1396,10 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 Package natbib Warning: There were undefined citations.
 
-[12] [13 <../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf>]
-(./main.aux
+[13] [14 <../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf> <..
+/../results/llava15-7b_v4/figures/train_curves_papo_lam0p0.pdf> <../../results/
+llava15-7b_v4/figures/diag_token_bts.pdf> <../../results/llava15-7b_v4/figures/
+dec_tau_sensitivity.pdf>] [15] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -1534,7 +1437,7 @@ ls/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb
 xlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 urw/times/utmri8a.pfb>
-Output written on main.pdf (13 pages, 1533475 bytes).
+Output written on main.pdf (15 pages, 3797296 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -1785,88 +1688,23 @@ Underfull \vbox (badness 10000) has occurred while \output is active [1{/var/li
 b/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts
 /enc/dvips/base/8r.enc}]
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [2] [3]
-Underfull \hbox (badness 1205) in paragraph at lines 225--225
+Underfull \hbox (badness 1205) in paragraph at lines 227--227
 |[]\T1/ptm/b/n/12 (+20) Decoding treat-ment: Trust-Gated Self-
-
-Overfull \hbox (6.08627pt too wide) detected at line 245
-[][][][][]
-[4] [5 <../../results/llava15-7b_v4/figures/diag_token_bts.pdf>]
-(../../results/llava15-13b_v4/tables/main_pope.tex) [6 <../../results/llava15-7
-b_v4/figures/diag_bts_hist.pdf> <../../results/llava15-7b_v4/figures/diag_bts_o
-ver_length.pdf> <../../results/llava15-7b_v4/figures/diag_bts_roc.pdf>]
-(../../results/llava15-7b_v4/tables/ablation_pope.tex
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.23 PAPO (λ
-             =0.0) & random & 0.8654 & 0.8474 & 0.3862 & 30 & 293 & 0.0000 &...
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.24 PAPO (λ
-             =0.0) + TGSC & random & 0.8654 & 0.8474 & 0.3862 & 30 & 293 & 0...
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.25 PAPO (λ
-             =0.0) & popular & 0.8488 & 0.8316 & 0.4021 & 69 & 294 & 0.0000 ...
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.26 PAPO (λ
-             =0.0) + TGSC & popular & 0.8488 & 0.8316 & 0.4021 & 69 & 294 & ...
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.27 PAPO (λ
-             =0.0) & adversarial & 0.8321 & 0.8166 & 0.4196 & 110 & 293 & 0....
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.28 PAPO (λ
-             =0.0) + TGSC & adversarial & 0.8321 & 0.8166 & 0.4196 & 110 & 2...
-
-) (../../results/llava15-7b_v4/tables/dec_tau_sweep.tex) [7 <../../results/llav
-a15-7b_v4/figures/ablation_bars.pdf>]
+[4]
+Underfull \vbox (badness 10000) has occurred while \output is active [5]
+(../../results/llava15-13b_v4/tables/main_pope.tex)
+(../../results/llava15-7b_v4/tables/ablation_pope.tex)
+(../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
+Underfull \vbox (badness 1009) has occurred while \output is active [6]
+[7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../figures/
+fig_flips.pdf>]
+Underfull \vbox (badness 1603) has occurred while \output is active
+Underfull \vbox (badness 2573) has occurred while \output is active [8 <../figu
+res/fig_ablation.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active
-Underfull \vbox (badness 10000) has occurred while \output is active [8]
-(./main.bbl [9 <../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf>]
-[10 <../../results/llava15-7b_v4/figures/dec_qualitative_0.pdf>]) [11]
+Underfull \vbox (badness 1655) has occurred while \output is active [9]
+(./main.bbl [10]) [11] [12 <../figures/qual_success.png (PNG copy)> <../figures
+/qual_failure.png (PNG copy)>]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
@@ -1874,8 +1712,10 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[12] [13 <../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf>]
-(./main.aux) )
+[13] [14 <../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf> <..
+/../results/llava15-7b_v4/figures/train_curves_papo_lam0p0.pdf> <../../results/
+llava15-7b_v4/figures/diag_token_bts.pdf> <../../results/llava15-7b_v4/figures/
+dec_tau_sensitivity.pdf>] [15] (./main.aux) )
 (see the transcript file for additional information)</usr/share/texlive/texmf-d
 ist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/texlive/texmf-dist/font
@@ -1899,7 +1739,7 @@ ls/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb
 xlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 urw/times/utmri8a.pfb>
-Output written on main.pdf (13 pages, 1537389 bytes).
+Output written on main.pdf (15 pages, 3801271 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -1910,18 +1750,5 @@ Latexmk: Using bibtex to make bibliography file(s).
   ===Source file 'main.bbl' for 'pdflatex'
 Latexmk: Found bibliography file(s):
   ./references.bib
-Latexmk: Summary of warnings from last run of *latex:
-  =====Latex reported missing or unavailable character(s).
-=====See log file for details.
-Latexmk: ====Undefined refs and citations with line #s in .tex file:
-  ! LaTeX Error: Unicode character λ (U+03BB)
-  ! LaTeX Error: Unicode character λ (U+03BB)
-  ! LaTeX Error: Unicode character λ (U+03BB)
-  ! LaTeX Error: Unicode character λ (U+03BB)
-  ! LaTeX Error: Unicode character λ (U+03BB)
-  ! LaTeX Error: Unicode character λ (U+03BB)
-Latexmk: Errors, in force_mode: so I tried finishing targets
-Collected error summary (may duplicate other messages):
-  pdflatex: Command for 'pdflatex' gave return code 1
-      Refer to 'main.log' and/or above output for details
+Latexmk: All targets (main.pdf) are up-to-date
 

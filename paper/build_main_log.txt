@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 15:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 15:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -715,6 +715,8 @@ File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \c@proposition=\count339
 \c@definition=\count340
 )
+   defining Unicode char U+03BB (decimal 955)
+
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
@@ -831,7 +833,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip85
 )
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 41
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 43
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1ptm.fd
@@ -844,24 +846,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -925,13 +927,13 @@ Package caption Info: End \AtBeginDocument code.
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen334
 \MT@vwid@rightmargin=\dimen335
-LaTeX Info: Redefining \microtypecontext on input line 41.
-Package microtype Info: Applying patch `item' on input line 41.
-Package microtype Info: Applying patch `toc' on input line 41.
-Package microtype Info: Applying patch `eqnum' on input line 41.
-Package microtype Info: Applying patch `footnote' on input line 41.
-Package microtype Info: Applying patch `verbatim' on input line 41.
-LaTeX Info: Redefining \microtypesetup on input line 41.
+LaTeX Info: Redefining \microtypecontext on input line 43.
+Package microtype Info: Applying patch `item' on input line 43.
+Package microtype Info: Applying patch `toc' on input line 43.
+Package microtype Info: Applying patch `eqnum' on input line 43.
+Package microtype Info: Applying patch `footnote' on input line 43.
+Package microtype Info: Applying patch `verbatim' on input line 43.
+LaTeX Info: Redefining \microtypesetup on input line 43.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -946,13 +948,13 @@ Package microtype Info: No adjustment of character kerning.
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 41.
+Package hyperref Info: Link coloring OFF on input line 43.
  (./main.out)
 (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 42
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 44
 .
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
@@ -966,7 +968,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 44.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -975,7 +977,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 44.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -992,201 +994,125 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 ]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-04.
+06.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [2] [3]
-Underfull \hbox (badness 1205) in paragraph at lines 225--225
+Underfull \hbox (badness 1205) in paragraph at lines 227--227
 |[]\T1/ptm/b/n/12 (+20) Decoding treat-ment: Trust-Gated Self-
  []
 
-
-Overfull \hbox (6.08627pt too wide) detected at line 245
-[][][][][]
- []
-
 [4]
-<../../results/llava15-7b_v4/figures/diag_token_bts.pdf, id=319, 1264.61179pt x
- 193.84152pt>
-File: ../../results/llava15-7b_v4/figures/diag_token_bts.pdf Graphic file (type
- pdf)
-<use ../../results/llava15-7b_v4/figures/diag_token_bts.pdf>
-Package pdftex.def Info: ../../results/llava15-7b_v4/figures/diag_token_bts.pdf
-  used on input line 320.
-(pdftex.def)             Requested size: 243.91125pt x 37.38632pt.
-<../../results/llava15-7b_v4/figures/diag_bts_hist.pdf, id=321, 317.81862pt x 2
-09.28929pt>
-File: ../../results/llava15-7b_v4/figures/diag_bts_hist.pdf Graphic file (type 
-pdf)
-<use ../../results/llava15-7b_v4/figures/diag_bts_hist.pdf>
-Package pdftex.def Info: ../../results/llava15-7b_v4/figures/diag_bts_hist.pdf 
- used on input line 345.
-(pdftex.def)             Requested size: 161.8885pt x 106.60518pt.
-<../../results/llava15-7b_v4/figures/diag_bts_over_length.pdf, id=322, 354.0098
-pt x 208.48201pt>
-File: ../../results/llava15-7b_v4/figures/diag_bts_over_length.pdf Graphic file
- (type pdf)
-<use ../../results/llava15-7b_v4/figures/diag_bts_over_length.pdf>
-Package pdftex.def Info: ../../results/llava15-7b_v4/figures/diag_bts_over_leng
-th.pdf  used on input line 346.
-(pdftex.def)             Requested size: 161.8885pt x 95.3398pt.
-<../../results/llava15-7b_v4/figures/diag_bts_roc.pdf, id=323, 252.8318pt x 238
-.1973pt>
-File: ../../results/llava15-7b_v4/figures/diag_bts_roc.pdf Graphic file (type p
-df)
-<use ../../results/llava15-7b_v4/figures/diag_bts_roc.pdf>
-Package pdftex.def Info: ../../results/llava15-7b_v4/figures/diag_bts_roc.pdf  
-used on input line 347.
-(pdftex.def)             Requested size: 161.8885pt x 152.51843pt.
- [5 <../../results/llava15-7b_v4/figures/diag_token_bts.pdf>]
-(../../results/llava15-13b_v4/tables/main_pope.tex) [6 <../../results/llava15-7
-b_v4/figures/diag_bts_hist.pdf> <../../results/llava15-7b_v4/figures/diag_bts_o
-ver_length.pdf> <../../results/llava15-7b_v4/figures/diag_bts_roc.pdf>]
-<../../results/llava15-7b_v4/figures/ablation_bars.pdf, id=400, 426.33939pt x 2
-22.68001pt>
-File: ../../results/llava15-7b_v4/figures/ablation_bars.pdf Graphic file (type 
-pdf)
-<use ../../results/llava15-7b_v4/figures/ablation_bars.pdf>
-Package pdftex.def Info: ../../results/llava15-7b_v4/figures/ablation_bars.pdf 
- used on input line 441.
-(pdftex.def)             Requested size: 243.91125pt x 127.39781pt.
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-(../../results/llava15-7b_v4/tables/ablation_pope.tex
+ [5]
+<../figures/fig_detection.pdf, id=349, 491.32169pt x 126.23097pt>
+File: ../figures/fig_detection.pdf Graphic file (type pdf)
+<use ../figures/fig_detection.pdf>
+Package pdftex.def Info: ../figures/fig_detection.pdf  used on input line 345.
+(pdftex.def)             Requested size: 505.89pt x 129.97504pt.
+<../figures/fig_caption_bts.pdf, id=350, 224.64426pt x 133.59097pt>
+File: ../figures/fig_caption_bts.pdf Graphic file (type pdf)
+<use ../figures/fig_caption_bts.pdf>
+Package pdftex.def Info: ../figures/fig_caption_bts.pdf  used on input line 352
+.
+(pdftex.def)             Requested size: 243.91125pt x 145.04865pt.
+<../figures/fig_flips.pdf, id=356, 231.85559pt x 133.58282pt>
+File: ../figures/fig_flips.pdf Graphic file (type pdf)
+<use ../figures/fig_flips.pdf>
+Package pdftex.def Info: ../figures/fig_flips.pdf  used on input line 406.
+(pdftex.def)             Requested size: 243.91125pt x 140.53514pt.
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
+(../../results/llava15-13b_v4/tables/main_pope.tex)
+<../figures/fig_ablation.pdf, id=361, 224.5853pt x 136.877pt>
+File: ../figures/fig_ablation.pdf Graphic file (type pdf)
+<use ../figures/fig_ablation.pdf>
+Package pdftex.def Info: ../figures/fig_ablation.pdf  used on input line 453.
+(pdftex.def)             Requested size: 243.91125pt x 148.6583pt.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.23 PAPO (λ
-             =0.0) & random & 0.8654 & 0.8474 & 0.3862 & 30 & 293 & 0.0000 &...
+(../../results/llava15-7b_v4/tables/ablation_pope.tex)
+(../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
+<../figures/qual_success.png, id=366, 2572.61125pt x 1352.05125pt>
+File: ../figures/qual_success.png Graphic file (type png)
+<use ../figures/qual_success.png>
+Package pdftex.def Info: ../figures/qual_success.png  used on input line 482.
+(pdftex.def)             Requested size: 455.2979pt x 239.27386pt.
+<../figures/qual_failure.png, id=367, 2655.9225pt x 1352.05125pt>
+File: ../figures/qual_failure.png Graphic file (type png)
+<use ../figures/qual_failure.png>
+Package pdftex.def Info: ../figures/qual_failure.png  used on input line 483.
+(pdftex.def)             Requested size: 455.2979pt x 231.76431pt.
 
-You may provide a definition with
-\DeclareUnicodeCharacter 
+Underfull \vbox (badness 1009) has occurred while \output is active []
+
+ [6]
+[7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../figures/
+fig_flips.pdf>]
+Underfull \vbox (badness 1603) has occurred while \output is active []
 
 
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
+Underfull \vbox (badness 2573) has occurred while \output is active []
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.24 PAPO (λ
-             =0.0) + TGSC & random & 0.8654 & 0.8474 & 0.3862 & 30 & 293 & 0...
-
-You may provide a definition with
-\DeclareUnicodeCharacter 
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.25 PAPO (λ
-             =0.0) & popular & 0.8488 & 0.8316 & 0.4021 & 69 & 294 & 0.0000 ...
-
-You may provide a definition with
-\DeclareUnicodeCharacter 
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.26 PAPO (λ
-             =0.0) + TGSC & popular & 0.8488 & 0.8316 & 0.4021 & 69 & 294 & ...
-
-You may provide a definition with
-\DeclareUnicodeCharacter 
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.27 PAPO (λ
-             =0.0) & adversarial & 0.8321 & 0.8166 & 0.4196 & 110 & 293 & 0....
-
-You may provide a definition with
-\DeclareUnicodeCharacter 
-
-
-! LaTeX Error: Unicode character λ (U+03BB)
-               not set up for use with LaTeX.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.28 PAPO (λ
-             =0.0) + TGSC & adversarial & 0.8321 & 0.8166 & 0.4196 & 110 & 2...
-
-You may provide a definition with
-\DeclareUnicodeCharacter 
-
-)
-<../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf, id=403, 339.6214p
-t x 222.31752pt>
-File: ../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf Graphic file 
-(type pdf)
-<use ../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf>
-Package pdftex.def Info: ../../results/llava15-7b_v4/figures/dec_tau_sensitivit
-y.pdf  used on input line 460.
-(pdftex.def)             Requested size: 243.91125pt x 159.6682pt.
- (../../results/llava15-7b_v4/tables/dec_tau_sweep.tex)
-<../../results/llava15-7b_v4/figures/dec_qualitative_0.pdf, id=405, 622.59665pt
- x 328.22249pt>
-File: ../../results/llava15-7b_v4/figures/dec_qualitative_0.pdf Graphic file (t
-ype pdf)
-<use ../../results/llava15-7b_v4/figures/dec_qualitative_0.pdf>
-Package pdftex.def Info: ../../results/llava15-7b_v4/figures/dec_qualitative_0.
-pdf  used on input line 477.
-(pdftex.def)             Requested size: 455.2979pt x 240.0211pt.
- [7 <../../results/llava15-7b_v4/figures/ablation_bars.pdf>]
+ [8 <../figures/fig_ablation.pdf>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 1655) has occurred while \output is active []
 
- [8]
-(./main.bbl [9 <../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf>]
-[10 <../../results/llava15-7b_v4/figures/dec_qualitative_0.pdf>]) [11
+ [9]
+(./main.bbl [10]) [11
 
-]
-<../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf, id=501, 859.
+] [12 <../figures/qual_success.png (PNG copy)> <../figures/qual_failure.png (PN
+G copy)>]
+<../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf, id=483, 859.
 99045pt x 194.02802pt>
 File: ../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf Graphic 
 file (type pdf)
 <use ../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf>
 Package pdftex.def Info: ../../results/llava15-7b_v4/figures/train_curves_papo_
-lam1p0.pdf  used on input line 581.
+lam1p0.pdf  used on input line 587.
 (pdftex.def)             Requested size: 404.71353pt x 91.3116pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+<../../results/llava15-7b_v4/figures/train_curves_papo_lam0p0.pdf, id=484, 859.
+99045pt x 194.02802pt>
+File: ../../results/llava15-7b_v4/figures/train_curves_papo_lam0p0.pdf Graphic 
+file (type pdf)
+<use ../../results/llava15-7b_v4/figures/train_curves_papo_lam0p0.pdf>
+Package pdftex.def Info: ../../results/llava15-7b_v4/figures/train_curves_papo_
+lam0p0.pdf  used on input line 594.
+(pdftex.def)             Requested size: 404.71353pt x 91.3116pt.
+<../../results/llava15-7b_v4/figures/diag_token_bts.pdf, id=485, 1264.61179pt x
+ 193.84152pt>
+File: ../../results/llava15-7b_v4/figures/diag_token_bts.pdf Graphic file (type
+ pdf)
+<use ../../results/llava15-7b_v4/figures/diag_token_bts.pdf>
+Package pdftex.def Info: ../../results/llava15-7b_v4/figures/diag_token_bts.pdf
+  used on input line 601.
+(pdftex.def)             Requested size: 505.89pt x 77.5441pt.
+<../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf, id=486, 339.6214p
+t x 222.31752pt>
+File: ../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf Graphic file 
+(type pdf)
+<use ../../results/llava15-7b_v4/figures/dec_tau_sensitivity.pdf>
+Package pdftex.def Info: ../../results/llava15-7b_v4/figures/dec_tau_sensitivit
+y.pdf  used on input line 608.
+(pdftex.def)             Requested size: 278.24104pt x 182.14888pt.
 (../../results/llava15-7b_v4/tables/pairs_examples.tex)
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[12
+[13
 
 
-] [13 <../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf>]
-(./main.aux)
+
+] [14 <../../results/llava15-7b_v4/figures/train_curves_papo_lam1p0.pdf> <../..
+/results/llava15-7b_v4/figures/train_curves_papo_lam0p0.pdf> <../../results/lla
+va15-7b_v4/figures/diag_token_bts.pdf> <../../results/llava15-7b_v4/figures/dec
+_tau_sensitivity.pdf>] [15] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1195,13 +1121,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 722AB3100CC2D8EF747203820A86B6EA;4015.
  ) 
 Here is how much of TeX's memory you used:
- 29464 strings out of 469438
- 537622 string characters out of 5468410
- 1013495 words of memory out of 5000000
- 57079 multiletter control sequences out of 15000+600000
- 700198 words of font info for 357 fonts, out of 8000000 for 9000
+ 29491 strings out of 469438
+ 537564 string characters out of 5468410
+ 1030279 words of memory out of 5000000
+ 57100 multiletter control sequences out of 15000+600000
+ 699910 words of font info for 357 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 99i,19n,131p,1673b,830s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,19n,131p,1684b,830s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/
 share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
@@ -1224,10 +1150,10 @@ s/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts
 mes/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (13 pages, 1537389 bytes).
+Output written on main.pdf (15 pages, 3801271 bytes).
 PDF statistics:
- 660 PDF objects out of 1000 (max. 8388607)
- 548 compressed objects within 6 object streams
- 150 named destinations out of 1000 (max. 500000)
- 69885 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 684 PDF objects out of 1000 (max. 8388607)
+ 565 compressed objects within 6 object streams
+ 156 named destinations out of 1000 (max. 500000)
+ 69895 words of extra memory for PDF output out of 74296 (max. 10000000)
 
