@@ -193,5 +193,9 @@
   "sync_every_min": 30,
   "status": "done",
   "finished_at": "2026-11-08 20:11:28"
+ },
+ "figures_papo_lam1p0": {
+  "status": "done",
+  "finished_at": "2026-11-08 20:11:31"
  }
 }
