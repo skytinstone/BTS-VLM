@@ -362,6 +362,8 @@ Package natbib Warning: Citation `goyal2017vqav2' on page 2 undefined on input
 line 119.
 
 
+Underfull \vbox (badness 7012) has occurred while \output is active
+
 Package natbib Warning: Citation `liu2024lrv' on page 2 undefined on input line
  121.
 
@@ -453,19 +455,19 @@ ne 123.
 Package natbib Warning: Citation `yin2025mirage' on page 2 undefined on input l
 ine 125.
 
+[2]
 
-Package natbib Warning: Citation `yin2023woodpecker' on page 2 undefined on inp
+Package natbib Warning: Citation `yin2023woodpecker' on page 3 undefined on inp
 ut line 127.
 
 
-Package natbib Warning: Citation `zhou2024lure' on page 2 undefined on input li
+Package natbib Warning: Citation `zhou2024lure' on page 3 undefined on input li
 ne 127.
 
 
-Package natbib Warning: Citation `lee2024volcano' on page 2 undefined on input 
+Package natbib Warning: Citation `lee2024volcano' on page 3 undefined on input 
 line 127.
 
-[2]
 
 Package natbib Warning: Citation `favero2024m3id' on page 3 undefined on input 
 line 129.
@@ -588,6 +590,8 @@ Package natbib Warning: Citation `liu2024llava15' on page 3 undefined on input
 line 175.
 
 
+Underfull \vbox (badness 10000) has occurred while \output is active
+
 LaTeX Warning: Reference `tab:notation' on page 3 undefined on input line 180.
 
 
@@ -602,13 +606,19 @@ Package natbib Warning: Citation `favero2024m3id' on page 3 undefined on input
 line 188.
 
 
-Package natbib Warning: Citation `lin1991divergence' on page 3 undefined on inp
+Underfull \hbox (badness 1259) in paragraph at lines 191--191
+|[]\T1/ptm/b/n/14.4 (+20) Diagnosing and Cor-rect-ing Blind
+[3]
+
+Package natbib Warning: Citation `lin1991divergence' on page 4 undefined on inp
 ut line 205.
 
-[3]
 
 LaTeX Warning: Reference `app:proof' on page 4 undefined on input line 213.
 
+
+Underfull \hbox (badness 2229) in paragraph at lines 215--215
+|[]\T1/ptm/b/n/12 (+20) Training-time cor-rec-tion: Prior-Aware
 
 Package natbib Warning: Citation `favero2024m3id' on page 4 undefined on input 
 line 218.
@@ -631,10 +641,9 @@ Package natbib Warning: Citation `rafailov2023dpo' on page 4 undefined on input
 LaTeX Warning: Reference `fig:train' on page 4 undefined on input line 233.
 
 
-Underfull \hbox (badness 1205) in paragraph at lines 235--235
-|[]\T1/ptm/b/n/12 (+20) Decoding treat-ment: Trust-Gated Self-
-
-Underfull \vbox (badness 10000) has occurred while \output is active [4]
+Underfull \hbox (badness 1122) in paragraph at lines 235--235
+|[]\T1/ptm/b/n/12 (+20) Decoding-time cor-rec-tion: Trust-Gated
+[4]
 
 Package natbib Warning: Citation `li2023contrastive' on page 5 undefined on inp
 ut line 247.
@@ -701,6 +710,9 @@ Package natbib Warning: Citation `li2023pope' on page 6 undefined on input line
 Package natbib Warning: Citation `rohrbach2018chair' on page 6 undefined on inp
 ut line 320.
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 330--330
+|[]\T1/ptm/b/n/12 (+20) Detecting wrong an-swers from the
 
 LaTeX Warning: Reference `tab:auroc' on page 6 undefined on input line 333.
 
@@ -794,17 +806,21 @@ ine 546.
 LaTeX Warning: Text page 10 contains only floats.
 
 
-Overfull \vbox (14.18332pt too high) has occurred while \output is active
+Overfull \vbox (20.85748pt too high) has occurred while \output is active
 
 LaTeX Warning: Text page 10 contains only floats.
 
 
-Overfull \vbox (14.18332pt too high) has occurred while \output is active
-[10 <../figures/qual_success.png (PNG copy)> <../figures/qual_failure.png (PNG 
+Overfull \vbox (20.85748pt too high) has occurred while \output is active
+Overfull \vbox (2.85753pt too high) has occurred while \output is active
+[10 <../figures/qual_success.png (PNG copy)> <../figures/qual_neutral.png (PNG 
 copy)>]
 
 LaTeX Warning: Reference `fig:train' on page 11 undefined on input line 548.
 
+
+Underfull \hbox (badness 1215) in paragraph at lines 570--571
+\T1/ptm/m/n/10 (+20) ta-bles and fig-ures are com-puted will be re-leased in a
 No file main.bbl.
 [11]
 
@@ -881,7 +897,7 @@ texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 ri8a.pfb>
-Output written on main.pdf (14 pages, 2458487 bytes).
+Output written on main.pdf (14 pages, 2232794 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -1321,7 +1337,8 @@ ne 127.
 Package natbib Warning: Citation `lee2024volcano' on page 2 undefined on input 
 line 127.
 
-[2]
+
+Underfull \vbox (badness 10000) has occurred while \output is active [2]
 
 Package natbib Warning: Citation `favero2024m3id' on page 3 undefined on input 
 line 129.
@@ -1435,6 +1452,8 @@ Package natbib Warning: Citation `liu2024llava15' on page 3 undefined on input
 line 175.
 
 
+Underfull \vbox (badness 10000) has occurred while \output is active
+
 Package natbib Warning: Citation `leng2024vcd' on page 3 undefined on input lin
 e 188.
 
@@ -1443,10 +1462,16 @@ Package natbib Warning: Citation `favero2024m3id' on page 3 undefined on input
 line 188.
 
 
-Package natbib Warning: Citation `lin1991divergence' on page 3 undefined on inp
+Underfull \hbox (badness 1259) in paragraph at lines 191--191
+|[]\T1/ptm/b/n/14.4 (+20) Diagnosing and Cor-rect-ing Blind
+[3]
+
+Package natbib Warning: Citation `lin1991divergence' on page 4 undefined on inp
 ut line 205.
 
-[3]
+
+Underfull \hbox (badness 2229) in paragraph at lines 215--215
+|[]\T1/ptm/b/n/12 (+20) Training-time cor-rec-tion: Prior-Aware
 
 Package natbib Warning: Citation `favero2024m3id' on page 4 undefined on input 
 line 218.
@@ -1460,10 +1485,9 @@ Package natbib Warning: Citation `rafailov2023dpo' on page 4 undefined on input
  line 233.
 
 
-Underfull \hbox (badness 1205) in paragraph at lines 235--235
-|[]\T1/ptm/b/n/12 (+20) Decoding treat-ment: Trust-Gated Self-
-
-Underfull \vbox (badness 10000) has occurred while \output is active [4]
+Underfull \hbox (badness 1122) in paragraph at lines 235--235
+|[]\T1/ptm/b/n/12 (+20) Decoding-time cor-rec-tion: Trust-Gated
+[4]
 
 Package natbib Warning: Citation `li2023contrastive' on page 5 undefined on inp
 ut line 247.
@@ -1510,6 +1534,9 @@ Package natbib Warning: Citation `rohrbach2018chair' on page 6 undefined on inp
 ut line 320.
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 330--330
+|[]\T1/ptm/b/n/12 (+20) Detecting wrong an-swers from the
+
 Package natbib Warning: Citation `liu2026selfval' on page 6 undefined on input 
 line 365.
 
@@ -1537,14 +1564,18 @@ ine 546.
 LaTeX Warning: Text page 10 contains only floats.
 
 
-Overfull \vbox (14.18332pt too high) has occurred while \output is active
+Overfull \vbox (20.85748pt too high) has occurred while \output is active
 
 LaTeX Warning: Text page 10 contains only floats.
 
 
-Overfull \vbox (14.18332pt too high) has occurred while \output is active
-[10 <../figures/qual_success.png (PNG copy)> <../figures/qual_failure.png (PNG 
-copy)>] (./main.bbl
+Overfull \vbox (20.85748pt too high) has occurred while \output is active
+Overfull \vbox (2.85753pt too high) has occurred while \output is active
+[10 <../figures/qual_success.png (PNG copy)> <../figures/qual_neutral.png (PNG 
+copy)>]
+Underfull \hbox (badness 1215) in paragraph at lines 570--571
+\T1/ptm/m/n/10 (+20) ta-bles and fig-ures are com-puted will be re-leased in a
+(./main.bbl
 Underfull \hbox (badness 2096) in paragraph at lines 23--28
 \T1/ptm/m/n/9 (+20) be-fore an-swer-ing: Mit-i-gat-ing hal-lu-ci-na-tions in LV
 LMs
@@ -1598,12 +1629,11 @@ texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 ri8a.pfb>
-Output written on main.pdf (16 pages, 2473383 bytes).
+Output written on main.pdf (16 pages, 2247744 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
 Latexmk: Examining 'main.log'
-Latexmk: Found input bbl file 'main.bbl'
 Latexmk: Found input bbl file 'main.bbl'
 Latexmk: References changed.
 Latexmk: References changed.
@@ -1850,25 +1880,38 @@ zlibrarycalc.code.tex))
 Underfull \vbox (badness 10000) has occurred while \output is active [1{/var/li
 b/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts
 /enc/dvips/base/8r.enc}]
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [2] [3]
-Underfull \hbox (badness 1205) in paragraph at lines 235--235
-|[]\T1/ptm/b/n/12 (+20) Decoding treat-ment: Trust-Gated Self-
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd)
+Underfull \vbox (badness 10000) has occurred while \output is active [2]
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 1259) in paragraph at lines 191--191
+|[]\T1/ptm/b/n/14.4 (+20) Diagnosing and Cor-rect-ing Blind
+[3]
+Underfull \hbox (badness 2229) in paragraph at lines 215--215
+|[]\T1/ptm/b/n/12 (+20) Training-time cor-rec-tion: Prior-Aware
 
-Underfull \vbox (badness 10000) has occurred while \output is active [4]
-[5] [6] [7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../
-figures/fig_flips.pdf>] [8 <../figures/fig_ablation.pdf>] [9]
+Underfull \hbox (badness 1122) in paragraph at lines 235--235
+|[]\T1/ptm/b/n/12 (+20) Decoding-time cor-rec-tion: Trust-Gated
+[4] [5]
+Underfull \hbox (badness 10000) in paragraph at lines 330--330
+|[]\T1/ptm/b/n/12 (+20) Detecting wrong an-swers from the
+[6] [7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../figu
+res/fig_flips.pdf>] [8 <../figures/fig_ablation.pdf>] [9]
 
 LaTeX Warning: Text page 10 contains only floats.
 
 
-Overfull \vbox (14.18332pt too high) has occurred while \output is active
+Overfull \vbox (20.85748pt too high) has occurred while \output is active
 
 LaTeX Warning: Text page 10 contains only floats.
 
 
-Overfull \vbox (14.18332pt too high) has occurred while \output is active
-[10 <../figures/qual_success.png (PNG copy)> <../figures/qual_failure.png (PNG 
-copy)>] (./main.bbl
+Overfull \vbox (20.85748pt too high) has occurred while \output is active
+Overfull \vbox (2.85753pt too high) has occurred while \output is active
+[10 <../figures/qual_success.png (PNG copy)> <../figures/qual_neutral.png (PNG 
+copy)>]
+Underfull \hbox (badness 1215) in paragraph at lines 570--571
+\T1/ptm/m/n/10 (+20) ta-bles and fig-ures are com-puted will be re-leased in a
+(./main.bbl
 Underfull \hbox (badness 2096) in paragraph at lines 23--28
 \T1/ptm/m/n/9 (+20) be-fore an-swer-ing: Mit-i-gat-ing hal-lu-ci-na-tions in LV
 LMs
@@ -1899,12 +1942,11 @@ texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 ri8a.pfb>
-Output written on main.pdf (16 pages, 2478339 bytes).
+Output written on main.pdf (16 pages, 2252666 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
 Latexmk: Examining 'main.log'
-Latexmk: Found input bbl file 'main.bbl'
 Latexmk: Found input bbl file 'main.bbl'
 Latexmk: Log file says output to 'main.pdf'
 Latexmk: Using bibtex to make bibliography file(s).

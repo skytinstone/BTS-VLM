@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 17:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 17:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1001,16 +1001,32 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [2] [3]
-Underfull \hbox (badness 1205) in paragraph at lines 235--235
-|[]\T1/ptm/b/n/12 (+20) Decoding treat-ment: Trust-Gated Self-
+)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [2]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \hbox (badness 1259) in paragraph at lines 191--191
+|[]\T1/ptm/b/n/14.4 (+20) Diagnosing and Cor-rect-ing Blind
+ []
+
+[3]
+Underfull \hbox (badness 2229) in paragraph at lines 215--215
+|[]\T1/ptm/b/n/12 (+20) Training-time cor-rec-tion: Prior-Aware
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \hbox (badness 1122) in paragraph at lines 235--235
+|[]\T1/ptm/b/n/12 (+20) Decoding-time cor-rec-tion: Trust-Gated
+ []
 
- [4]
-[5]
+[4] [5]
+Underfull \hbox (badness 10000) in paragraph at lines 330--330
+|[]\T1/ptm/b/n/12 (+20) Detecting wrong an-swers from the
+ []
+
 <../figures/fig_detection.pdf, id=365, 491.32169pt x 126.23097pt>
 File: ../figures/fig_detection.pdf Graphic file (type pdf)
 <use ../figures/fig_detection.pdf>
@@ -1027,8 +1043,8 @@ File: ../figures/fig_flips.pdf Graphic file (type pdf)
 <use ../figures/fig_flips.pdf>
 Package pdftex.def Info: ../figures/fig_flips.pdf  used on input line 414.
 (pdftex.def)             Requested size: 243.91125pt x 140.53514pt.
- [6] [7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../fig
-ures/fig_flips.pdf>]
+[6] [7 <../figures/fig_detection.pdf> <../figures/fig_caption_bts.pdf> <../figu
+res/fig_flips.pdf>]
 <../figures/fig_ablation.pdf, id=433, 224.5853pt x 136.877pt>
 File: ../figures/fig_ablation.pdf Graphic file (type pdf)
 <use ../figures/fig_ablation.pdf>
@@ -1040,28 +1056,36 @@ File: ../figures/qual_success.png Graphic file (type png)
 <use ../figures/qual_success.png>
 Package pdftex.def Info: ../figures/qual_success.png  used on input line 534.
 (pdftex.def)             Requested size: 505.89pt x 183.2452pt.
-<../figures/qual_failure.png, id=472, 2167.09625pt x 757.83125pt>
-File: ../figures/qual_failure.png Graphic file (type png)
-<use ../figures/qual_failure.png>
-Package pdftex.def Info: ../figures/qual_failure.png  used on input line 535.
-(pdftex.def)             Requested size: 505.89pt x 176.91089pt.
+<../figures/qual_neutral.png, id=472, 2104.86375pt x 763.85374pt>
+File: ../figures/qual_neutral.png Graphic file (type png)
+<use ../figures/qual_neutral.png>
+Package pdftex.def Info: ../figures/qual_neutral.png  used on input line 535.
+(pdftex.def)             Requested size: 505.89pt x 183.58505pt.
  [9]
 
 LaTeX Warning: Text page 10 contains only floats.
 
 
-Overfull \vbox (14.18332pt too high) has occurred while \output is active []
+Overfull \vbox (20.85748pt too high) has occurred while \output is active []
 
 
 
 LaTeX Warning: Text page 10 contains only floats.
 
 
-Overfull \vbox (14.18332pt too high) has occurred while \output is active []
+Overfull \vbox (20.85748pt too high) has occurred while \output is active []
 
 
-[10 <../figures/qual_success.png (PNG copy)> <../figures/qual_failure.png (PNG 
-copy)>] (./main.bbl
+Overfull \vbox (2.85753pt too high) has occurred while \output is active []
+
+
+[10 <../figures/qual_success.png (PNG copy)> <../figures/qual_neutral.png (PNG 
+copy)>]
+Underfull \hbox (badness 1215) in paragraph at lines 570--571
+\T1/ptm/m/n/10 (+20) ta-bles and fig-ures are com-puted will be re-leased in a
+ []
+
+(./main.bbl
 Underfull \hbox (badness 2096) in paragraph at lines 23--28
 \T1/ptm/m/n/9 (+20) be-fore an-swer-ing: Mit-i-gat-ing hal-lu-ci-na-tions in LV
 LMs
@@ -1073,17 +1097,17 @@ LMs
 
 
 ]
-<../figures/fig_train.pdf, id=532, 491.49121pt x 121.3289pt>
+<../figures/fig_train.pdf, id=530, 491.49121pt x 121.3289pt>
 File: ../figures/fig_train.pdf Graphic file (type pdf)
 <use ../figures/fig_train.pdf>
 Package pdftex.def Info: ../figures/fig_train.pdf  used on input line 687.
 (pdftex.def)             Requested size: 505.89pt x 124.88869pt.
-<../figures/fig_token.pdf, id=533, 487.52638pt x 210.56918pt>
+<../figures/fig_token.pdf, id=531, 487.52638pt x 210.56918pt>
 File: ../figures/fig_token.pdf Graphic file (type pdf)
 <use ../figures/fig_token.pdf>
 Package pdftex.def Info: ../figures/fig_token.pdf  used on input line 694.
 (pdftex.def)             Requested size: 505.89pt x 218.51125pt.
-<../figures/fig_tau.pdf, id=534, 390.95183pt x 136.01001pt>
+<../figures/fig_tau.pdf, id=532, 390.95183pt x 136.01001pt>
 File: ../figures/fig_tau.pdf Graphic file (type pdf)
 <use ../figures/fig_tau.pdf>
 Package pdftex.def Info: ../figures/fig_tau.pdf  used on input line 701.
@@ -1097,16 +1121,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 722AB3100CC2D8EF747203820A86B6EA;4015.
+(rerunfilecheck)             Checksum: 2C613E2C62BDE726C4F4657F2EDB0961;4156.
  ) 
 Here is how much of TeX's memory you used:
- 29535 strings out of 469438
- 536253 string characters out of 5468410
- 1016464 words of memory out of 5000000
+ 29538 strings out of 469438
+ 536283 string characters out of 5468410
+ 1016682 words of memory out of 5000000
  57124 multiletter control sequences out of 15000+600000
- 701108 words of font info for 371 fonts, out of 8000000 for 9000
+ 701238 words of font info for 373 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 99i,19n,131p,2108b,830s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,19n,131p,2160b,830s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texli
@@ -1131,10 +1155,10 @@ urier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (16 pages, 2478339 bytes).
+Output written on main.pdf (16 pages, 2252666 bytes).
 PDF statistics:
- 732 PDF objects out of 1000 (max. 8388607)
- 606 compressed objects within 7 object streams
+ 730 PDF objects out of 1000 (max. 8388607)
+ 604 compressed objects within 7 object streams
  165 named destinations out of 1000 (max. 500000)
  69890 words of extra memory for PDF output out of 74296 (max. 10000000)
 
