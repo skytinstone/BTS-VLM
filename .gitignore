@@ -15,3 +15,13 @@ paper/latex/*.out
 paper/latex/*.fls
 paper/latex/*.fdb_latexmk
 paper/latex/*.synctex.gz
+
+# Submission files that must never be committed
+*.docx
+*.zip
+*.aux
+*.log
+*.out
+*.blg
+*.synctex.gz
+.env
