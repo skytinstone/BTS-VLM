@@ -1,27 +1,26 @@
+# Python / Jupyter
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Model weights and local outputs (kept on Google Drive, not in Git)
 outputs/
 checkpoints/
 *.safetensors
 *.bin
-.env
-# LaTeX build artifacts
-paper/latex/*.aux
-paper/latex/*.bbl
-paper/latex/*.blg
-paper/latex/*.log
-paper/latex/*.out
-paper/latex/*.fls
-paper/latex/*.fdb_latexmk
-paper/latex/*.synctex.gz
 
-# Submission files that must never be committed
-*.docx
-*.zip
+# LaTeX build artifacts
 *.aux
+*.bbl
+*.blg
 *.log
 *.out
-*.blg
+*.fls
+*.fdb_latexmk
 *.synctex.gz
+paper/main.pdf
+
+# Never commit
 .env
+*.docx
+*.zip
