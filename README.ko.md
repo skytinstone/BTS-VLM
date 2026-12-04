@@ -1,26 +1,49 @@
-# BTS: Blind Trust Syndrome in Vision-Language Models (VLMs) via Pointwise Mutual Information and Image-Free Contrastive Decoding
+![IEEE TMM submission: Blind Trust Syndrome](docs/figures/banner.svg)
 
 [English](README.md) | **한국어**
 
-논문의 코드, 노트북, 샘플 단위 로그입니다.
-논문의 모든 표와 그림 수치는 [`results/`](results/)의 로그에서 계산했습니다.
+# BTS: Blind Trust Syndrome in Vision-Language Models (VLMs) via Pointwise Mutual Information and Image-Free Contrastive Decoding
 
-**신민석 (Minseok Shin)** · Horcrux Technologies, 서울
+**IEEE Transactions on Multimedia 투고 논문의 코드와 샘플 단위 로그 (공개, 심사 중)**
+
+> 프리프린트는 arXiv([2611.38980](https://arxiv.org/abs/2611.38980))에 공개되어 있습니다. 논문의 모든 표와 그림 수치는
+> [`results/`](results/)의 로그에서 계산했습니다. 저자: **신민석 (Minseok Shin)**, Horcrux Technologies, 서울.
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.38980-b31b1b.svg)](https://arxiv.org/abs/2611.38980)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## 게재·투고 현황
+## Dashboard: IEEE TMM 심사 진행 현황
 
-| | arXiv (프리프린트) | IEEE Transactions on Multimedia (저널) |
+저널은 정해진 심사 일정을 공개하지 않으므로, 이후 단계는 진행되는 대로 날짜를 적습니다.
+출처: IEEE 투고 포털 (2026-12-04 확인).
+
+| 완료 | 항목 | 날짜 | 비고 |
+|:---:|---|---|---|
+| ✅ | **arXiv 프리프린트 공개** | **2026-11-28** | [arXiv:2611.38980](https://arxiv.org/abs/2611.38980) v1, cs.LG (교차 등록 cs.CV, cs.CL), DOI [10.48550/arXiv.2611.38980](https://doi.org/10.48550/arXiv.2611.38980) |
+| ✅ | **IEEE TMM 제출** | **2026-11-29** | Regular Paper, Manuscript ID MM-033265 |
+| ✅ | 심사용 저장소 정리 | 2026-12-04 | README, 라이선스, 논문에 쓰인 결과만 유지 |
+| ⬜ | 편집부 1차 검토 | 미공지 | |
+| ⬜ | 피어 리뷰 | 미공지 | |
+| ⬜ | **1차 판정** | 미공지 | |
+| ⬜ | 수정본 제출과 리뷰어 답변 | 미공지 | 요청 시 |
+| ⬜ | **최종 판정** | 미공지 | |
+
+✅ 완료 · ⬜ 남음 (진행되는 대로 갱신)
+
+형식: 제출한 원고는 IEEE 저널 템플릿을 사용했습니다. [`paper/`](paper/)의 LaTeX 소스는 프리프린트 레이아웃의 arXiv 버전입니다.
+
+## 연구 개요
+
+VLM은 이미지를 보지 않은 것처럼 답할 때가 있습니다. 이 현상을 *Blind Trust Syndrome(BTS)* 이라고 부릅니다. 이를 측정하기 위해 디코딩의 매 단계마다 같은 모델을 두 번 실행합니다. 한 번은 이미지를 넣고(visual stream), 한 번은 이미지를 빼고(blind stream) 실행합니다.
+
+| 구성 요소 | 하는 일 | 코드 |
 |---|---|---|
-| **유형** | 프리프린트 | Regular Paper |
-| **ID** | [arXiv:2611.38980](https://arxiv.org/abs/2611.38980) | Manuscript ID MM-033265 |
-| **날짜** | 2026년 11월 28일 등록 (v1) | 2026년 11월 29일 제출 |
-| **상태** | 공개 | 심사 중 (Under Review) |
-| **분야** | cs.LG (교차 등록: cs.CV, cs.CL) | 멀티미디어 |
-| **DOI** | [10.48550/arXiv.2611.38980](https://doi.org/10.48550/arXiv.2611.38980) | – |
+| **BTS score** | visual과 blind의 다음 토큰 분포 사이의 Jensen–Shannon divergence에, 선택된 토큰에 대한 blind 모델의 확신도를 결합한 점수 | [`bts/score.py`](bts/score.py) |
+| **PMI** | log p(token \| image) − log p(token \| no image). 더 단순하지만 논문에서 더 강한 검출 신호로 나타남 | [`bts/decoding.py`](bts/decoding.py) |
+| **TGSC** (Trust-Gated Self-Correction) | 이미지를 제거한 스트림과의 contrastive decoding. 게이트(PMI 또는 BTS)가 열린 내용어 토큰에만 적용 | [`bts/decoding.py`](bts/decoding.py) |
+| **VCD baseline** | 노이즈를 넣은 이미지와의 contrastive decoding. 같은 greedy 기준선에서 실행 | [`bts/decoding.py`](bts/decoding.py) |
+| **PAPO** (Prior-Aware Preference Optimization) | 모델 자신의 blind 답변을 dispreferred로 쓰고, 토큰별로 BTS 가중치를 준 DPO + LoRA | [`bts/papo.py`](bts/papo.py) |
 
 ## 논문의 주장
 
@@ -43,18 +66,6 @@
 | **선택적 보정** | PMI 게이트가 필요한 내용어 토큰에만 보정을 적용하므로, 수정되는 응답이 훨씬 적다. |
 | **한계까지 정직하게 보고** | 캡션과 PAPO의 부정적 결과, 그리고 보고되는 성능 향상이 디코딩 기준선에 따라 달라진다는 점까지 보고한다. |
 | **완전 공개** | 코드, 원클릭 Colab 노트북, 표와 그림의 근거가 되는 샘플 단위 로그를 모두 공개한다. |
-
-## 개요
-
-VLM은 이미지를 보지 않은 것처럼 답할 때가 있습니다. 이 현상을 *Blind Trust Syndrome(BTS)* 이라고 부릅니다. 이를 측정하기 위해 디코딩의 매 단계마다 같은 모델을 두 번 실행합니다. 한 번은 이미지를 넣고(visual stream), 한 번은 이미지를 빼고(blind stream) 실행합니다.
-
-| 구성 요소 | 하는 일 | 코드 |
-|---|---|---|
-| **BTS score** | visual과 blind의 다음 토큰 분포 사이의 Jensen–Shannon divergence에, 선택된 토큰에 대한 blind 모델의 확신도를 결합한 점수 | [`bts/score.py`](bts/score.py) |
-| **PMI** | log p(token \| image) − log p(token \| no image). 더 단순하지만 논문에서 더 강한 검출 신호로 나타남 | [`bts/decoding.py`](bts/decoding.py) |
-| **TGSC** (Trust-Gated Self-Correction) | 이미지를 제거한 스트림과의 contrastive decoding. 게이트(PMI 또는 BTS)가 열린 내용어 토큰에만 적용 | [`bts/decoding.py`](bts/decoding.py) |
-| **VCD baseline** | 노이즈를 넣은 이미지와의 contrastive decoding. 같은 greedy 기준선에서 실행 | [`bts/decoding.py`](bts/decoding.py) |
-| **PAPO** (Prior-Aware Preference Optimization) | 모델 자신의 blind 답변을 dispreferred로 쓰고, 토큰별로 BTS 가중치를 준 DPO + LoRA | [`bts/papo.py`](bts/papo.py) |
 
 ## 저장소 구조
 

@@ -1,26 +1,50 @@
-# BTS: Blind Trust Syndrome in Vision-Language Models (VLMs) via Pointwise Mutual Information and Image-Free Contrastive Decoding
+![IEEE TMM submission: Blind Trust Syndrome](docs/figures/banner.svg)
 
 **English** | [한국어](README.ko.md)
 
-Code, notebook and per-sample logs for the paper.
-Every number in the paper's tables and figures is computed from the logs in [`results/`](results/).
+# BTS: Blind Trust Syndrome in Vision-Language Models (VLMs) via Pointwise Mutual Information and Image-Free Contrastive Decoding
 
-**Minseok Shin** · Horcrux Technologies, Seoul
+**Code and per-sample logs for an IEEE Transactions on Multimedia submission (public, under review)**
+
+> The preprint is on arXiv ([2611.38980](https://arxiv.org/abs/2611.38980)). Every number in the paper's tables and
+> figures is computed from the logs in [`results/`](results/). Author: **Minseok Shin**, Horcrux Technologies, Seoul.
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.38980-b31b1b.svg)](https://arxiv.org/abs/2611.38980)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Publication status
+## Dashboard: IEEE TMM review progress
 
-| | arXiv (preprint) | IEEE Transactions on Multimedia (journal) |
+The journal does not publish a fixed review schedule, so later steps are dated when they happen.
+Source: the IEEE submission portal (checked 2026-12-04).
+
+| Done | Item | Date | Notes |
+|:---:|---|---|---|
+| ✅ | **Preprint posted on arXiv** | **2026-11-28** | [arXiv:2611.38980](https://arxiv.org/abs/2611.38980) v1; cs.LG, cross-listed in cs.CV and cs.CL; DOI [10.48550/arXiv.2611.38980](https://doi.org/10.48550/arXiv.2611.38980) |
+| ✅ | **Submitted to IEEE TMM** | **2026-11-29** | Regular Paper, Manuscript ID MM-033265 |
+| ✅ | Repository prepared for review | 2026-12-04 | README, license, results used in the paper only |
+| ⬜ | Editorial screening | not announced | |
+| ⬜ | Peer review | not announced | |
+| ⬜ | **First decision** | not announced | |
+| ⬜ | Revision and response to reviewers | not announced | if requested |
+| ⬜ | **Final decision** | not announced | |
+
+✅ done · ⬜ open (updated as we go)
+
+Format: the submitted manuscript uses the IEEE journal template. The LaTeX source in [`paper/`](paper/) is the arXiv
+version, in the preprint layout.
+
+## What this is about
+
+A VLM can answer as if it had not looked at the image. We call this *Blind Trust Syndrome* and measure it by running the same model twice at every decoding step: once with the image (visual stream) and once with the image removed (blind stream).
+
+| Component | What it does | Code |
 |---|---|---|
-| **Type** | Preprint | Regular Paper |
-| **ID** | [arXiv:2611.38980](https://arxiv.org/abs/2611.38980) | Manuscript ID MM-033265 |
-| **Date** | 28 November 2026 (v1) | Submitted 29 November 2026 |
-| **Status** | Publicly available | Under review |
-| **Subject** | cs.LG; cross-listed in cs.CV, cs.CL | Multimedia |
-| **DOI** | [10.48550/arXiv.2611.38980](https://doi.org/10.48550/arXiv.2611.38980) | – |
+| **BTS score** | Jensen–Shannon divergence between the visual and blind next-token distributions, combined with the blind model's confidence in the chosen token | [`bts/score.py`](bts/score.py) |
+| **PMI** | log p(token \| image) − log p(token \| no image); the simpler detector that the paper finds stronger | [`bts/decoding.py`](bts/decoding.py) |
+| **TGSC** (Trust-Gated Self-Correction) | Image-free contrastive decoding, applied only on content tokens whose gate (PMI or BTS) fires | [`bts/decoding.py`](bts/decoding.py) |
+| **VCD baseline** | Noised-image contrastive decoding, run under the same greedy baseline | [`bts/decoding.py`](bts/decoding.py) |
+| **PAPO** (Prior-Aware Preference Optimization) | DPO + LoRA with the model's own blind answers as dispreferred responses, weighted per token by BTS | [`bts/papo.py`](bts/papo.py) |
 
 ## What the paper claims
 
@@ -43,18 +67,6 @@ Every number in the paper's tables and figures is computed from the logs in [`re
 | **Selective correction** | The PMI gate applies the correction only to content tokens where it is needed, so far fewer responses are edited. |
 | **Honest reporting of limits** | Negative results (captions, PAPO) are reported, along with how a reported gain depends on the decoding baseline. |
 | **Fully open** | Code, a one-click Colab notebook and every per-sample log behind the tables and figures are released. |
-
-## Overview
-
-A VLM can answer as if it had not looked at the image. We call this *Blind Trust Syndrome* and measure it by running the same model twice at every decoding step: once with the image (visual stream) and once with the image removed (blind stream).
-
-| Component | What it does | Code |
-|---|---|---|
-| **BTS score** | Jensen–Shannon divergence between the visual and blind next-token distributions, combined with the blind model's confidence in the chosen token | [`bts/score.py`](bts/score.py) |
-| **PMI** | log p(token \| image) − log p(token \| no image); the simpler detector that the paper finds stronger | [`bts/decoding.py`](bts/decoding.py) |
-| **TGSC** (Trust-Gated Self-Correction) | Image-free contrastive decoding, applied only on content tokens whose gate (PMI or BTS) fires | [`bts/decoding.py`](bts/decoding.py) |
-| **VCD baseline** | Noised-image contrastive decoding, run under the same greedy baseline | [`bts/decoding.py`](bts/decoding.py) |
-| **PAPO** (Prior-Aware Preference Optimization) | DPO + LoRA with the model's own blind answers as dispreferred responses, weighted per token by BTS | [`bts/papo.py`](bts/papo.py) |
 
 ## Repository layout
 
