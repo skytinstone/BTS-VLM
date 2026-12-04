@@ -1,5 +1,7 @@
 # BTS: Blind Trust Syndrome in Vision-Language Models (VLMs) via Pointwise Mutual Information and Image-Free Contrastive Decoding
 
+**English** | [한국어](README.ko.md)
+
 Code, notebook and per-sample logs for the paper.
 Every number in the paper's tables and figures is computed from the logs in [`results/`](results/).
 
