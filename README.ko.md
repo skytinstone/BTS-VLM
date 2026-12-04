@@ -7,19 +7,20 @@
 
 **신민석 (Minseok Shin)** · Horcrux Technologies, 서울
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.38980-b31b1b.svg)](https://arxiv.org/abs/2611.38980)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## 투고 정보
+## 게재·투고 현황
 
-| | |
-|---|---|
-| **저널** | IEEE Transactions on Multimedia (IEEE TMM) |
-| **출판사** | IEEE |
-| **논문 유형** | Regular Paper |
-| **Manuscript ID** | MM-033265 |
-| **제출일** | 2026년 11월 29일 |
-| **상태** | 심사 중 (Under Review) |
+| | arXiv (프리프린트) | IEEE Transactions on Multimedia (저널) |
+|---|---|---|
+| **유형** | 프리프린트 | Regular Paper |
+| **ID** | [arXiv:2611.38980](https://arxiv.org/abs/2611.38980) | Manuscript ID MM-033265 |
+| **날짜** | 2026년 11월 28일 등록 (v1) | 2026년 11월 29일 제출 |
+| **상태** | 공개 | 심사 중 (Under Review) |
+| **분야** | cs.LG (교차 등록: cs.CV, cs.CL) | 멀티미디어 |
+| **DOI** | [10.48550/arXiv.2611.38980](https://doi.org/10.48550/arXiv.2611.38980) | – |
 
 ## 논문의 주장
 
@@ -141,11 +142,14 @@ latexmk -pdf main.tex
 
 ```bibtex
 @misc{shin2026bts,
-  title  = {{BTS}: Blind Trust Syndrome in Vision-Language Models ({VLMs}) via Pointwise Mutual Information and Image-Free Contrastive Decoding},
-  author = {Shin, Minseok},
-  year   = {2026},
-  note   = {Manuscript under review},
-  url    = {https://github.com/skytinstone/BTS-VLM}
+  title         = {{BTS}: Blind Trust Syndrome in Vision-Language Models ({VLMs}) via Pointwise Mutual Information and Image-Free Contrastive Decoding},
+  author        = {Shin, Minseok},
+  year          = {2026},
+  eprint        = {2611.38980},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2611.38980},
+  url           = {https://arxiv.org/abs/2611.38980}
 }
 ```
 

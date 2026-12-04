@@ -7,19 +7,20 @@ Every number in the paper's tables and figures is computed from the logs in [`re
 
 **Minseok Shin** · Horcrux Technologies, Seoul
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.38980-b31b1b.svg)](https://arxiv.org/abs/2611.38980)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Submission
+## Publication status
 
-| | |
-|---|---|
-| **Journal** | IEEE Transactions on Multimedia (IEEE TMM) |
-| **Publisher** | IEEE |
-| **Article type** | Regular Paper |
-| **Manuscript ID** | MM-033265 |
-| **Submitted** | 29 November 2026 |
-| **Status** | Under review |
+| | arXiv (preprint) | IEEE Transactions on Multimedia (journal) |
+|---|---|---|
+| **Type** | Preprint | Regular Paper |
+| **ID** | [arXiv:2611.38980](https://arxiv.org/abs/2611.38980) | Manuscript ID MM-033265 |
+| **Date** | 28 November 2026 (v1) | Submitted 29 November 2026 |
+| **Status** | Publicly available | Under review |
+| **Subject** | cs.LG; cross-listed in cs.CV, cs.CL | Multimedia |
+| **DOI** | [10.48550/arXiv.2611.38980](https://doi.org/10.48550/arXiv.2611.38980) | – |
 
 ## What the paper claims
 
@@ -141,11 +142,14 @@ latexmk -pdf main.tex
 
 ```bibtex
 @misc{shin2026bts,
-  title  = {{BTS}: Blind Trust Syndrome in Vision-Language Models ({VLMs}) via Pointwise Mutual Information and Image-Free Contrastive Decoding},
-  author = {Shin, Minseok},
-  year   = {2026},
-  note   = {Manuscript under review},
-  url    = {https://github.com/skytinstone/BTS-VLM}
+  title         = {{BTS}: Blind Trust Syndrome in Vision-Language Models ({VLMs}) via Pointwise Mutual Information and Image-Free Contrastive Decoding},
+  author        = {Shin, Minseok},
+  year          = {2026},
+  eprint        = {2611.38980},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2611.38980},
+  url           = {https://arxiv.org/abs/2611.38980}
 }
 ```
 
