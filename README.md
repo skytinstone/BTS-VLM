@@ -10,6 +10,39 @@ Every number in the paper's tables and figures is computed from the logs in [`re
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+## Submission
+
+| | |
+|---|---|
+| **Journal** | IEEE Transactions on Multimedia (IEEE TMM) |
+| **Publisher** | IEEE |
+| **Article type** | Regular Paper |
+| **Manuscript ID** | MM-033265 |
+| **Submitted** | 29 November 2026 |
+| **Status** | Under review |
+
+## What the paper claims
+
+| # | Claim | Evidence |
+|---|---|---|
+| 1 | **Blind trust is measurable and predicts errors.** Comparing the model's next-token distribution with and without the image identifies wrong answers. | On LLaVA-1.5-7B, the BTS score detects wrong POPE answers with AUROC 0.71–0.77. PMI does better, 0.78–0.81, on every split. |
+| 2 | **Image-free contrastive decoding is exactly PMI re-ranking.** | The paper derives the exact condition under which the contrast changes a token, and proves that a zero-threshold PMI gate loses no answer flip when the image-free distribution is concentrated on two answers. |
+| 3 | **Gating keeps the gain while editing far fewer outputs.** | Across 7,200 POPE test questions, the gated decoder changes no yes/no answer relative to always-on correction, yet edits 70–76% fewer responses. |
+| 4 | **Removing the image is a better contrast than noising it.** | On LLaVA-1.5-7B, adversarial POPE accuracy rises from 83.58% to 84.50% with image-removed contrast (exact McNemar p = 0.004) but falls to 80.71% with noised-image contrast (VCD) under the same greedy baseline. |
+| 5 | **The gain is consistent but small, and it does not transfer to captions.** | Image-removed contrast is at least as accurate as greedy decoding on all 9 model–split pairs and significantly better on 4 after Bonferroni correction. It does not reduce CHAIR hallucination in long captions, and PAPO training does not help. |
+
+## Strengths of this work
+
+| Strength | Why it matters |
+|---|---|
+| **No training and no extra model** | The correction reuses the same VLM with the image removed. No auxiliary network, external detector or fine-tuning is needed. |
+| **Theory, not only tuning** | The flip criterion and the lossless-gate proof explain when and why the correction changes an answer, instead of relying only on hyper-parameter search. |
+| **Validated against ground truth** | The diagnostic is tested per answer against POPE labels, with bootstrap intervals and within each answer polarity. |
+| **Controlled, paired comparison** | All methods run on the same questions under a greedy baseline, compared per sample with exact McNemar tests, across three models (LLaVA-1.5-7B, LLaVA-1.5-13B, LLaVA-NeXT-Mistral-7B). |
+| **Selective correction** | The PMI gate applies the correction only to content tokens where it is needed, so far fewer responses are edited. |
+| **Honest reporting of limits** | Negative results (captions, PAPO) are reported, along with how a reported gain depends on the decoding baseline. |
+| **Fully open** | Code, a one-click Colab notebook and every per-sample log behind the tables and figures are released. |
+
 ## Overview
 
 A VLM can answer as if it had not looked at the image. We call this *Blind Trust Syndrome* and measure it by running the same model twice at every decoding step: once with the image (visual stream) and once with the image removed (blind stream).
@@ -21,12 +54,6 @@ A VLM can answer as if it had not looked at the image. We call this *Blind Trust
 | **TGSC** (Trust-Gated Self-Correction) | Image-free contrastive decoding, applied only on content tokens whose gate (PMI or BTS) fires | [`bts/decoding.py`](bts/decoding.py) |
 | **VCD baseline** | Noised-image contrastive decoding, run under the same greedy baseline | [`bts/decoding.py`](bts/decoding.py) |
 | **PAPO** (Prior-Aware Preference Optimization) | DPO + LoRA with the model's own blind answers as dispreferred responses, weighted per token by BTS | [`bts/papo.py`](bts/papo.py) |
-
-Main findings, briefly:
-
-- **Detection.** BTS detects wrong POPE answers with AUROC 0.71–0.77 on LLaVA-1.5-7B. PMI does better (0.78–0.81).
-- **Decoding.** Image-removed contrast is exactly a PMI re-ranking. On LLaVA-1.5-7B it raises adversarial POPE accuracy from 83.58% to 84.50% (exact McNemar p = 0.004), while noised-image contrast lowers it to 80.71%. The PMI gate changes no yes/no answer relative to always-on correction but edits 70–76% fewer responses.
-- **Limits.** Neither form of contrast reduces CHAIR hallucination in long captions, and PAPO does not improve POPE accuracy.
 
 ## Repository layout
 

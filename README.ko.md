@@ -10,6 +10,39 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+## 투고 정보
+
+| | |
+|---|---|
+| **저널** | IEEE Transactions on Multimedia (IEEE TMM) |
+| **출판사** | IEEE |
+| **논문 유형** | Regular Paper |
+| **Manuscript ID** | MM-033265 |
+| **제출일** | 2026년 11월 29일 |
+| **상태** | 심사 중 (Under Review) |
+
+## 논문의 주장
+
+| # | 주장 | 근거 |
+|---|---|---|
+| 1 | **맹신(blind trust)은 측정할 수 있고, 오답을 예측한다.** 이미지가 있을 때와 없을 때 모델의 다음 토큰 분포를 비교하면 틀린 답을 찾아낼 수 있다. | LLaVA-1.5-7B에서 BTS score는 틀린 POPE 답변을 AUROC 0.71–0.77로 검출한다. PMI는 모든 split에서 더 높은 0.78–0.81이다. |
+| 2 | **이미지를 제거한 contrastive decoding은 정확히 PMI re-ranking이다.** | contrast가 토큰을 바꾸는 정확한 조건을 유도하고, 이미지 없는 분포가 두 답에 집중될 때 임계값 0의 PMI 게이트가 답변 변경을 하나도 잃지 않음을 증명한다. |
+| 3 | **게이트를 쓰면 효과는 그대로이고, 수정하는 출력은 훨씬 적다.** | POPE test 7,200문항에서 게이트 디코더는 always-on 보정과 비교해 yes/no 답을 하나도 바꾸지 않으면서, 수정한 응답은 70–76% 적다. |
+| 4 | **이미지에 노이즈를 넣기보다 이미지를 제거하는 contrast가 낫다.** | 같은 greedy 기준선에서 LLaVA-1.5-7B의 adversarial POPE 정확도는 이미지 제거 contrast로 83.58% → 84.50%로 오르지만(exact McNemar p = 0.004), 노이즈 이미지 contrast(VCD)로는 80.71%로 떨어진다. |
+| 5 | **효과는 일관되지만 작고, 캡션으로는 이어지지 않는다.** | 이미지 제거 contrast는 9개 모델–split 쌍 모두에서 greedy 이상이며, Bonferroni 보정 후 4개에서 유의하게 높다. 긴 캡션의 CHAIR 환각은 줄이지 못했고, PAPO 학습도 도움이 되지 않았다. |
+
+## 이 연구의 장점
+
+| 장점 | 의미 |
+|---|---|
+| **학습 불필요, 추가 모델 불필요** | 같은 VLM을 이미지 없이 한 번 더 실행할 뿐이다. 보조 네트워크, 외부 검출기, 파인튜닝이 필요 없다. |
+| **튜닝이 아닌 이론** | 답변 변경 조건과 무손실 게이트 증명으로, 하이퍼파라미터 탐색에만 기대지 않고 보정이 언제·왜 답을 바꾸는지 설명한다. |
+| **정답으로 검증한 진단** | 진단 신호를 POPE 정답과 답변 단위로 비교하고, bootstrap 구간과 답변 극성별 분석까지 제시한다. |
+| **통제된 쌍대 비교** | 모든 방법을 같은 문항과 같은 greedy 기준선에서 실행하고, 샘플 단위 exact McNemar 검정으로 비교한다. 세 모델(LLaVA-1.5-7B, LLaVA-1.5-13B, LLaVA-NeXT-Mistral-7B)에서 확인했다. |
+| **선택적 보정** | PMI 게이트가 필요한 내용어 토큰에만 보정을 적용하므로, 수정되는 응답이 훨씬 적다. |
+| **한계까지 정직하게 보고** | 캡션과 PAPO의 부정적 결과, 그리고 보고되는 성능 향상이 디코딩 기준선에 따라 달라진다는 점까지 보고한다. |
+| **완전 공개** | 코드, 원클릭 Colab 노트북, 표와 그림의 근거가 되는 샘플 단위 로그를 모두 공개한다. |
+
 ## 개요
 
 VLM은 이미지를 보지 않은 것처럼 답할 때가 있습니다. 이 현상을 *Blind Trust Syndrome(BTS)* 이라고 부릅니다. 이를 측정하기 위해 디코딩의 매 단계마다 같은 모델을 두 번 실행합니다. 한 번은 이미지를 넣고(visual stream), 한 번은 이미지를 빼고(blind stream) 실행합니다.
@@ -21,12 +54,6 @@ VLM은 이미지를 보지 않은 것처럼 답할 때가 있습니다. 이 현�
 | **TGSC** (Trust-Gated Self-Correction) | 이미지를 제거한 스트림과의 contrastive decoding. 게이트(PMI 또는 BTS)가 열린 내용어 토큰에만 적용 | [`bts/decoding.py`](bts/decoding.py) |
 | **VCD baseline** | 노이즈를 넣은 이미지와의 contrastive decoding. 같은 greedy 기준선에서 실행 | [`bts/decoding.py`](bts/decoding.py) |
 | **PAPO** (Prior-Aware Preference Optimization) | 모델 자신의 blind 답변을 dispreferred로 쓰고, 토큰별로 BTS 가중치를 준 DPO + LoRA | [`bts/papo.py`](bts/papo.py) |
-
-주요 결과 요약:
-
-- **검출.** LLaVA-1.5-7B에서 BTS는 틀린 POPE 답변을 AUROC 0.71–0.77로 검출합니다. PMI가 더 높습니다(0.78–0.81).
-- **디코딩.** 이미지를 제거한 contrast는 정확히 PMI re-ranking입니다. LLaVA-1.5-7B에서 adversarial POPE 정확도를 83.58%에서 84.50%로 올립니다(exact McNemar p = 0.004). 반면 노이즈 이미지 contrast는 80.71%로 낮춥니다. PMI 게이트는 always-on 보정과 비교해 yes/no 답변을 하나도 바꾸지 않으면서, 수정하는 응답 수는 70–76% 적습니다.
-- **한계.** 어느 방식의 contrast도 긴 캡션의 CHAIR 환각을 줄이지 못했고, PAPO도 POPE 정확도를 높이지 못했습니다.
 
 ## 저장소 구조
 
