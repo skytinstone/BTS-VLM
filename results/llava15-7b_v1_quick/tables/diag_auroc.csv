@@ -1,4 +1,0 @@
-split,n,error_rate,auroc
-random,20,0.1,0.5833333333333334
-popular,20,0.1,0.6666666666666666
-adversarial,20,0.15,0.7450980392156863

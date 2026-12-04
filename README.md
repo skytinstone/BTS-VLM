@@ -1,81 +1,158 @@
-# BTS: Treating Blind Trust Syndrome in Language Priors Towards Hallucination-Free Vision-Language Models
+# BTS: Blind Trust Syndrome in Vision-Language Models (VLMs) via Pointwise Mutual Information and Image-Free Contrastive Decoding
 
-> VLM의 언어 사전지식 맹신 증후군(BTS) 진단 및 치료를 통한 시각적 환각 완화: 학습과 디코딩을 결합한 자가 교정 프레임워크
+**English** | [한국어](README.ko.md)
 
-**Status:** 🚧 research in progress (paper draft v0.1)
+Code, notebook and per-sample logs for the paper.
+Every number in the paper's tables and figures is computed from the logs in [`results/`](results/).
 
-## Idea
+**Minseok Shin** · Horcrux Technologies, Seoul
 
-VLM은 생성이 진행될수록 이미지를 덜 보고 **언어 사전지식(language prior)을 맹신**합니다. 이 현상을 *Blind Trust Syndrome (BTS)*이라고 부르고, **진단 → 학습 치료 → 디코딩 치료**를 하나의 신호로 연결합니다.
+[![arXiv](https://img.shields.io/badge/arXiv-2611.38980-b31b1b.svg)](https://arxiv.org/abs/2611.38980)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-| 단계 | 구성 요소 | 핵심 |
+## Publication status
+
+| | arXiv (preprint) | IEEE Transactions on Multimedia (journal) |
 |---|---|---|
-| 진단 | **BTS score** | 이미지가 있을 때와 없을 때(blind)의 다음 토큰 분포 비교 |
-| 학습 | **PAPO** (Prior-Aware Preference Optimization) | blind response를 dispreferred로 쓰고, BTS로 토큰별 가중치를 준 DPO + LoRA (bf16) |
-| 디코딩 | **TGSC** (Trust-Gated Self-Correction) | BTS > τ일 때만 contrastive 보정 |
+| **Type** | Preprint | Regular Paper |
+| **ID** | [arXiv:2611.38980](https://arxiv.org/abs/2611.38980) | Manuscript ID MM-033265 |
+| **Date** | 28 November 2026 (v1) | Submitted 29 November 2026 |
+| **Status** | Publicly available | Under review |
+| **Subject** | cs.LG; cross-listed in cs.CV, cs.CL | Multimedia |
+| **DOI** | [10.48550/arXiv.2611.38980](https://doi.org/10.48550/arXiv.2611.38980) | – |
 
-## Notebooks (Google Colab)
+## What the paper claims
 
-**실행 환경:** Colab **A100 + 높은 RAM**, 모델은 bf16(양자화 없음)으로 로드합니다. 더 작은 GPU에서는 `load_model(..., load_in_4bit=True, dtype=torch.float16)`을 쓰세요.
+| # | Claim | Evidence |
+|---|---|---|
+| 1 | **Blind trust is measurable and predicts errors.** Comparing the model's next-token distribution with and without the image identifies wrong answers. | On LLaVA-1.5-7B, the BTS score detects wrong POPE answers with AUROC 0.71–0.77. PMI does better, 0.78–0.81, on every split. |
+| 2 | **Image-free contrastive decoding is exactly PMI re-ranking.** | The paper derives the exact condition under which the contrast changes a token, and proves that a zero-threshold PMI gate loses no answer flip when the image-free distribution is concentrated on two answers. |
+| 3 | **Gating keeps the gain while editing far fewer outputs.** | Across 7,200 POPE test questions, the gated decoder changes no yes/no answer relative to always-on correction, yet edits 70–76% fewer responses. |
+| 4 | **Removing the image is a better contrast than noising it.** | On LLaVA-1.5-7B, adversarial POPE accuracy rises from 83.58% to 84.50% with image-removed contrast (exact McNemar p = 0.004) but falls to 80.71% with noised-image contrast (VCD) under the same greedy baseline. |
+| 5 | **The gain is consistent but small, and it does not transfer to captions.** | Image-removed contrast is at least as accurate as greedy decoding on all 9 model–split pairs and significantly better on 4 after Bonferroni correction. It does not reduce CHAIR hallucination in long captions, and PAPO training does not help. |
 
-| # | Notebook | 내용 | GPU |
-|---|---|---|---|
-| **00** | **[전체 실행 (추천)](notebooks/00_run_all.ipynb)** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skytinstone/BTS-VLM/blob/main/notebooks/00_run_all.ipynb) | **여러 모델(LLaVA-1.5 7B·13B, LLaVA-NeXT-Mistral-7B)을 연속 실행: 진단 → τ/α/γ 선택 → POPE·CHAIR → PAPO → 통계표** | A100 |
+## Strengths of this work
 
-**준비:** Colab 왼쪽 🔑 Secrets에 `GITHUB_TOKEN`을 추가하세요. 이 레포에 대해 **Contents: Read and write** 권한이 있는 fine-grained PAT여야 합니다. 비공개 레포 clone과 결과 자동 업로드에 모두 쓰입니다.
-
-## 실행 중 모니터링 · 이어서 진행 · 자동 업로드
-
-| 기능 | 동작 |
+| Strength | Why it matters |
 |---|---|
-| 📊 **모니터링** | 실행 중인 셀 안에 전체 단계(✅/⏳/⬜), 현재 단계, 진행률 바, 시작 시각, 경과/남은 시간, **종료 예정 시각(KST)**, 처리 속도, loss 같은 최근 지표, GPU 메모리, 최근 이벤트가 실시간으로 표시됩니다. |
-| 🔁 **이어서 진행** | 모든 상태는 Drive `MyDrive/BTS-VLM/runs/<RUN_NAME>/`에 저장됩니다. 세션이 끊기면 같은 `RUN_NAME`으로 **모두 실행**하면 됩니다. 완료된 단계는 건너뛰고, 평가는 샘플 단위로, 학습은 마지막 체크포인트(기본 25 optimizer step마다)부터 이어서 진행합니다. |
-| ☁️ **자동 업로드** | 단계가 끝날 때마다, 그리고 긴 단계는 30분마다 그림·표·지표·로그를 GitHub `results/<RUN_NAME>/`에 커밋·푸시합니다. 체크포인트와 adapter처럼 큰 파일은 Drive에만 둡니다. |
-| 🖼 **논문용 산출물** | 그림은 PNG(300dpi)와 PDF, 표는 CSV/LaTeX/Markdown으로 저장됩니다. 논문 위치는 [paper/04_experiments_tbd.md](paper/04_experiments_tbd.md)와 `manifest.json`에 매핑되어 있습니다. |
+| **No training and no extra model** | The correction reuses the same VLM with the image removed. No auxiliary network, external detector or fine-tuning is needed. |
+| **Theory, not only tuning** | The flip criterion and the lossless-gate proof explain when and why the correction changes an answer, instead of relying only on hyper-parameter search. |
+| **Validated against ground truth** | The diagnostic is tested per answer against POPE labels, with bootstrap intervals and within each answer polarity. |
+| **Controlled, paired comparison** | All methods run on the same questions under a greedy baseline, compared per sample with exact McNemar tests, across three models (LLaVA-1.5-7B, LLaVA-1.5-13B, LLaVA-NeXT-Mistral-7B). |
+| **Selective correction** | The PMI gate applies the correction only to content tokens where it is needed, so far fewer responses are edited. |
+| **Honest reporting of limits** | Negative results (captions, PAPO) are reported, along with how a reported gain depends on the decoding baseline. |
+| **Fully open** | Code, a one-click Colab notebook and every per-sample log behind the tables and figures are released. |
 
-```
-Drive: MyDrive/BTS-VLM/runs/<RUN_NAME>/          GitHub: results/<RUN_NAME>/
-  state.json  status.json  manifest.json   ──▶    (같음)
-  figures/ tables/ metrics/ logs/          ──▶    (같음)
-  ckpt/ cache/ adapter_*/                         ✗ (Drive 전용)
-```
+## Overview
+
+A VLM can answer as if it had not looked at the image. We call this *Blind Trust Syndrome* and measure it by running the same model twice at every decoding step: once with the image (visual stream) and once with the image removed (blind stream).
+
+| Component | What it does | Code |
+|---|---|---|
+| **BTS score** | Jensen–Shannon divergence between the visual and blind next-token distributions, combined with the blind model's confidence in the chosen token | [`bts/score.py`](bts/score.py) |
+| **PMI** | log p(token \| image) − log p(token \| no image); the simpler detector that the paper finds stronger | [`bts/decoding.py`](bts/decoding.py) |
+| **TGSC** (Trust-Gated Self-Correction) | Image-free contrastive decoding, applied only on content tokens whose gate (PMI or BTS) fires | [`bts/decoding.py`](bts/decoding.py) |
+| **VCD baseline** | Noised-image contrastive decoding, run under the same greedy baseline | [`bts/decoding.py`](bts/decoding.py) |
+| **PAPO** (Prior-Aware Preference Optimization) | DPO + LoRA with the model's own blind answers as dispreferred responses, weighted per token by BTS | [`bts/papo.py`](bts/papo.py) |
 
 ## Repository layout
 
 ```
-bts/
-  model.py      # LLaVA-1.5 로딩(bf16 / 4-bit 선택), 시각/blind 입력 생성
-  score.py      # BTS score (JSD 기반)
-  decoding.py   # 시각+blind 두 스트림 디코딩, TGSC
-  papo.py       # 데이터 캐시, blind 선호 쌍, BTS 가중 DPO, 체크포인트·이어서 학습
-  pipeline.py   # Config, Pipeline(단계별 실행), run_suite(여러 모델 연속 실행)
-  chair.py      # CHAIR (COCO val2014) 평가
-  stats.py      # bootstrap CI, exact McNemar
-  pope.py       # POPE 로딩, 이어서 진행되는 평가, 지표
-  runtime.py    # Run(Drive 상태), JsonlLog, resumable_map, 그림·표 저장, Git 자동 동기화
-  monitor.py    # 실시간 진행 패널, show_status
-  plots.py      # 논문용 그림
-notebooks/      # 00_run_all.ipynb 하나 (scripts/build_notebooks.py로 생성)
-paper/          # 초록, 기여점, 관련 연구 비교표, 실험·그림 TBD 슬롯
-results/        # 노트북이 자동 업로드하는 결과
+bts/                    Library code
+  model.py              Model loading (bf16 or 4-bit); visual and blind inputs
+  score.py              BTS score (JSD-based)
+  decoding.py           Two-stream decoding: greedy, VCD, always-on contrast, TGSC
+  papo.py               Blind preference pairs, BTS-weighted DPO, resumable LoRA training
+  pope.py               POPE loading, resumable evaluation, metrics
+  chair.py              CHAIR on COCO val2014
+  stats.py              Bootstrap confidence intervals, exact McNemar test
+  pipeline.py           Config, staged Pipeline, run_suite (all models in sequence)
+  runtime.py            Resumable run state, JSONL logs, figure/table export
+  monitor.py, plots.py  Progress panel; per-run figures
+notebooks/
+  00_run_all.ipynb      Single entry point that runs every experiment (generated by scripts/)
+scripts/
+  build_notebooks.py    Regenerates the notebook
+results/                Outputs of the runs reported in the paper (see below)
+paper/                  LaTeX source of the manuscript (main.tex, references.bib, figures/)
 ```
 
-노트북을 고칠 때는 `scripts/build_notebooks.py`를 수정한 뒤 `python scripts/build_notebooks.py`를 실행하세요.
+## Results used in the paper
 
-## Paper (LaTeX)
+| Run directory | Model | Experiments |
+|---|---|---|
+| [`results/llava15-7b_v4/`](results/llava15-7b_v4/) | `llava-hf/llava-1.5-7b-hf` (main model) | Diagnosis, gate selection, POPE, CHAIR, PAPO (λ = 1 and λ = 0) |
+| [`results/llava15-13b_v4/`](results/llava15-13b_v4/) | `llava-hf/llava-1.5-13b-hf` | Diagnosis, gate selection, POPE |
+| [`results/llava16-mistral7b_v4/`](results/llava16-mistral7b_v4/) | `llava-hf/llava-v1.6-mistral-7b-hf` | Diagnosis, gate selection, POPE |
 
-[paper/latex/main.tex](paper/latex/main.tex)는 NeurIPS 스타일("Attention Is All You Need"와 같은 Times 글꼴, 제목 위아래 굵은/얇은 선, 들여쓴 초록)의 논문 초안입니다.
+Each run directory contains:
 
-- 기본은 2단 레이아웃이고, `main.tex`의 `\onecolfalse`를 `\onecoltrue`로 바꾸면 1단 NeurIPS 레이아웃이 됩니다.
-- 그림과 표는 `results/<RUN_NAME>/`에서 자동으로 불러옵니다(`
-esfig`, `
-estab`). 아직 결과가 없으면 빨간 [TBD] 상자가 표시됩니다.
-- 빨간 `[TBD: ...]`는 실험 후 채울 부분입니다. `tsdraftfalse`로 한 번에 숨길 수 있습니다.
-- 빌드: `cd paper/latex && latexmk -pdf main.tex`, 또는 Overleaf에 업로드합니다.
-- `references.bib`는 기억에 의존해 작성했으므로, 투고 전에 저자·학회·연도를 검증해야 합니다.
+- `logs/*.jsonl`: one line per question or caption, with the prediction, label, generated text, scores and latency. These are the raw data behind every number in the paper.
+- `metrics/*.json`: aggregate metrics for each log.
+- `tables/*.{csv,md,tex}`: the tables, computed from the logs.
+- `figures/*.{png,pdf}`: per-run diagnostic figures.
+- `manifest.json`, `state.json`: the run configuration and which stages finished.
 
-## Paper drafts (Markdown)
-- [Abstract](paper/01_abstract.md)
-- [Contributions](paper/02_contributions.md)
-- [Related work comparison](paper/03_related_work_table.md)
-- [Experiments & figures (TBD slots)](paper/04_experiments_tbd.md)
+Where to find each result in the paper:
+
+| In the paper | File |
+|---|---|
+| Detection of wrong POPE answers, LLaVA-1.5-7B (AUROC of BTS and PMI) | `llava15-7b_v4/tables/diag_auroc.*`, `logs/diag_pope_*.jsonl` |
+| Detection on LLaVA-1.5-13B and LLaVA-NeXT | `diag_auroc.*` in the other two run directories |
+| BTS along generated captions | `llava15-7b_v4/logs/diag_captions.jsonl` |
+| POPE main results, LLaVA-1.5-7B | `llava15-7b_v4/tables/main_pope.*`, `logs/eval_base_*.jsonl` |
+| Paired comparisons (improved / worsened, exact McNemar, bootstrap intervals) | `tables/stats_pope.*` in each run directory |
+| POPE on LLaVA-1.5-13B and LLaVA-NeXT | `main_pope.*` and `stats_pope.*` in the other two run directories |
+| CHAIR on 500 COCO val2014 images | `llava15-7b_v4/tables/chair.*`, `logs/chair_*.jsonl` |
+| PAPO ablation | `llava15-7b_v4/tables/ablation_pope.*`, `logs/eval_papo_*.jsonl` |
+| PAPO training curves | `llava15-7b_v4/logs/papo_lam*_history.jsonl` |
+| PAPO preference-pair examples | `llava15-7b_v4/tables/pairs_examples.*`, `logs/pairs.jsonl` |
+| Gate and threshold selection (validation questions only) | `tables/dec_tau_sweep.*`, `tables/dec_alpha_gamma.*`, `logs/dec_*.jsonl` |
+
+The gate threshold τ and the contrast strengths α and γ are selected only on POPE questions that do not overlap the test questions (`n_eval + n_sweep ≤ 3000` is asserted in [`bts/pipeline.py`](bts/pipeline.py)).
+
+## Reproducing the experiments
+
+The experiments were run on Google Colab with one A100 GPU and high RAM, with models loaded in bf16 and no quantization. The full suite takes about 10 A100 hours.
+
+1. Open [`notebooks/00_run_all.ipynb`](notebooks/00_run_all.ipynb) in Colab with the badge above.
+2. Select **Runtime → Change runtime type → A100 GPU, High-RAM**.
+3. Run all cells. Start with `QUICK_TEST = True` (a few minutes per model, written to separate `*_quick` directories). Then set it to `False` for the full runs.
+
+Notes:
+
+- **Data** is downloaded automatically: POPE (`lmms-lab/POPE`) and VQAv2 (`lmms-lab/VQAv2`, PAPO training pairs) from the Hugging Face Hub, and COCO val2014 annotations and images (CHAIR) from cocodataset.org.
+- **State** is kept on Google Drive (`MyDrive/BTS-VLM/runs/<run_name>/`). If the session disconnects, run all cells again. Finished stages are skipped, evaluation resumes per sample, and training resumes from the last checkpoint.
+- **Experiment settings** for each model are in `default_suite()` in [`bts/pipeline.py`](bts/pipeline.py).
+- **Smaller GPUs:** call `load_model(..., load_in_4bit=True, dtype=torch.float16)`. Results may then differ slightly from the paper.
+- **Uploading results to GitHub** happens only if a `GITHUB_TOKEN` secret with write access is set in Colab. Without one, results stay on Drive and everything else runs the same.
+- **Language:** the notebook text and some progress messages are in Korean. Code, docstrings and outputs (tables, logs) are in English.
+
+To edit the notebook, change `scripts/build_notebooks.py` and run `python scripts/build_notebooks.py`.
+
+## Building the paper
+
+```bash
+cd paper
+latexmk -pdf main.tex
+```
+
+## Citation
+
+```bibtex
+@misc{shin2026bts,
+  title         = {{BTS}: Blind Trust Syndrome in Vision-Language Models ({VLMs}) via Pointwise Mutual Information and Image-Free Contrastive Decoding},
+  author        = {Shin, Minseok},
+  year          = {2026},
+  eprint        = {2611.38980},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2611.38980},
+  url           = {https://arxiv.org/abs/2611.38980}
+}
+```
+
+## License
+
+Code is released under the [MIT License](LICENSE). POPE, VQAv2, COCO and the LLaVA model weights are subject to their own licenses.
