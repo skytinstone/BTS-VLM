@@ -56,6 +56,37 @@ A VLM can answer as if it had not looked at the image. We call this *Blind Trust
 | 4 | **Removing the image is a better contrast than noising it.** | On LLaVA-1.5-7B, adversarial POPE accuracy rises from 83.58% to 84.50% with image-removed contrast (exact McNemar p = 0.004) but falls to 80.71% with noised-image contrast (VCD) under the same greedy baseline. |
 | 5 | **The gain is consistent but small, and it does not transfer to captions.** | Image-removed contrast is at least as accurate as greedy decoding on all 9 model–split pairs and significantly better on 4 after Bonferroni correction. It does not reduce CHAIR hallucination in long captions, and PAPO training does not help. |
 
+## Key figures
+
+**Detecting wrong answers (LLaVA-1.5-7B, POPE, 1,000 questions per split).** Left three panels: ROC of PMI and BTS at
+the answer token; PMI is higher on every split. Right: BTS at the answer token for correct and wrong answers on the
+adversarial split.
+
+![detection of wrong POPE answers](docs/figures/detection.png)
+
+<table><tr>
+<td width="50%" valign="top">
+
+**Which answers change (LLaVA-1.5-7B, 2,400 questions per split).** Relative to greedy decoding, image-removed
+contrast changes 28–54 answers per split in both directions. Noised-image contrast changes 108–173, mostly from
+"no" to "yes", which raises false positives.
+
+![answers flipped relative to greedy decoding](docs/figures/flips.png)
+
+</td>
+<td width="50%" valign="top">
+
+**Blind trust grows along a caption (50 COCO captions).** Mean BTS on content tokens rises from 0.34 (tokens 0–24)
+to 0.46 (25–49) and 0.52 (50 onward): the further the model writes, the more it follows its language prior.
+Bars: 95% bootstrap intervals.
+
+![mean BTS by position in a caption](docs/figures/caption_bts.png)
+
+</td>
+</tr></table>
+
+All figures are in [`paper/figures/`](paper/figures/) (PDF) and are computed from the logs in [`results/`](results/).
+
 ## Strengths of this work
 
 | Strength | Why it matters |

@@ -55,6 +55,36 @@ VLM은 이미지를 보지 않은 것처럼 답할 때가 있습니다. 이 현�
 | 4 | **이미지에 노이즈를 넣기보다 이미지를 제거하는 contrast가 낫다.** | 같은 greedy 기준선에서 LLaVA-1.5-7B의 adversarial POPE 정확도는 이미지 제거 contrast로 83.58% → 84.50%로 오르지만(exact McNemar p = 0.004), 노이즈 이미지 contrast(VCD)로는 80.71%로 떨어진다. |
 | 5 | **효과는 일관되지만 작고, 캡션으로는 이어지지 않는다.** | 이미지 제거 contrast는 9개 모델–split 쌍 모두에서 greedy 이상이며, Bonferroni 보정 후 4개에서 유의하게 높다. 긴 캡션의 CHAIR 환각은 줄이지 못했고, PAPO 학습도 도움이 되지 않았다. |
 
+## 주요 그림
+
+**오답 검출 (LLaVA-1.5-7B, POPE, split당 1,000문항).** 왼쪽 세 패널: 답변 토큰에서 PMI와 BTS의 ROC 곡선이며,
+모든 split에서 PMI가 더 높습니다. 오른쪽: adversarial split에서 정답과 오답의 BTS 분포입니다.
+
+![detection of wrong POPE answers](docs/figures/detection.png)
+
+<table><tr>
+<td width="50%" valign="top">
+
+**어떤 답이 바뀌는가 (LLaVA-1.5-7B, split당 2,400문항).** greedy 디코딩과 비교해, 이미지 제거 contrast는
+split당 28–54개의 답을 양방향으로 고르게 바꿉니다. 노이즈 이미지 contrast는 108–173개를 바꾸고 대부분이
+"no"에서 "yes"로 바뀌어 false positive가 늘어납니다.
+
+![answers flipped relative to greedy decoding](docs/figures/flips.png)
+
+</td>
+<td width="50%" valign="top">
+
+**캡션이 길어질수록 커지는 맹신 (COCO 캡션 50개).** 내용어 토큰의 평균 BTS가 0.34(토큰 0–24)에서
+0.46(25–49), 0.52(50 이후)로 오릅니다. 생성이 길어질수록 모델이 언어 사전지식을 더 따른다는 뜻입니다.
+막대: 95% bootstrap 구간.
+
+![mean BTS by position in a caption](docs/figures/caption_bts.png)
+
+</td>
+</tr></table>
+
+모든 그림의 PDF는 [`paper/figures/`](paper/figures/)에 있고, [`results/`](results/)의 로그로부터 계산했습니다.
+
 ## 이 연구의 장점
 
 | 장점 | 의미 |
